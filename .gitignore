@@ -11,6 +11,8 @@ application-local.yaml
 application-local.properties
 
 Cairo_Transit_Navigator_Requirements_Simplified (1).pdf
+2404.16130v2.pdf
+2408.08921v2.pdf
 # Backend: Java / Spring Boot (Maven or Gradle)
 target/
 build/
