@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Blue-black, deep blue and green. Line colours are data and never live here. */
+:root {
+  color-scheme: light;
+  --ground: #edf4f5;
+  --surface: #ffffff;
+  --ink: #08161f;
+  --muted: #465c68;
+  --border-soft: #cddbde;
+  --border-strong: #6f858f;
+  --action: #0b4f6c;
+  --action-hover: #083c53;
+  --on-action: #ffffff;
+  --accent: #0b6e4f;
+  --accent-bg: #dff2ea;
+  --warning: #7b4600;
+  --warning-bg: #ffefcc;
+  --danger: #96251e;
+  --danger-bg: #ffe9e3;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #071318;
+  --surface: #0f222a;
+  --ink: #e8f3f2;
+  --muted: #a3bac0;
+  --border-soft: #21404a;
+  --border-strong: #5f7c86;
+  --action: #6cc5e8;
+  --action-hover: #92d6f0;
+  --on-action: #071318;
+  --accent: #5fd3a3;
+  --accent-bg: #113b31;
+  --warning: #ffda89;
+  --warning-bg: #412f13;
+  --danger: #ffb5a8;
+  --danger-bg: #4a2423;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soft: var(--border-soft);
+  --color-strong: var(--border-strong);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --radius-label: 4px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+}
+
+@layer base {
+  body {
+    @apply bg-ground text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  [lang='ar'] {
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+    line-height: 1.7;
+    letter-spacing: 0 !important;
+  }
+  h1 {
+    @apply text-[26px] leading-8 font-bold;
+  }
+  h2 {
+    @apply text-xl leading-7 font-bold;
+  }
+  [lang='ar'] h1 {
+    font-size: 28px;
+    line-height: 40px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 2px;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+@utility reveal {
+  animation: reveal 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

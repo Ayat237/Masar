@@ -1,0 +1,69 @@
+# Secrets and local config (never commit; share a .env.example instead)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+application-local.yml
+application-local.yaml
+application-local.properties
+
+Cairo_Transit_Navigator_Requirements_Simplified (1).pdf
+# Backend: Java / Spring Boot (Maven or Gradle)
+target/
+build/
+.gradle/
+*.class
+hs_err_pid*.log
+
+# Frontend: React / TypeScript
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test output (Vitest, Playwright)
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Neo4j local volumes and dumps (anchored so seed data elsewhere is tracked)
+/neo4j/data/
+/neo4j/logs/
+/neo4j/plugins/
+*.dump
+
+# Docker local overrides
+docker-compose.override.yml
+compose.override.yml
+
+# Logs and temp files
+*.log
+*.tmp
+
+# IDEs and editors
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.classpath
+.project
+.settings/
+*.swp
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
