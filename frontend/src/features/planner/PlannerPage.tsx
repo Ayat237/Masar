@@ -1,8 +1,8 @@
 import { useMutation } from '@tanstack/react-query'
-import { ArrowUpDown, LocateFixed, Map as MapIcon, MapPin, Pencil } from 'lucide-react'
+import { ArrowLeft, ArrowUpDown, LocateFixed, Map as MapIcon, MapPin, Pencil } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { api } from '../../shared/api/client'
 import { useLines, usePlan, useStations } from '../../shared/api/queries'
 import { Preference, type Station } from '../../shared/api/schemas'
@@ -21,6 +21,8 @@ export function PlannerPage() {
   const { t } = useTranslation()
   const { name, distance } = useFormat()
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const openedDirectly = useLocation().key === 'default'
   const { data: all, isPending, isError, error, refetch } = useStations()
   const { data: lines } = useLines()
 
@@ -71,6 +73,8 @@ export function PlannerPage() {
       { replace: true },
     )
   }
+  /** A trip opened from a shared link has no earlier screen, so go to its form instead. */
+  const back = () => (openedDirectly ? edit({}) : void navigate(-1))
   const submit = (e: FormEvent) => {
     e.preventDefault()
     const next: Errors = {}
@@ -117,14 +121,19 @@ export function PlannerPage() {
     <div className="grow lg:grid lg:grid-cols-[440px_1fr]">
       <div ref={panel} className="border-soft bg-surface px-4 py-6 md:px-6 lg:h-[calc(100dvh-97px)] lg:overflow-y-auto lg:border-e">
         {isTrip && from && to ? (
-          <div className="mb-5 flex items-start justify-between gap-3">
-            <h1 ref={result} tabIndex={-1} className="outline-none">
-              {t('planner.trip', { from: name(from), to: name(to) })}
-            </h1>
-            <Button kind="secondary" className="shrink-0 whitespace-nowrap" onClick={() => edit({})}>
-              <Pencil size={17} aria-hidden /> {t('planner.edit')}
+          <>
+            <Button kind="quiet" className="-ms-3 -mt-3 mb-1" onClick={back}>
+              <ArrowLeft size={19} className="rtl:-scale-x-100" aria-hidden /> {t('planner.back')}
             </Button>
-          </div>
+            <div className="mb-5 flex items-start justify-between gap-3">
+              <h1 ref={result} tabIndex={-1} className="outline-none">
+                {t('planner.trip', { from: name(from), to: name(to) })}
+              </h1>
+              <Button kind="secondary" className="shrink-0 whitespace-nowrap" onClick={() => edit({})}>
+                <Pencil size={17} aria-hidden /> {t('planner.edit')}
+              </Button>
+            </div>
+          </>
         ) : (
           <>
             <h1>{t('planner.title')}</h1>

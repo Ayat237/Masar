@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http } from 'msw'
 import { setupServer } from 'msw/node'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import { handlers } from '../../mocks/handlers'
 import i18n from '../../shared/i18n'
@@ -52,6 +52,31 @@ test('plans a trip with the keyboard and records exactly one search', async () =
   expect(await screen.findByText('Time not available')).toBeInTheDocument()
   expect(screen.getAllByText('10 EGP').length).toBeGreaterThan(0)
   expect(plans).toBe(1)
+})
+
+test('Back returns to the screen before the trip', async () => {
+  const user = userEvent.setup()
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter initialEntries={['/stations', '/?from=SADAT&to=DOKKI&opt=FEWEST_STOPS&go=1']} initialIndex={1}>
+        <Routes>
+          <Route path="/" element={<PlannerPage />} />
+          <Route path="/stations" element={<p>Station list</p>} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
+  await user.click(await screen.findByRole('button', { name: 'Back' }))
+  expect(await screen.findByText('Station list')).toBeInTheDocument()
+})
+
+test('Back on a trip opened from a link shows its form with both stations', async () => {
+  const user = userEvent.setup()
+  show('/?from=SADAT&to=DOKKI&opt=FEWEST_STOPS&go=1')
+  await user.click(await screen.findByRole('button', { name: 'Back' }))
+  expect(await screen.findByRole('combobox', { name: 'From' })).toHaveValue('Sadat')
+  expect(screen.getByRole('combobox', { name: 'To' })).toHaveValue('Dokki')
+  expect(screen.queryByRole('button', { name: 'Back' })).toBeNull()
 })
 
 test('blocks an incomplete form', async () => {

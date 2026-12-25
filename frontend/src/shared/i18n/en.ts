@@ -17,6 +17,7 @@ export const en = {
     preference: 'Route preference',
     submit: 'Find route',
     edit: 'Edit trip',
+    back: 'Back',
     finding: 'Finding your route',
     missing: 'Choose a station from the list.',
     same: 'From and To are the same station. Choose a different one.',

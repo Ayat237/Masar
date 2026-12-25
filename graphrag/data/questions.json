@@ -1,0 +1,240 @@
+{
+  "about": "Draft test questions for the GraphRAG assistant, written by Codex before seeing the texts. expected lists landmark ids. For type graph it is what the NEAR links return with this filter. none means our data has no answer.",
+  "questions": [
+    {
+      "q": "Where can I see a large collection of ancient pharaonic statues and artifacts in downtown?",
+      "lang": "en",
+      "type": "meaning",
+      "expected": [
+        "EGYPTIAN_MUSEUM"
+      ]
+    },
+    {
+      "q": "Where can I go up a tall observation structure for a panoramic view of the city and the Nile?",
+      "lang": "en",
+      "type": "meaning",
+      "expected": [
+        "CAIRO_TOWER"
+      ]
+    },
+    {
+      "q": "Where can I watch a ballet or a live classical music performance on Gezira Island?",
+      "lang": "en",
+      "type": "meaning",
+      "expected": [
+        "CAIRO_OPERA_HOUSE"
+      ]
+    },
+    {
+      "q": "I want to explore an old bazaar with narrow alleys, handmade souvenirs, spices and traditional lanterns. Where should I go?",
+      "lang": "en",
+      "type": "meaning",
+      "expected": [
+        "KHAN_EL_KHALILI"
+      ]
+    },
+    {
+      "q": "Which historic Christian place of worship was built above the gates of an old Roman fortress?",
+      "lang": "en",
+      "type": "meaning",
+      "expected": [
+        "HANGING_CHURCH"
+      ]
+    },
+    {
+      "q": "Where can I see an unusual mansion in Heliopolis inspired by Hindu temples and Indian architecture?",
+      "lang": "en",
+      "type": "meaning",
+      "expected": [
+        "BARON_EMPAIN_PALACE"
+      ]
+    },
+    {
+      "q": "Where can I learn about the famous Egyptian singer known as the Star of the East and see her personal belongings?",
+      "lang": "en",
+      "type": "meaning",
+      "expected": [
+        "UMM_KULTHUM_MUSEUM"
+      ]
+    },
+    {
+      "q": "Which places are listed near Sadat metro station?",
+      "lang": "en",
+      "type": "graph",
+      "expected": [
+        "ABDEEN_PALACE",
+        "BEIT_EL_UMMA",
+        "CAIRO_OPERA_HOUSE",
+        "CAIRO_TOWER",
+        "EGYPTIAN_MUSEUM",
+        "MODERN_EGYPTIAN_ART_MUSEUM",
+        "TAHRIR_SQUARE"
+      ],
+      "filter": {
+        "nearStation": "SADAT"
+      }
+    },
+    {
+      "q": "What landmarks are near at least one station on Metro Line 2?",
+      "lang": "en",
+      "type": "graph",
+      "expected": [
+        "ABDEEN_PALACE",
+        "AL_AZHAR_MOSQUE",
+        "BEIT_EL_UMMA",
+        "CAIRO_OPERA_HOUSE",
+        "CAIRO_TOWER",
+        "CAIRO_UNIVERSITY_CAMPUS",
+        "EGYPTIAN_MUSEUM",
+        "ISLAMIC_ART_MUSEUM",
+        "MODERN_EGYPTIAN_ART_MUSEUM",
+        "ORMAN_GARDEN",
+        "RAMSES_RAILWAY_STATION",
+        "TAHRIR_SQUARE"
+      ],
+      "filter": {
+        "line": "L2"
+      }
+    },
+    {
+      "q": "Which attractions are listed near Maspero metro station?",
+      "lang": "en",
+      "type": "graph",
+      "expected": [
+        "CAIRO_TOWER",
+        "EGYPTIAN_MUSEUM"
+      ],
+      "filter": {
+        "nearStation": "MASPERO"
+      }
+    },
+    {
+      "q": "Which tourist attractions have tickets available for tomorrow morning?",
+      "lang": "en",
+      "type": "none",
+      "expected": []
+    },
+    {
+      "q": "Where can I visit the ancient pyramids and the giant stone statue with a lion's body?",
+      "lang": "en",
+      "type": "none",
+      "expected": []
+    },
+    {
+      "q": "فين الميدان الكبير اللي اتجمع فيه الناس وقت ثورة ٢٥ يناير؟",
+      "lang": "ar",
+      "type": "meaning",
+      "expected": [
+        "TAHRIR_SQUARE"
+      ]
+    },
+    {
+      "q": "عايز أزور بيت الزعيم سعد زغلول وأشوف حاجاته الشخصية، أروح فين؟",
+      "lang": "ar",
+      "type": "meaning",
+      "expected": [
+        "BEIT_EL_UMMA"
+      ]
+    },
+    {
+      "q": "فين الجامع القديم اللي ليه مئذنة بسلم بيلف حواليها من بره؟",
+      "lang": "ar",
+      "type": "meaning",
+      "expected": [
+        "IBN_TULUN_MOSQUE"
+      ]
+    },
+    {
+      "q": "فين أقدر أشوف مخطوطات قديمة ومشغولات خشب ونحاس وزخارف من العصور الإسلامية المختلفة؟",
+      "lang": "ar",
+      "type": "meaning",
+      "expected": [
+        "ISLAMIC_ART_MUSEUM"
+      ]
+    },
+    {
+      "q": "عايز أزور مكان فيه تماثيل بوذا وبحيرات صغيرة وتصميم مستوحى من شرق آسيا، أروح فين؟",
+      "lang": "ar",
+      "type": "meaning",
+      "expected": [
+        "JAPANESE_GARDEN_HELWAN"
+      ]
+    },
+    {
+      "q": "فين المكان الرئيسي اللي بركب منه قطر للسفر من القاهرة للإسكندرية أو الصعيد؟",
+      "lang": "ar",
+      "type": "meaning",
+      "expected": [
+        "RAMSES_RAILWAY_STATION"
+      ]
+    },
+    {
+      "q": "فين أقدر أزور مقر الأمير محمد علي توفيق اللي فيه سرايات وحدائق على جزيرة الروضة؟",
+      "lang": "ar",
+      "type": "meaning",
+      "expected": [
+        "MANIAL_PALACE"
+      ]
+    },
+    {
+      "q": "إيه الأماكن اللي قريبة من محطة مترو مار جرجس؟",
+      "lang": "ar",
+      "type": "graph",
+      "expected": [
+        "AMR_IBN_AL_AS_MOSQUE",
+        "BEN_EZRA_SYNAGOGUE",
+        "COPTIC_MUSEUM",
+        "HANGING_CHURCH",
+        "UMM_KULTHUM_MUSEUM"
+      ],
+      "filter": {
+        "nearStation": "MAR_GIRGIS"
+      }
+    },
+    {
+      "q": "إيه كل المعالم اللي ليها محطة قريبة على الخط التالت للمترو؟",
+      "lang": "ar",
+      "type": "graph",
+      "expected": [
+        "AL_AZHAR_MOSQUE",
+        "BARON_EMPAIN_PALACE",
+        "CAIRO_INTERNATIONAL_STADIUM",
+        "CAIRO_TOWER",
+        "CAIRO_UNIVERSITY_CAMPUS",
+        "EGYPTIAN_MUSEUM",
+        "ISLAMIC_ART_MUSEUM",
+        "KHAN_EL_KHALILI",
+        "ORMAN_GARDEN",
+        "SAINT_MARK_CATHEDRAL"
+      ],
+      "filter": {
+        "line": "L3"
+      }
+    },
+    {
+      "q": "لو نزلت محطة باب الشعرية، إيه المعالم القريبة مني؟",
+      "lang": "ar",
+      "type": "graph",
+      "expected": [
+        "AL_AZHAR_MOSQUE",
+        "ISLAMIC_ART_MUSEUM",
+        "KHAN_EL_KHALILI"
+      ],
+      "filter": {
+        "nearStation": "BAB_EL_SHAARIA"
+      }
+    },
+    {
+      "q": "إيه الأماكن السياحية اللي مفتوحة دلوقتي وسعر تذكرتها أقل من خمسين جنيه؟",
+      "lang": "ar",
+      "type": "none",
+      "expected": []
+    },
+    {
+      "q": "فين أقدر أشوف أسود وزرافات وفيلة في مكان واحد؟",
+      "lang": "ar",
+      "type": "none",
+      "expected": []
+    }
+  ]
+}

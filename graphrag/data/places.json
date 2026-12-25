@@ -1,5 +1,5 @@
 {
-  "about": "Draft descriptions of places near Cairo Metro stations. Written in our own words from the linked Wikipedia pages (read 2026-12-25). Set checked to true after a person has checked the text.",
+  "about": "Landmarks near Cairo Metro stations, for the GraphRAG assistant. Texts are in our own words from the listed sources, read on 25 and 26 December 2026. mainStation is the station a source recommends. note lists what still needs a person's decision. Set checked to true after someone has read the entry.",
   "places": [
     {
       "id": "EGYPTIAN_MUSEUM",
@@ -8,10 +8,24 @@
       "category": "museum",
       "lat": 30.047778,
       "lon": 31.233333,
-      "textEn": "A history museum on Tahrir Square with one of the largest collections of ancient Egyptian antiquities. The building dates from 1901.",
-      "textAr": "متحف تاريخي في ميدان التحرير يضم واحدة من أكبر مجموعات الآثار المصرية القديمة. يعود المبنى إلى عام 1901.",
-      "source": "https://en.wikipedia.org/wiki/Egyptian_Museum",
-      "wikidata": "Q201219",
+      "textEn": "A large museum of ancient Egyptian history beside Tahrir Square in downtown Cairo. Visitors can see statues of pharaohs, including the pyramid builders Khufu, Khafre and Menkaure, as well as coffins, papyri and jewellery. Famous pieces include the Narmer Palette, which marks the union of Upper and Lower Egypt, and the burial goods of Yuya and Thuya. The French architect Marcel Dourgnon designed the building, which opened in 1902.",
+      "textAr": "متحف كبير لتاريخ مصر القديمة، يقع بجوار ميدان التحرير في وسط القاهرة. يرى الزائر فيه تماثيل الفراعنة، ومنهم خوفو وخفرع ومنقرع بناة الأهرامات، وكذلك التوابيت والبرديات والحلي. ومن أشهر معروضاته لوحة نارمر التي تسجّل توحيد مصر العليا والسفلى، ومقتنيات مقبرة يويا وتويا. صمّم المبنى المهندس الفرنسي مارسيل دورنيون، وافتُتح عام 1902.",
+      "sources": [
+        {
+          "title": "The Egyptian Museum, Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/en/museums/egyptian-museum"
+        },
+        {
+          "title": "Egyptian Museum, Barcelo travel guide",
+          "url": "https://barcelo.com/guia-turismo/en/?p=618239"
+        },
+        {
+          "title": "Egyptian Museum (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_Museum"
+        }
+      ],
+      "mainStation": "SADAT",
+      "mainStationSource": "https://mobilitycairo.com/explore/explore-city",
       "checked": false
     },
     {
@@ -21,10 +35,28 @@
       "category": "square",
       "lat": 30.044444,
       "lon": 31.235833,
-      "textEn": "A large public square in downtown Cairo. Its name means Liberation Square, and it was the centre of the 2011 revolution.",
-      "textAr": "ميدان عام كبير في وسط القاهرة، وكان مركز ثورة 2011.",
-      "source": "https://en.wikipedia.org/wiki/Tahrir_Square",
-      "wikidata": "Q12061",
+      "textEn": "A large public square and roundabout in downtown Cairo, beside the Egyptian Museum. Its name means Liberation Square. It was first called Ismailia Square, after Khedive Ismail, and the name officially changed after the 1952 revolution. In 2011 it was the centre of the protests that ended Hosni Mubarak's rule. An ancient obelisk of Ramses II stands in the middle, and the square also has four ancient ram-headed sphinxes.",
+      "textAr": "ميدان عام كبير ودوار مروري في وسط القاهرة بجوار المتحف المصري. كان اسمه ميدان الإسماعيلية نسبة إلى الخديوي إسماعيل، ثم تغيّر الاسم رسميًا إلى ميدان التحرير بعد ثورة 1952. وفي عام 2011 كان مركز الاحتجاجات التي أنهت حكم حسني مبارك. تقف في وسطه مسلة قديمة للملك رمسيس الثاني، وفيه أيضًا أربعة تماثيل أثرية على هيئة أبي الهول برؤوس كباش.",
+      "sources": [
+        {
+          "title": "Tahrir Square, Barcelo travel guide",
+          "url": "https://www.barcelo.com/guia-turismo/en/egypt/cairo/things-to-do/tahrir-square/"
+        },
+        {
+          "title": "Egypt: Iconic Tahrir Square gets makeover, Gulf News",
+          "url": "https://gulfnews.com/world/mena/egypt-iconic-tahrir-square-gets-makeover-1.75856537"
+        },
+        {
+          "title": "How Tahrir Square turned from a symbol of colonization to liberation, Egyptian Streets",
+          "url": "https://egyptianstreets.com/2019/10/04/how-tahrir-square-turned-from-a-symbol-of-colonization-to-liberation/"
+        },
+        {
+          "title": "Tahrir Square (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tahrir_Square"
+        }
+      ],
+      "mainStation": "SADAT",
+      "mainStationSource": "https://english.ahram.org.eg/NewsPrint/98621.aspx",
       "checked": false
     },
     {
@@ -34,10 +66,28 @@
       "category": "landmark",
       "lat": 30.045833,
       "lon": 31.224444,
-      "textEn": "A 187-metre concrete tower on Gezira Island, shaped like a lotus plant. It has an observation deck and a revolving restaurant with a view over Cairo.",
-      "textAr": "برج خرساني ارتفاعه 187 مترًا في جزيرة الزمالك، وتصميمه مستوحى من زهرة اللوتس. به منصة مشاهدة ومطعم دوّار يطل على القاهرة.",
-      "source": "https://en.wikipedia.org/wiki/Cairo_Tower",
-      "wikidata": "Q614684",
+      "textEn": "A 187-metre concrete tower on Gezira Island in the Nile, close to downtown Cairo. People go up for a wide view of the whole city, with the pyramids to the west and the old Islamic city to the east. At the top there is an observation deck, a cafeteria and a revolving restaurant. The Egyptian architect Naoum Shebib designed it, and it was finished in 1961. Its shape recalls a lotus flower.",
+      "textAr": "برج خرساني ارتفاعه 187 مترًا يقع في منطقة الجزيرة وسط النيل، بالقرب من وسط القاهرة. يصعد إليه الزوار لمشاهدة منظر واسع للمدينة كلها، حيث تظهر الأهرامات من جهة الغرب والقاهرة الإسلامية القديمة من جهة الشرق. توجد في أعلاه منصة مشاهدة ومقهى ومطعم دوّار. صمّمه المهندس المصري نعوم شبيب، واكتمل بناؤه عام 1961، وشكله يشبه زهرة اللوتس.",
+      "sources": [
+        {
+          "title": "Cairo Tower, Barcelo travel guide",
+          "url": "https://www.barcelo.com/guia-turismo/en/egypt/el-cairo/things-to-do/cairo-tower/"
+        },
+        {
+          "title": "Cairo Tower, Arab Center for Architecture database",
+          "url": "https://arab-architecture.org/db/building/cairo-tower"
+        },
+        {
+          "title": "Cairo Tower, The Skyscraper Center",
+          "url": "https://www.skyscrapercenter.com/building/wd/10271"
+        },
+        {
+          "title": "Cairo Tower (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Tower"
+        }
+      ],
+      "mainStation": "OPERA",
+      "mainStationSource": "https://www.barcelo.com/guia-turismo/en/egypt/el-cairo/things-to-do/cairo-tower/",
       "checked": false
     },
     {
@@ -47,10 +97,24 @@
       "category": "culture",
       "lat": 30.04245,
       "lon": 31.22353,
-      "textEn": "Cairo's main venue for music and performing arts, on the southern part of Gezira Island. It opened in 1988 and was funded by a gift from Japan.",
-      "textAr": "المكان الرئيسي للموسيقى والفنون المسرحية في القاهرة، ويقع في جنوب جزيرة الزمالك. افتُتحت عام 1988 بمنحة من اليابان.",
-      "source": "https://en.wikipedia.org/wiki/Cairo_Opera_House",
-      "wikidata": "Q597617",
+      "textEn": "Cairo's main place to watch opera, ballet and concerts of Arabic and classical music. It is on the southern part of Gezira Island, in Zamalek near downtown. The building has several theatres, including one in the open air, and also a music library, an art gallery and a museum about its history. It opened in 1988 and was built with a grant from Japan. It replaced the old Khedivial Opera House of 1869, which burned down in 1971.",
+      "textAr": "دار الأوبرا هي المكان الرئيسي في القاهرة لمشاهدة الأوبرا والباليه وحفلات الموسيقى العربية والكلاسيكية. تقع الدار في جنوب جزيرة الزمالك بالقرب من وسط القاهرة. تضم عدة مسارح، منها مسرح مكشوف، وفيها أيضًا مكتبة موسيقية وقاعة للفن التشكيلي ومتحف يحكي تاريخها. افتُتحت عام 1988 وبُنيت بمنحة من اليابان، وحلّت محل دار الأوبرا الخديوية القديمة التي بُنيت عام 1869 واحترقت عام 1971.",
+      "sources": [
+        {
+          "title": "About the National Cultural Center, Cairo Opera House official site",
+          "url": "https://cairoopera.org/en/about/"
+        },
+        {
+          "title": "Cairo Opera House, Egypt Tours Plus",
+          "url": "https://www.egypttoursplus.com/cairo-opera-house/"
+        },
+        {
+          "title": "Cairo Opera House (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Opera_House"
+        }
+      ],
+      "mainStation": "OPERA",
+      "mainStationSource": "https://audiala.com/en/egypt/cairo/cairo-opera-house/",
       "checked": false
     },
     {
@@ -60,10 +124,28 @@
       "category": "museum",
       "lat": 30.04278,
       "lon": 31.2231,
-      "textEn": "An art museum with works by 20th-century Egyptian artists such as Mahmoud Said and Abdel Hadi Al-Gazzar. It is in the same cultural centre as the Opera House.",
-      "textAr": "متحف فني يعرض أعمال فنانين مصريين من القرن العشرين مثل محمود سعيد وعبد الهادي الجزار. يقع في المركز الثقافي نفسه مع دار الأوبرا.",
-      "source": "https://en.wikipedia.org/wiki/Museum_of_Modern_Egyptian_Art",
-      "wikidata": "Q5555085",
+      "textEn": "An art museum for modern Egyptian paintings and sculpture, in the grounds of the Cairo Opera House on Gezira Island in Zamalek. It shows Egyptian artists from the early 20th century onwards, such as the painters Mahmoud Said and Abdel Hadi Al-Gazzar and the sculptor Mahmoud Mokhtar. The collection was started in the 1920s and was kept in several other buildings in Cairo before it moved to Gezira.",
+      "textAr": "متحف للفن المصري الحديث يعرض اللوحات والتماثيل، ويقع داخل ساحة دار الأوبرا المصرية في جزيرة الزمالك. يقدّم أعمال فنانين مصريين من أوائل القرن العشرين وما بعده، مثل الرسامين محمود سعيد وعبد الهادي الجزار والنحات محمود مختار. بدأ جمع أعماله في عشرينيات القرن الماضي، وتنقّلت المجموعة بين عدة مبانٍ في القاهرة قبل أن تستقر في منطقة الجزيرة.",
+      "sources": [
+        {
+          "title": "Modern Art Museum: A mirror of Egypt in the 20th Century, Daily News Egypt",
+          "url": "https://www.dailynewsegypt.com/?p=126786"
+        },
+        {
+          "title": "Museum of Modern Egyptian Art, Cairo 360",
+          "url": "https://www.cairo360.com/?p=1631972"
+        },
+        {
+          "title": "Museum of Modern Egyptian Art, Egypt Tours Plus",
+          "url": "https://www.egypttoursplus.com/museum-of-modern-egyptian-art"
+        },
+        {
+          "title": "Museum of Modern Egyptian Art (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Museum_of_Modern_Egyptian_Art"
+        }
+      ],
+      "mainStation": "OPERA",
+      "mainStationSource": "https://www.egypttoursplus.com/museum-of-modern-egyptian-art",
       "checked": false
     },
     {
@@ -71,12 +153,27 @@
       "nameEn": "Abdeen Palace",
       "nameAr": "قصر عابدين",
       "category": "palace",
-      "lat": 30.041667,
-      "lon": 31.248333,
-      "textEn": "A 19th-century palace built by Khedive Ismail. It was the main official home of Egypt's royal family from 1874 until the 1952 revolution, and it now has a museum.",
-      "textAr": "قصر من القرن التاسع عشر بناه الخديوي إسماعيل. كان المقر الرسمي الرئيسي للأسرة المالكة من عام 1874 حتى ثورة 1952، ويضم الآن متحفًا.",
-      "source": "https://en.wikipedia.org/wiki/Abdeen_Palace",
-      "wikidata": "Q307747",
+      "lat": 30.042368,
+      "lon": 31.246791,
+      "textEn": "A royal palace in the Abdeen district of downtown Cairo. Khedive Ismail ordered it in 1863, and it was the main home of Egypt's royal family from the 1870s until the 1952 revolution. It is still one of the presidential palaces, but part of it holds a group of museums. Visitors there can see old weapons, medals, royal silverware, official gifts and historical documents.",
+      "textAr": "قصر ملكي في حي عابدين بوسط القاهرة. أمر الخديوي إسماعيل ببنائه عام 1863، وكان المقر الرئيسي للأسرة المالكة من سبعينيات القرن التاسع عشر حتى ثورة 1952. وهو اليوم من القصور الرئاسية، ويضم جزء منه مجموعة متاحف. يرى الزائر فيها أسلحة قديمة وأوسمة وفضيات الأسرة المالكة وهدايا رسمية ووثائق تاريخية.",
+      "sources": [
+        {
+          "title": "Abdeen Palace Museum, Egypt Uncovered",
+          "url": "https://www.egypt-uncovered.com/blog/abdeen-palace-museum"
+        },
+        {
+          "title": "Abdeen Palace, the 500 Room Jewel in Egypt's Crown, Raseef22",
+          "url": "https://raseef22.net/article/1075134-abdeen-palace-the-500-room-jewel-in-egypts-crown"
+        },
+        {
+          "title": "Abdeen Palace (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Abdeen_Palace"
+        }
+      ],
+      "mainStation": "MOHAMED_NAGUIB",
+      "mainStationSource": "https://www.egypt-uncovered.com/blog/abdeen-palace-museum",
+      "note": "Position corrected to the middle of the building. Sources give 1872 or 1874 for the royal move, so the text says the 1870s.",
       "checked": false
     },
     {
@@ -86,10 +183,24 @@
       "category": "museum",
       "lat": 30.044722,
       "lon": 31.252778,
-      "textEn": "A museum of art from across the Islamic world, with wood, metal, ceramic, glass and textile objects and rare manuscripts of the Qur'an.",
-      "textAr": "متحف لفنون العالم الإسلامي، يضم قطعًا من الخشب والمعادن والخزف والزجاج والنسيج ومخطوطات نادرة من القرآن الكريم.",
-      "source": "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo",
-      "wikidata": "Q3330629",
+      "textEn": "A museum of old Islamic objects in the Bab al-Khalq area of Cairo. Visitors can see carved wood, decorated ceramics, metalwork, glass, textiles and rare Qur'an manuscripts from many parts of the Islamic world. One famous piece is a Mamluk key to the Kaaba in Mecca. The museum opened in 1903, and the front of the building is in the Mamluk style. An explosion nearby damaged it in 2014, and it reopened in 2017 after repairs.",
+      "textAr": "متحف للآثار والفنون الإسلامية القديمة في منطقة باب الخلق بالقاهرة. يرى الزائر فيه الخشب المنقوش والخزف المزخرف والمشغولات المعدنية والزجاج والنسيج ومخطوطات نادرة من القرآن الكريم، جاءت من بلاد كثيرة في العالم الإسلامي. ومن أشهر قطعه مفتاح مملوكي للكعبة المشرفة في مكة المكرمة. افتُتح المتحف عام 1903، وواجهته على الطراز المملوكي. تضرر من انفجار قريب عام 2014، ثم أُعيد افتتاحه بعد الترميم عام 2017.",
+      "sources": [
+        {
+          "title": "Museum of Islamic Art, Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/en/museums/museum-of-islamic-art"
+        },
+        {
+          "title": "Museum of Islamic Art in Cairo, Egypt Tours Portal",
+          "url": "https://www.egypttoursportal.com/blog/cairo-attractions/museum-of-islamic-art-in-cairo"
+        },
+        {
+          "title": "Museum of Islamic Art (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Museum_of_Islamic_Art,_Cairo"
+        }
+      ],
+      "mainStation": "MOHAMED_NAGUIB",
+      "mainStationSource": "https://mobilitycairo.com/explore/explore-city",
       "checked": false
     },
     {
@@ -99,10 +210,25 @@
       "category": "market",
       "lat": 30.0475,
       "lon": 31.262222,
-      "textEn": "A famous old bazaar in the historic centre of Cairo. It began as a trading centre in the Mamluk era and now sells traditional crafts and souvenirs.",
-      "textAr": "سوق قديم وشهير في قلب القاهرة التاريخية. بدأ مركزًا للتجارة في العصر المملوكي، وتباع فيه اليوم الحرف التقليدية والهدايا التذكارية.",
-      "source": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
-      "wikidata": "Q1061621",
+      "textEn": "A famous old market in the heart of Islamic Cairo, by Al-Hussein Square and close to Al-Azhar Mosque. Its narrow lanes sell brass lamps, silver and gold jewellery, spices, perfume oils, textiles and souvenirs, and some craftsmen still work there. Visitors can stop for tea at the old El Fishawy cafe. The bazaar is named after Jaharkas al-Khalili, a Mamluk emir who built an inn for merchants here in the late 14th century.",
+      "textAr": "سوق قديم وشهير في قلب القاهرة الإسلامية، عند ميدان الحسين وبالقرب من الجامع الأزهر. تبيع محلاته في الأزقة الضيقة المصابيح النحاسية والحلي الفضية والذهبية والتوابل والزيوت العطرية والأقمشة والهدايا التذكارية، ولا يزال بعض الحرفيين يعملون فيه. ويمكن للزائر أن يشرب الشاي في مقهى الفيشاوي القديم. سُمّي السوق باسم الأمير المملوكي جهاركس الخليلي الذي بنى هنا خانًا للتجار في أواخر القرن الرابع عشر.",
+      "sources": [
+        {
+          "title": "Khan el-Khalili Bazaar: History, What to Buy and How to Bargain, Pure Nile Tours",
+          "url": "https://pureniletours.com/khan-el-khalili/"
+        },
+        {
+          "title": "Khan el-Khalili, Memphis Tours",
+          "url": "https://www.memphistours.com/egypt/egypt-wikis/cairo-attractions/wiki/khan-el-khalili"
+        },
+        {
+          "title": "Khan el-Khalili (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili"
+        }
+      ],
+      "mainStation": "BAB_EL_SHAARIA",
+      "mainStationSource": "https://maverickbird.com/outside-india/africa/egypt/the-khan-el-khalili-guide-for-the-ultimate-arabian-nights-experience/",
+      "note": "Sources split between Bab El Shaaria (about 1.7 km on foot) and Attaba (about 1.9 km). It is beside Al-Azhar Mosque, so choose the same station for both.",
       "checked": false
     },
     {
@@ -112,10 +238,29 @@
       "category": "mosque",
       "lat": 30.045709,
       "lon": 31.262683,
-      "textEn": "The first mosque built in the city of Cairo, ordered in 970 when the city was the new Fatimid capital. It grew into a major centre of Islamic learning.",
-      "textAr": "أول جامع أُنشئ في مدينة القاهرة، وبدأ بناؤه عام 970 حين كانت المدينة عاصمة الفاطميين الجديدة. أصبح مركزًا كبيرًا للعلوم الإسلامية.",
-      "source": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
-      "wikidata": "Q312342",
+      "textEn": "A historic mosque and centre of Islamic learning in old Islamic Cairo, close to the Khan el-Khalili market. Visitors can see its wide white courtyard, the arcades around it and the minarets that Mamluk rulers added later. The Fatimids began building it in 970, when Cairo was their new capital, and it was the first mosque in the city. The teaching there grew into Al-Azhar University, a leading place to study Sunni Islam.",
+      "textAr": "جامع تاريخي ومركز للعلوم الإسلامية في القاهرة الإسلامية القديمة، بالقرب من سوق خان الخليلي. يرى الزائر فيه الصحن الأبيض الواسع والأروقة المحيطة به والمآذن التي أضافها المماليك لاحقًا. بدأ الفاطميون بناءه عام 970 حين كانت القاهرة عاصمتهم الجديدة، وكان أول جامع في المدينة. ومن حلقات التدريس فيه نشأت جامعة الأزهر، وهي من أهم الأماكن لدراسة علوم أهل السنة.",
+      "sources": [
+        {
+          "title": "Historical Cairo, Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/en/collections/historical-cairo/"
+        },
+        {
+          "title": "Al-Azhar Mosque, Barcelo travel guide",
+          "url": "https://www.barcelo.com/guia-turismo/en/?p=618261"
+        },
+        {
+          "title": "Fatimid Mosques in Cairo, MIT course 4.615 handout",
+          "url": "https://web.mit.edu/4.615/www/printouts/handout5.html"
+        },
+        {
+          "title": "Al-Azhar Mosque (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque"
+        }
+      ],
+      "mainStation": "ATTABA",
+      "mainStationSource": "https://www.barcelo.com/guia-turismo/en/?p=618261",
+      "note": "Guides say Attaba (about 1.8 km on foot); Bab El Shaaria is about 2.0 km. It is beside Khan el-Khalili, so choose the same station for both.",
       "checked": false
     },
     {
@@ -125,10 +270,36 @@
       "category": "transport",
       "lat": 30.063611,
       "lon": 31.247222,
-      "textEn": "Cairo's main railway station, also called Misr Station. Take the train to other cities from here. It is named after the pharaoh Ramses II.",
-      "textAr": "محطة القطارات الرئيسية في القاهرة، وتسمى أيضًا محطة رمسيس. منها تسافر بالقطار إلى المدن الأخرى. سُميت على اسم الملك رمسيس الثاني.",
-      "source": "https://en.wikipedia.org/wiki/Ramses_Station",
-      "wikidata": "Q633754",
+      "textEn": "Cairo's main railway station, also called Misr Station or Bab al-Hadid. People take long-distance trains from here, including trains to Alexandria. The railway from Alexandria reached Cairo in 1856, and the present building dates from the early 1890s. The station is named after the pharaoh Ramses II, whose statue stood in the square outside until 2006. A railway museum with old locomotives is attached to it. It is on Ramses Square, at the north edge of downtown Cairo.",
+      "textAr": "محطة القطارات الرئيسية في القاهرة، وتُعرف باسم محطة مصر أو محطة رمسيس أو باب الحديد. تنطلق منها قطارات المسافات الطويلة، ومنها القطارات المتجهة إلى الإسكندرية. وصل خط السكة الحديد من الإسكندرية إلى القاهرة عام 1856، ويعود المبنى الحالي إلى أوائل تسعينيات القرن التاسع عشر. سُميت على اسم الملك رمسيس الثاني، وكان تمثاله قائمًا في الميدان أمامها حتى عام 2006. وملحق بها متحف للسكة الحديد فيه قاطرات قديمة. تقع في ميدان رمسيس شمال وسط البلد.",
+      "sources": [
+        {
+          "title": "Ramses Station - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ramses_Station"
+        },
+        {
+          "title": "Train travel in Egypt - The Man in Seat 61",
+          "url": "https://www.seat61.com/Egypt.htm"
+        },
+        {
+          "title": "Train of thoughts - Ahram Online",
+          "url": "https://english.ahram.org.eg/News/152456.aspx"
+        },
+        {
+          "title": "Ramses the Great welcomes visitors - Ahram Online",
+          "url": "https://english.ahram.org.eg/News/365917.aspx"
+        },
+        {
+          "title": "Try the Egyptian Railway Museum - Ahram Online",
+          "url": "https://english.ahram.org.eg/News/324880.aspx"
+        },
+        {
+          "title": "Cairo/Downtown - Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Cairo/Downtown"
+        }
+      ],
+      "mainStation": "AL_SHOHADAA",
+      "mainStationSource": "https://www.seat61.com/Egypt.htm",
       "checked": false
     },
     {
@@ -138,10 +309,29 @@
       "category": "museum",
       "lat": 30.0375,
       "lon": 31.237778,
-      "textEn": "The home of the national leader Saad Zaghloul, now a museum about his life. Its name means House of the People, and it shows family portraits and photographs.",
-      "textAr": "منزل الزعيم الوطني سعد زغلول، وهو الآن متحف عن حياته. يعرض صورًا ولوحات للأسرة.",
-      "source": "https://en.wikipedia.org/wiki/Beit_El-Umma",
-      "wikidata": "Q4881432",
+      "textEn": "A historic house museum, once the home of Saad Zaghloul, leader of Egypt's 1919 Revolution, and his wife Safiya. Its name means House of the Nation, and it was a centre of the national movement against British rule. Visitors can see the family's furniture, clothes, paintings, photographs and library. The house was built at the start of the twentieth century. It is in the Mounira area of central Cairo, close to Zaghloul's tomb.",
+      "textAr": "متحف في بيت تاريخي كان منزل الزعيم سعد زغلول، قائد ثورة 1919، وزوجته صفية زغلول. كان البيت مركزًا للحركة الوطنية ضد الاحتلال البريطاني. بُني في أوائل القرن العشرين، ويشاهد فيه الزائر أثاث الأسرة وملابسها ولوحاتها وصورها ومكتبتها. يقع في حي المنيرة بوسط القاهرة، بالقرب من ضريح سعد زغلول.",
+      "sources": [
+        {
+          "title": "Beit Al-Umma: house that remains immortal to tell a tale of a great leader - Daily News Egypt",
+          "url": "https://dailynewsegypt.com/2018/09/20/beit-al-umma-house-that-remains-immortal-to-tell-a-tale-of-a-great-leader/"
+        },
+        {
+          "title": "Saad Zaghloul Museum: a journey to the past - Egyptian Gazette",
+          "url": "https://egyptian-gazette.com/egypt/saad-zaghloul-museum-a-journey-to-the-past/"
+        },
+        {
+          "title": "Beit El Umma (Saad Zaghloul museum) - Cairo 360",
+          "url": "https://www.cairo360.com/?p=1244929"
+        },
+        {
+          "title": "Beit El-Umma - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Beit_El-Umma"
+        }
+      ],
+      "mainStation": "SAAD_ZAGHLOUL",
+      "mainStationSource": "https://www.cairo360.com/?p=1244929",
+      "note": "The position could not be checked against a second map.",
       "checked": false
     },
     {
@@ -151,10 +341,33 @@
       "category": "mosque",
       "lat": 30.031667,
       "lon": 31.241944,
-      "textEn": "One of the largest and most important mosques in Cairo. Its shrine is said to hold the tomb of Sayyida Zainab, granddaughter of the Prophet Muhammad.",
-      "textAr": "من أكبر مساجد القاهرة وأهمها. يُقال إن ضريحه يضم قبر السيدة زينب حفيدة النبي محمد.",
-      "source": "https://en.wikipedia.org/wiki/Sayyida_Zainab_Mosque,_Cairo",
-      "wikidata": "Q12243214",
+      "textEn": "One of the largest and best-known mosques in Cairo, in the Sayyida Zainab district. It is built around a shrine that is said to hold the tomb of Sayyida Zainab, granddaughter of the Prophet Muhammad, although historians disagree about who is buried there. The tomb has a metal screen around it and a high dome above it. The present building dates from the 1940s. Each year, in the Islamic month of Rajab, crowds come for her moulid, a religious festival.",
+      "textAr": "من أكبر مساجد القاهرة وأشهرها، ويقع في حي السيدة زينب. بُني حول ضريح يُقال إن فيه قبر السيدة زينب حفيدة النبي محمد، لكن المؤرخين اختلفوا في صاحبة القبر. يحيط بالضريح سياج من المعدن وتعلوه قبة عالية. يعود المبنى الحالي إلى أربعينيات القرن العشرين. وفي شهر رجب من كل عام يأتي زوار كثيرون للاحتفال بمولد السيدة زينب.",
+      "sources": [
+        {
+          "title": "Sayyida Zainab Mosque, Cairo - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sayyida_Zainab_Mosque,_Cairo"
+        },
+        {
+          "title": "مسجد السيدة زينب.. ملاذ المساكين في قلب القاهرة - العين الإخبارية",
+          "url": "https://al-ain.com/article/sayeda-zainab-mosque-egypt"
+        },
+        {
+          "title": "Sayyida Zaynab Mosque - WikiShia",
+          "url": "https://en.wikishia.net/view/Sayyida_Zaynab_Mosque"
+        },
+        {
+          "title": "Mosque of Al Sayeda Zeinab - Memphis Tours",
+          "url": "https://www.memphistours.com/egypt/mosque-of-al-sayeda-zeinab"
+        },
+        {
+          "title": "Al-Sayeda Zeinab Station, Line 1 - cairometro.org",
+          "url": "https://cairometro.org/line-1/al-sayeda-zeinab/"
+        }
+      ],
+      "mainStation": "AL_SAYEDA_ZEINAB",
+      "mainStationSource": "https://cairometro.org/line-1/al-sayeda-zeinab/",
+      "note": "The text says historians disagree about who is buried here. Check that you are happy with this wording.",
       "checked": false
     },
     {
@@ -164,10 +377,32 @@
       "category": "mosque",
       "lat": 30.028889,
       "lon": 31.249444,
-      "textEn": "The oldest well-preserved mosque in Egypt, built between 876 and 879. It has a large open courtyard surrounded by rows of pointed arches.",
-      "textAr": "أقدم مسجد في مصر ما زال محتفظًا بحالته، وبُني بين عامي 876 و879. له صحن مكشوف واسع تحيط به صفوف من العقود المدببة.",
-      "source": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
-      "wikidata": "Q915413",
+      "textEn": "A very old mosque, built between 876 and 879, and the oldest in Egypt that still keeps most of its original form. Ahmad ibn Tulun, the ruler of Egypt, built it for his new capital city, al-Qata'i. Visitors see a wide open courtyard with rows of pointed arches, carved plaster decoration, and an unusual minaret with a spiral staircase on the outside. It is in the Sayyida Zainab area of historic Islamic Cairo.",
+      "textAr": "مسجد أثري بُني بين عامي 876 و879 بأمر من أحمد بن طولون حاكم مصر، في عاصمته الجديدة القطائع. وهو أقدم مسجد في مصر ما زال محتفظًا بمعظم شكله الأصلي. يرى الزائر صحنًا واسعًا مكشوفًا تحيط به صفوف من العقود المدببة، وزخارف محفورة في الجص، ومئذنة غير مألوفة يدور سلمها الحلزوني من الخارج. يقع في منطقة السيدة زينب بالقاهرة الإسلامية.",
+      "sources": [
+        {
+          "title": "Mosque of Ibn Tulun - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun"
+        },
+        {
+          "title": "Ibn Tulun Mosque - Muslim Heritage",
+          "url": "https://muslimheritage.com/ibn-tulun-mosque/"
+        },
+        {
+          "title": "This majestic mosque stands out in the city of a thousand minarets - Apollo Magazine",
+          "url": "https://apollo-magazine.com/mosque-ahmad-ibn-tulun-cairo/"
+        },
+        {
+          "title": "Ibn Tulun Mosque - Barcelo travel guide",
+          "url": "https://www.barcelo.com/guia-turismo/en/egypt/el-cairo/things-to-do/ibn-tulun-mosque/"
+        },
+        {
+          "title": "Mosque of Ibn Tulun Cairo - Egypt Tours Group",
+          "url": "https://egypttoursgroup.com/mosque-of-ibn-tulun-cairo/"
+        }
+      ],
+      "mainStation": "AL_SAYEDA_ZEINAB",
+      "mainStationSource": "https://egypttoursgroup.com/mosque-of-ibn-tulun-cairo/",
       "checked": false
     },
     {
@@ -177,10 +412,28 @@
       "category": "palace",
       "lat": 30.0274,
       "lon": 31.2298,
-      "textEn": "A prince's palace on Rhoda Island in the Nile, now a museum. Five buildings in different styles stand inside large gardens.",
-      "textAr": "قصر أمير في جزيرة الروضة على النيل، وهو الآن متحف. يضم خمسة مبانٍ مختلفة الطراز داخل حدائق واسعة.",
-      "source": "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum",
-      "wikidata": "Q2586045",
+      "textEn": "The former palace of Prince Mohamed Ali, son of Khedive Tewfik, now a museum. It stands on Rhoda Island in the Nile, in the Manial district. It was built between about 1900 and 1929 and mixes Ottoman, Mamluk, Persian, Moroccan and other Islamic styles. The walled grounds hold the prince's living quarters, reception halls, a throne hall, a mosque, a clock tower and a hunting museum, with a large garden of rare trees and plants around them.",
+      "textAr": "القصر السابق للأمير محمد علي ابن الخديوي توفيق، وهو الآن متحف. يقع في جزيرة الروضة على النيل، في حي المنيل. بُني بين عامي 1900 و1929 تقريبًا، ويجمع بين طرز إسلامية متنوعة، منها العثماني والمملوكي والفارسي والمغربي. تضم أرض القصر المحاطة بسور سراي الإقامة وسراي الاستقبال وقاعة العرش ومسجدًا وبرج ساعة ومتحفًا للصيد، وتحيط بها حديقة واسعة فيها أشجار ونباتات نادرة.",
+      "sources": [
+        {
+          "title": "Manial Palace Museum - Egyptian Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/museums/manial-palace-museum/"
+        },
+        {
+          "title": "Manial Palace Museum: Visit - Egyptian Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/en/subportals-group/manial-palace-museum/manial-palace-1-visit"
+        },
+        {
+          "title": "Manial Palace and Museum - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Manial_Palace_and_Museum"
+        },
+        {
+          "title": "Manial Palace - Egypt Tours Plus",
+          "url": "https://www.egypttoursplus.com/manial-palace/"
+        }
+      ],
+      "mainStation": "AL_SAYEDA_ZEINAB",
+      "mainStationSource": "https://egymonuments.gov.eg/en/subportals-group/manial-palace-museum/manial-palace-1-visit",
       "checked": false
     },
     {
@@ -190,10 +443,40 @@
       "category": "museum",
       "lat": 30.00563,
       "lon": 31.23055,
-      "textEn": "A museum in Old Cairo with the largest collection of Coptic Christian artifacts in the world. Marcus Simaika founded it in 1908.",
-      "textAr": "متحف في مصر القديمة يضم أكبر مجموعة من الآثار القبطية المسيحية في العالم. أسسه مرقس سميكة عام 1908.",
-      "source": "https://en.wikipedia.org/wiki/Coptic_Museum",
-      "wikidata": "Q1784177",
+      "textEn": "A museum about Egypt's Christian history, with the largest collection of Coptic artifacts in the world. Marcus Simaika Pasha founded it in 1908 and it opened in 1910. Visitors can see icons, old manuscripts, textiles, metalwork, wall paintings, and carved wood and stone. The collection covers the Christian era that links ancient Egypt with the Islamic period. It is in Old Cairo, inside the area of the Roman fortress of Babylon and next to the Hanging Church.",
+      "textAr": "متحف عن تاريخ مصر المسيحي، يضم أكبر مجموعة من الآثار القبطية في العالم. أسسه مرقس سميكة باشا عام 1908 وافتُتح عام 1910. يشاهد الزائر فيه أيقونات ومخطوطات قديمة ومنسوجات ومشغولات معدنية ورسومًا جدارية وأعمالًا منحوتة من الخشب والحجر. تمثل المجموعة العصر المسيحي الذي يصل بين مصر القديمة والعصر الإسلامي. يقع في حي مصر القديمة، داخل منطقة حصن بابليون الروماني وبجوار الكنيسة المعلقة.",
+      "sources": [
+        {
+          "title": "Coptic Museum - Egyptian Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/en/subportals-group/coptic-museum/coptic-museum"
+        },
+        {
+          "title": "The Coptic Museum - Egyptian Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/en/museums/the-coptic-museum"
+        },
+        {
+          "title": "Coptic Museum - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coptic_Museum"
+        },
+        {
+          "title": "المتحف القبطي - ويكيبيديا",
+          "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D9%82%D8%A8%D8%B7%D9%8A"
+        },
+        {
+          "title": "Captivating Coptic Cairo - Daily News Egypt",
+          "url": "https://www.dailynewsegypt.com/2013/01/17/captivating-coptic-cairo/"
+        },
+        {
+          "title": "Coptic Cairo - Egypt Uncovered",
+          "url": "https://egypt-uncovered.com/blog/coptic-cairo"
+        },
+        {
+          "title": "Cairo/Old Cairo - Wikivoyage",
+          "url": "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo"
+        }
+      ],
+      "mainStation": "MAR_GIRGIS",
+      "mainStationSource": "https://en.wikivoyage.org/wiki/Cairo/Old_Cairo",
       "checked": false
     },
     {
@@ -203,10 +486,28 @@
       "category": "church",
       "lat": 30.0054,
       "lon": 31.2301,
-      "textEn": "One of the oldest churches in Egypt, in Old Cairo. It is called hanging because it was built above a gatehouse of the Roman Babylon Fortress.",
-      "textAr": "من أقدم الكنائس في مصر، وتقع في مصر القديمة. سُميت المعلقة لأنها بُنيت فوق بوابة حصن بابليون الروماني.",
-      "source": "https://en.wikipedia.org/wiki/Hanging_Church",
-      "wikidata": "Q2422298",
+      "textEn": "A famous Coptic Orthodox church dedicated to the Virgin Mary, and one of the oldest churches in Egypt. It is called hanging because it was built over the gate towers of the Roman fortress of Babylon, above a passage. Visitors climb a flight of steps to see its many icons, marble columns, marble pulpit, and wooden ceiling shaped like Noah's Ark. Coptic popes had their seat here from the eleventh to the fourteenth century. It is in Old Cairo.",
+      "textAr": "كنيسة قبطية أرثوذكسية شهيرة على اسم السيدة العذراء مريم، وهي من أقدم الكنائس في مصر. سُميت المعلقة لأنها بُنيت فوق أبراج بوابة حصن بابليون الروماني، بحيث يمر أسفلها ممر. يصعد الزائر إليها على درج، ويشاهد فيها أيقونات كثيرة وأعمدة ومنبرًا من الرخام وسقفًا خشبيًا على شكل سفينة نوح. كانت مقرًا لبابوات الأقباط من القرن الحادي عشر إلى القرن الرابع عشر. تقع في حي مصر القديمة.",
+      "sources": [
+        {
+          "title": "The Hanging Church - Egyptian Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-hanging-church"
+        },
+        {
+          "title": "Hanging Church Cairo: History, Icons, Hours and Visiting - cairotourism.org",
+          "url": "https://www.cairotourism.org/the-hanging-church-al-muallaqa-complete-visitor-guide/"
+        },
+        {
+          "title": "Captivating Coptic Cairo - Daily News Egypt",
+          "url": "https://www.dailynewsegypt.com/2013/01/17/captivating-coptic-cairo/"
+        },
+        {
+          "title": "Hanging Church - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hanging_Church"
+        }
+      ],
+      "mainStation": "MAR_GIRGIS",
+      "mainStationSource": "https://www.dailynewsegypt.com/2013/01/17/captivating-coptic-cairo/",
       "checked": false
     },
     {
@@ -216,10 +517,28 @@
       "category": "synagogue",
       "lat": 30.00581,
       "lon": 31.23097,
-      "textEn": "A historic former synagogue in Old Cairo. Local folklore says baby Moses was found at this place.",
-      "textAr": "معبد يهودي تاريخي في مصر القديمة لم يعد مستخدمًا للعبادة. تقول الروايات الشعبية إن النبي موسى عُثر عليه رضيعًا في هذا المكان.",
-      "source": "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue",
-      "wikidata": "Q2474653",
+      "textEn": "A historic Jewish synagogue in Old Cairo, behind the Hanging Church. It is no longer used for worship and is now a heritage site for visitors. It is famous for the Cairo Geniza, a huge store of old Jewish manuscripts found here in the nineteenth century, many of them now in Cambridge, England. The present building dates from the 1890s and has a central pulpit and mother-of-pearl decoration. Local legend says baby Moses was found at this spot.",
+      "textAr": "معبد يهودي تاريخي في حي مصر القديمة، خلف الكنيسة المعلقة. لم يعد مستخدمًا للعبادة، وأصبح موقعًا تراثيًا للزوار. اشتهر بوثائق الجنيزا، وهي مجموعة ضخمة من المخطوطات اليهودية القديمة عُثر عليها فيه في القرن التاسع عشر، ويوجد كثير منها الآن في مدينة كامبريدج في إنجلترا. يعود المبنى الحالي إلى تسعينيات القرن التاسع عشر، وفي وسطه منصة للقراءة، وفيه زخارف مطعمة بالصدف. تقول رواية شعبية إن النبي موسى عُثر عليه رضيعًا في هذا المكان.",
+      "sources": [
+        {
+          "title": "Ben Ezra Synagogue - Egyptian Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/en/monuments/ben-ezra-synagogue"
+        },
+        {
+          "title": "Ben Ezra Synagogue: A Different Side of Old Cairo - Cairo 360",
+          "url": "https://www.cairo360.com/article/sights-travel/ben-ezra-synagogue-a-different-side-of-old-cairo/"
+        },
+        {
+          "title": "Discarded history - University of Cambridge",
+          "url": "https://cam.ac.uk/node/232421"
+        },
+        {
+          "title": "Ben Ezra Synagogue - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue"
+        }
+      ],
+      "mainStation": "MAR_GIRGIS",
+      "mainStationSource": "https://www.cairo360.com/article/sights-travel/ben-ezra-synagogue-a-different-side-of-old-cairo/",
       "checked": false
     },
     {
@@ -229,10 +548,24 @@
       "category": "mosque",
       "lat": 30.01,
       "lon": 31.233056,
-      "textEn": "The site of the first mosque built in Egypt, founded around 642 in Fustat, the capital at that time. It is named after the commander Amr ibn al-As.",
-      "textAr": "موقع أول مسجد بُني في مصر، وأُسس نحو عام 642 في الفسطاط، العاصمة في ذلك الوقت. سُمي على اسم القائد عمرو بن العاص.",
-      "source": "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque",
-      "wikidata": "Q683511",
+      "textEn": "A large historic mosque in Old Cairo, on the site of the first mosque built in Egypt. The Muslim commander Amr ibn al-As founded it around 642 in Fustat, the country's first Islamic capital. Rulers rebuilt and enlarged it many times, and most of today's building is a twentieth-century reconstruction. Visitors can see a wide open courtyard with arcades around it, a domed pavilion in the middle, and a prayer hall with many columns taken from older buildings.",
+      "textAr": "جامع تاريخي كبير في مصر القديمة، يقع في موضع أول مسجد بُني في مصر. أسسه القائد عمرو بن العاص نحو عام 642 في الفسطاط، أول عاصمة إسلامية للبلاد. أعاد الحكام بناءه ووسّعوه مرات كثيرة، وأُعيد بناء معظم المسجد الحالي في القرن العشرين. يرى الزائر صحنًا واسعًا مكشوفًا تحيط به الأروقة ويتوسطه بناء صغير تعلوه قبة، وقاعة للصلاة فيها أعمدة كثيرة أُخذت من مبانٍ أقدم.",
+      "sources": [
+        {
+          "title": "The Mosque of Amr ibn al-As, Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/monuments/the-mosque-of-amr-ibn-al-as"
+        },
+        {
+          "title": "Mosquée Amr Ibn Al-As, Guide du Routard",
+          "url": "https://www.routard.com/fr/guide/moyen-orient/egypte/le-caire-et-ses-environs/le-caire/mosquee-amr-ibn-al-as"
+        },
+        {
+          "title": "Amr ibn al-As Mosque, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Amr_ibn_al-As_Mosque"
+        }
+      ],
+      "mainStation": "MAR_GIRGIS",
+      "mainStationSource": "https://www.routard.com/fr/guide/moyen-orient/egypte/le-caire-et-ses-environs/le-caire/mosquee-amr-ibn-al-as",
       "checked": false
     },
     {
@@ -242,10 +575,29 @@
       "category": "museum",
       "lat": 30.007222,
       "lon": 31.225278,
-      "textEn": "A museum about the singer Umm Kulthum, in the Manesterli Palace on Rhoda Island. It shows her concert clothes, her glasses and her famous handkerchief.",
-      "textAr": "متحف عن المطربة أم كلثوم في قصر المانسترلي بجزيرة الروضة. يعرض ملابس حفلاتها ونظارتها ومنديلها الشهير.",
-      "source": "https://en.wikipedia.org/wiki/Umm_Kulthum_Museum",
-      "wikidata": "Q7881638",
+      "textEn": "A museum about Umm Kulthum (also spelled Om Kalthoum), the famous Egyptian singer known as the Star of the East. It is at the southern end of Rhoda Island in the Nile, in a building attached to the Manasterly Palace and beside the Nilometer. Visitors can see her concert dresses, sunglasses, handkerchiefs, oud, medals and letters she received, and watch a short documentary film about her life. The palace was built in 1851 and the museum opened in 2001.",
+      "textAr": "متحف عن أم كلثوم، المطربة المصرية الشهيرة الملقبة بكوكب الشرق. يقع في الطرف الجنوبي من جزيرة الروضة وسط النيل، في مبنى ملحق بقصر المانسترلي بجوار مقياس النيل. يعرض فساتين حفلاتها ونظارتها الشمسية ومناديلها وعودها وأوسمتها ورسائل وصلت إليها، ويمكن للزائر مشاهدة فيلم تسجيلي قصير عن حياتها. بُني القصر عام 1851 وافتُتح المتحف عام 2001.",
+      "sources": [
+        {
+          "title": "Umm Kulthum's belongings in her museum, Maspero (Arabic)",
+          "url": "https://www.maspero.eg/radio-and-tv-magazine-art/2025/02/01/839905/%D8%B9%D8%B4%D8%A7%D9%82-%D9%81%D9%89-%D9%85%D8%AA%D8%AD%D9%81%D9%87%D8%A7-%D9%85%D9%82%D8%AA%D9%86%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D8%AA"
+        },
+        {
+          "title": "Umm Kulthum Museum report, Asharq Al-Awsat (Arabic)",
+          "url": "https://aawsat.com/node/5110081"
+        },
+        {
+          "title": "Umm Kulthum Museum, Destinations.ai Cairo guide",
+          "url": "https://destinations.ai/cairo/attractions/umm-kulthum-museum/"
+        },
+        {
+          "title": "Umm Kulthum Museum, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Umm_Kulthum_Museum"
+        }
+      ],
+      "mainStation": "EL_MALEK_EL_SALEH",
+      "mainStationSource": "https://cairometro.org/line-1/el-malek-el-saleh/",
+      "note": "Sources disagree on the station. The metro's own station text says El Malek El Saleh; other guides say Mar Girgis, which is shorter only if the footbridge to Rhoda Island is open.",
       "checked": false
     },
     {
@@ -255,10 +607,32 @@
       "category": "university",
       "lat": 30.0276,
       "lon": 31.21014,
-      "textEn": "A large public university in Giza, founded in 1908. It is one of the oldest universities in Egypt.",
-      "textAr": "جامعة حكومية كبيرة في الجيزة تأسست عام 1908، وهي من أقدم الجامعات في مصر.",
-      "source": "https://en.wikipedia.org/wiki/Cairo_University",
-      "wikidata": "Q194445",
+      "textEn": "A large public university in Giza, across the Nile from Cairo, and one of the oldest universities in Egypt. It opened in 1908 as the Egyptian University, became a state university in 1925, and took its present name after the 1952 revolution. Its best-known building is the main celebration hall, which has a huge dome and about 4,000 seats. US President Barack Obama gave a speech here in 2009. Orman Garden and Giza Zoo are nearby.",
+      "textAr": "جامعة حكومية كبيرة في الجيزة على الضفة المقابلة للقاهرة من النيل، وهي من أقدم الجامعات في مصر. افتُتحت عام 1908 باسم الجامعة المصرية، وأصبحت جامعة حكومية عام 1925، ثم أخذت اسمها الحالي بعد ثورة 1952. أشهر مبانيها قاعة الاحتفالات الكبرى ذات القبة الضخمة، وتتسع لنحو أربعة آلاف شخص. ألقى فيها الرئيس الأمريكي باراك أوباما خطابًا عام 2009. وبالقرب منها حديقة الأورمان وحديقة الحيوان.",
+      "sources": [
+        {
+          "title": "The story of the Cairo University dome, Shbabbek (Arabic)",
+          "url": "https://shbabbek.com/SH-112447"
+        },
+        {
+          "title": "Cairo University, Asharq Al-Awsat (Arabic)",
+          "url": "https://aawsat.com/node/614296"
+        },
+        {
+          "title": "Cairo University Is Inaugurated, EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/history/cairo-university-inaugurated"
+        },
+        {
+          "title": "Cairo University station, Cairo Metro information site",
+          "url": "https://cairometro.org/line-2/cairo-university/"
+        },
+        {
+          "title": "Cairo University, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cairo_University"
+        }
+      ],
+      "mainStation": "CAIRO_UNIVERSITY",
+      "mainStationSource": "https://cairometro.org/line-2/cairo-university/",
       "checked": false
     },
     {
@@ -268,10 +642,25 @@
       "category": "garden",
       "lat": 30.029167,
       "lon": 31.213056,
-      "textEn": "A botanical garden in Giza with roses, cactus plants, a rock garden and a lotus pond. It was founded in 1875.",
-      "textAr": "حديقة نباتية في الجيزة بها ورود وصبار وحديقة صخرية وبركة لوتس. أُنشئت عام 1875.",
-      "source": "https://en.wikipedia.org/wiki/Orman_Garden",
-      "wikidata": "Q4991033",
+      "textEn": "A botanical garden in Giza with flowers, roses, cactus plants, palms and rare trees. It also has a rock garden and a pond with lotus and papyrus plants. It is next to Giza Zoo and near Cairo University. Khedive Ismail founded it in 1875 as part of his palace grounds, and it later became a public garden. Its name comes from the Turkish word for forest. The garden is known for its spring flower exhibition.",
+      "textAr": "حديقة نباتية في الجيزة فيها زهور وورود ونباتات صبار ونخيل وأشجار نادرة، وبها أيضًا حديقة صخرية وبركة ينمو فيها اللوتس والبردي. تقع بجوار حديقة الحيوان وبالقرب من جامعة القاهرة. أنشأها الخديوي إسماعيل عام 1875 ضمن حدائق قصره، ثم أصبحت حديقة عامة. اسمها مأخوذ من كلمة تركية معناها الغابة، وهي معروفة بمعرض زهور الربيع.",
+      "sources": [
+        {
+          "title": "Orman Garden, ConnollyCove",
+          "url": "https://www.connollycove.com/orman-garden/"
+        },
+        {
+          "title": "Orman Garden guide, Audiala",
+          "url": "https://audiala.com/en/egypt/giza-governorate/orman-garden/"
+        },
+        {
+          "title": "Orman Garden, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Orman_Garden"
+        }
+      ],
+      "mainStation": "CAIRO_UNIVERSITY",
+      "mainStationSource": "https://cairometro.org/line-2/cairo-university/",
+      "note": "Check before the demo: one source says it closed in July 2023 for redevelopment, another says it reopened in September 2025. The Dokki walk may also be shorter (about 1.1 km against 1.7 km).",
       "checked": false
     },
     {
@@ -281,10 +670,28 @@
       "category": "church",
       "lat": 30.072222,
       "lon": 31.275556,
-      "textEn": "A large cathedral in Abbassia and the seat of the Coptic Orthodox Pope. It opened in 1968 and keeps relics of Saint Mark.",
-      "textAr": "كاتدرائية كبيرة في العباسية ومقر بابا الأقباط الأرثوذكس. افتُتحت عام 1968 وتحتفظ برفات القديس مرقس.",
-      "source": "https://en.wikipedia.org/wiki/Saint_Mark%27s_Coptic_Orthodox_Cathedral",
-      "wikidata": "Q1477289",
+      "textEn": "A large Coptic Orthodox Christian cathedral in Abbassia, Cairo. It is the seat of the Coptic Pope, whose residence is in the same grounds. The foundation stone was laid in 1965, and the church opened in June 1968 under Pope Cyril VI. It is dedicated to Saint Mark, who by tradition founded the Coptic Church. Inside are many icons and an altar that keeps relics believed to be the saint's, returned by Pope Paul VI in 1968.",
+      "textAr": "كاتدرائية كبيرة للأقباط الأرثوذكس في العباسية بالقاهرة، وهي مقر بابا الكنيسة القبطية، ومقر إقامته في الأرض نفسها. وُضع حجر أساسها عام 1965 وافتُتحت في يونيو 1968 في عهد البابا كيرلس السادس. تحمل اسم القديس مرقس، مؤسس الكنيسة القبطية بحسب التقليد. بداخلها أيقونات كثيرة ومذبح يحفظ رفاتًا يُعتقد أنه للقديس، أعاده البابا بولس السادس عام 1968.",
+      "sources": [
+        {
+          "title": "When Paul VI returned the relics of St. Mark to the Copts, Abouna",
+          "url": "https://encms.abouna.org/node/39734"
+        },
+        {
+          "title": "History of the cathedral in Abbassia, Youm7 (Arabic)",
+          "url": "https://www.youm7.com/5758331"
+        },
+        {
+          "title": "Abbasiya station and the cathedral, Watani International",
+          "url": "https://en.wataninet.com/?p=37651"
+        },
+        {
+          "title": "Saint Mark's Coptic Orthodox Cathedral, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Saint_Mark%27s_Coptic_Orthodox_Cathedral"
+        }
+      ],
+      "mainStation": "EL_DEMERDASH",
+      "mainStationSource": "https://cairometro.org/line-1/el-demerdash/",
       "checked": false
     },
     {
@@ -294,10 +701,24 @@
       "category": "sport",
       "lat": 30.069167,
       "lon": 31.312222,
-      "textEn": "A large sports stadium in Nasr City with about 75,000 seats. It opened in 1960.",
-      "textAr": "ملعب رياضي كبير في مدينة نصر يتسع لنحو 75 ألف متفرج. افتُتح عام 1960.",
-      "source": "https://en.wikipedia.org/wiki/Cairo_International_Stadium",
-      "wikidata": "Q158985",
+      "textEn": "A large sports stadium in Nasr City, in the north-east of Cairo, with about 75,000 seats. People come here to watch football, including matches of the Egypt national team and big games of the clubs Al Ahly and Zamalek. The German architect Werner March designed it, and President Gamal Abdel Nasser opened it in July 1960. Its first name was Nasser Stadium. It hosted the opening match and the final of the 2006 Africa Cup of Nations.",
+      "textAr": "ملعب رياضي كبير في مدينة نصر شمال شرق القاهرة، يتسع لنحو 75 ألف متفرج. يأتي إليه الناس لمشاهدة كرة القدم، ومنها مباريات منتخب مصر والمباريات الكبيرة للأهلي والزمالك. صممه المهندس الألماني فيرنر مارش، وافتتحه الرئيس جمال عبد الناصر في يوليو 1960، وكان اسمه الأول استاد ناصر. استضاف مباراة الافتتاح والمباراة النهائية لكأس الأمم الأفريقية عام 2006.",
+      "sources": [
+        {
+          "title": "Cairo International Stadium, Arab Center for Architecture",
+          "url": "https://arab-architecture.org/db/building/cairo-international-stadium"
+        },
+        {
+          "title": "Cairo International Stadium, The Stadium Guide",
+          "url": "https://www.stadiumguide.com/?p=18384"
+        },
+        {
+          "title": "Cairo International Stadium, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cairo_International_Stadium"
+        }
+      ],
+      "mainStation": "STADIUM",
+      "mainStationSource": "https://cairometro.org/line-3/stadium/",
       "checked": false
     },
     {
@@ -307,10 +728,24 @@
       "category": "palace",
       "lat": 30.086667,
       "lon": 31.330278,
-      "textEn": "An unusual mansion in Heliopolis that looks like a Hindu temple. It was built in the early 1900s for the Belgian businessman Édouard Empain.",
-      "textAr": "قصر مميز في مصر الجديدة يشبه المعابد الهندوسية. بُني في أوائل القرن العشرين لرجل الأعمال البلجيكي إدوارد إمبان.",
-      "source": "https://en.wikipedia.org/wiki/Baron_Empain_Palace",
-      "wikidata": "Q808618",
+      "textEn": "An unusual palace in Heliopolis that looks like a Hindu temple, with a tall tower and carved figures of gods, dancers and snakes on the outside. The French architect Alexandre Marcel built it between 1907 and 1911 for Baron Edouard Empain, the Belgian businessman who founded Heliopolis. Visitors can see the old halls, displays about the history of Heliopolis, the large garden, and a view over the district from the roof terrace.",
+      "textAr": "قصر مميز في مصر الجديدة يشبه المعابد الهندوسية، له برج عالٍ وعلى جدرانه الخارجية منحوتات لآلهة وراقصات وثعابين. بناه المعماري الفرنسي ألكسندر مارسيل بين عامي 1907 و1911 للبارون إدوارد إمبان، رجل الأعمال البلجيكي الذي أسس حي مصر الجديدة. يرى الزائر قاعات القصر القديمة ومعروضات عن تاريخ الحي والحديقة الواسعة، ويطل على المنطقة من شرفة السطح.",
+      "sources": [
+        {
+          "title": "Baron Empain Palace, Ministry of Tourism and Antiquities",
+          "url": "https://egymonuments.gov.eg/monuments/baron-empain-palace"
+        },
+        {
+          "title": "Baron Palace, Flying Carpet Tours",
+          "url": "https://www.flyingcarpettours.com/Attractions/Egypt-Attractions/Cairo-Attraction/Baron-Palace"
+        },
+        {
+          "title": "Baron Empain Palace, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Baron_Empain_Palace"
+        }
+      ],
+      "mainStation": "KOLEYET_EL_BANAT",
+      "mainStationSource": "https://cairometro.org/line-3/koleyet-el-banat/",
       "checked": false
     },
     {
@@ -320,10 +755,28 @@
       "category": "garden",
       "lat": 29.848854,
       "lon": 31.340224,
-      "textEn": "A public garden in Helwan in an Asian style, designed by the architect Zulfiqar Pasha. It covers about 10 acres.",
-      "textAr": "حديقة عامة في حلوان على الطراز الآسيوي، صممها المهندس ذو الفقار باشا. تبلغ مساحتها نحو 10 أفدنة.",
-      "source": "https://en.wikipedia.org/wiki/Japanese_Garden_(Helwan)",
-      "wikidata": "Q20404979",
+      "textEn": "A public garden in Helwan, in the south of Cairo, designed in an Asian style. It has dozens of small Buddha statues around an artificial lake. Visitors can also see statues of elephants, three monkeys and a turtle carrying a dragon, and rest in Japanese-style shelters. Zulfiqar Pasha created it in the late 1910s, when rich Cairo families visited Helwan for its natural springs. It covers about 10 acres.",
+      "textAr": "حديقة عامة في حلوان جنوب القاهرة على الطراز الآسيوي. فيها عشرات من تماثيل بوذا الصغيرة حول بحيرة صناعية، وفيها أيضًا تماثيل لأفيال وثلاثة قرود وسلحفاة تحمل تنينًا، وأكشاك على الطراز الياباني يستريح فيها الزائر. أنشأها ذو الفقار باشا قبل عام 1920 بقليل، حين كان أثرياء القاهرة يقصدون حلوان لعيونها الطبيعية. تبلغ مساحتها نحو عشرة أفدنة.",
+      "sources": [
+        {
+          "title": "Restoring the statues of the Japanese Garden, Ahram Gate (Arabic)",
+          "url": "https://gate.ahram.org.eg/News/5983260.aspx"
+        },
+        {
+          "title": "Helwan's Japanese Garden, Daily News Egypt",
+          "url": "https://www.dailynewsegypt.com/2012/09/12/helwans-japanese-garden/"
+        },
+        {
+          "title": "Japanese Garden in Helwan, Cairo 360",
+          "url": "https://cairo360.com/?p=1245163"
+        },
+        {
+          "title": "Japanese Garden (Helwan), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Japanese_Garden_(Helwan)"
+        }
+      ],
+      "mainStation": "HELWAN",
+      "mainStationSource": "https://cairometro.org/line-1/helwan/",
       "checked": false
     }
   ]
