@@ -70,5 +70,3 @@ Each station has one `StopOnLine` node for every line that serves it. This lets 
 (:StopOnLine)-[:NEXT]->(:StopOnLine)           ride to the next stop
 (:StopOnLine)-[:TRANSFER_TO]->(:StopOnLine)    change line
 ```
-
-See [`docs/graph-plan.md`](docs/graph-plan.md) for the full model.
