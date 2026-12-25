@@ -72,7 +72,3 @@ Each station has one `StopOnLine` node for every line that serves it. This lets 
 ```
 
 See [`docs/graph-plan.md`](docs/graph-plan.md) for the full model.
-
-## Credits
-
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Map tiles from [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://openmaptiles.org).
