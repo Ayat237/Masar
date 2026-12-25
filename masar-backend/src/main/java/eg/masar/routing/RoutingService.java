@@ -5,15 +5,18 @@ import eg.masar.common.ErrorCode;
 import eg.masar.routing.dto.OriginMethod;
 import eg.masar.routing.dto.RoutePlanRequest;
 import eg.masar.routing.dto.RoutePlanResponse;
+import eg.masar.station.StationQueryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class RoutingService {
 
+    private final StationQueryService stations;
     private final PathFinder pathFinder;
     private final LegBuilder legBuilder;
     private final FareCalculator fareCalculator;
@@ -23,6 +26,12 @@ public class RoutingService {
         if (req.originStationId().equals(req.destinationStationId())) {
             throw ApiException.badRequest(ErrorCode.SAME_ORIGIN_AND_DESTINATION,
                     "Origin and destination are the same");
+        }
+
+        for (var id : List.of(req.originStationId(), req.destinationStationId())) {
+            if (!"OPEN".equals(stations.findById(id).status())) {
+                throw ApiException.conflict(ErrorCode.STATION_CLOSED, "Station is not open: " + id);
+            }
         }
 
         var pathResult = pathFinder.find(req.originStationId(), req.destinationStationId(), req.optimization());
@@ -52,7 +61,7 @@ public class RoutingService {
 
         return new RoutePlanResponse(
                 req.optimization(),
-                req.optimization(),
+                pathResult.applied(),
                 estimateType,
                 durationSec,
                 stopCount,

@@ -2,8 +2,8 @@ package eg.masar.line;
 
 import eg.masar.common.ApiException;
 import eg.masar.common.ErrorCode;
+import eg.masar.line.domain.Line;
 import eg.masar.line.dto.LineDetailDto;
-import eg.masar.line.dto.LineRefDto;
 import eg.masar.seed.SampleNetwork;
 import eg.masar.station.StationQueryService;
 import eg.masar.station.dto.StationDto;
@@ -24,19 +24,22 @@ public class LineService {
     private final LineRepository lineRepository;
     private final StationQueryService stationQueryService;
 
-    public List<LineRefDto> listAll() {
+    public List<LineDetailDto> listAll() {
         return lineRepository.findAll().stream()
                 .sorted(Comparator.comparing(l -> l.getLineId() == null ? "" : l.getLineId()))
-                .map(LineRefDto::from)
+                .map(this::toDetail)
                 .toList();
     }
 
     public LineDetailDto getById(String lineId) {
         var line = lineRepository.findById(lineId)
                 .orElseThrow(() -> ApiException.notFound(ErrorCode.LINE_NOT_FOUND, "Line not found: " + lineId));
+        return toDetail(line);
+    }
 
+    private LineDetailDto toDetail(Line line) {
         var services = SampleNetwork.LINES.stream()
-                .filter(l -> l.lineId().equals(lineId))
+                .filter(l -> l.lineId().equals(line.getLineId()))
                 .findFirst()
                 .map(seed -> seed.services().stream()
                         .map(this::hydrateService)

@@ -42,22 +42,27 @@ public class LegBuilder {
     }
 
     /**
-     * Pick the leg's "towards" station — the terminus of the line closer to the leg's end direction.
-     * Sample data has no direction info, so we pick the terminus whose sequence sits past the leg end.
+     * Pick the leg's "towards" station: a terminus that the train reaches by continuing past the leg's
+     * last stop. Before a branch several termini qualify, and the first by sequence is used.
      */
     private StationDto terminusFor(LineRefDto line, List<StationDto> stops) {
+        var firstStop = stops.get(0);
         var endStop = stops.get(stops.size() - 1);
         var resultOpt = neo4j.query("""
-                MATCH (l:Line {lineId: $lineId})-[:HAS_STOP]->(sol:StopOnLine)
-                WITH sol, size([(sol)-[:NEXT]->() | 1]) AS deg
-                WHERE deg = 1
-                MATCH (sol)-[:AT_STATION]->(t:Station)
-                WHERE t.stationId <> $excludeId
+                MATCH (l:Line {lineId: $lineId})-[:HAS_STOP]->(first:StopOnLine)-[:AT_STATION]->(:Station {stationId: $firstId})
+                MATCH (l)-[:HAS_STOP]->(last:StopOnLine)-[:AT_STATION]->(:Station {stationId: $lastId})
+                MATCH (l)-[:HAS_STOP]->(terminus:StopOnLine)
+                WHERE terminus <> first AND size([(terminus)-[:NEXT]->() | 1]) = 1
+                MATCH p = shortestPath((first)-[:NEXT*..80]->(terminus))
+                WITH p, last, terminus
+                WHERE last IN nodes(p)
+                MATCH (terminus)-[:AT_STATION]->(t:Station)
                 RETURN t.stationId AS id, t.nameEn AS nameEn, t.nameAr AS nameAr,
                        t.location.latitude AS lat, t.location.longitude AS lon, t.status AS status
+                ORDER BY terminus.sequence
                 LIMIT 1
                 """)
-                .bindAll(Map.of("lineId", line.id(), "excludeId", endStop.id()))
+                .bindAll(Map.of("lineId", line.id(), "firstId", firstStop.id(), "lastId", endStop.id()))
                 .fetch().one();
         if (resultOpt.isEmpty()) return endStop;
         var row = resultOpt.get();

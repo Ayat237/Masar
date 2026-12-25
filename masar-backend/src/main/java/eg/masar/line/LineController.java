@@ -1,7 +1,6 @@
 package eg.masar.line;
 
 import eg.masar.line.dto.LineDetailDto;
-import eg.masar.line.dto.LineRefDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,7 +17,7 @@ public class LineController {
     private final LineService lineService;
 
     @GetMapping
-    public List<LineRefDto> list() {
+    public List<LineDetailDto> list() {
         return lineService.listAll();
     }
 

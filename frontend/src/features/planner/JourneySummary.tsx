@@ -17,7 +17,11 @@ export function JourneySummary({ plan }: { plan: RoutePlan }) {
         <p className="text-xl font-bold">{t('route.changes', { count: plan.transferCount })}</p>
         <p className="text-muted">{timed ? t(`route.${plan.estimateType as 'ESTIMATED' | 'SCHEDULE_BASED'}`) : t('route.noTime')}</p>
       </div>
-      {plan.requestedPreference !== plan.appliedPreference && <Notice kind="warning">{t('route.fallback')}</Notice>}
+      {plan.requestedPreference !== plan.appliedPreference && (
+        <Notice kind="warning">
+          {t(plan.requestedPreference === 'FEWEST_TRANSFERS' ? 'route.fallbackChanges' : 'route.fallback')}
+        </Notice>
+      )}
     </div>
   )
 }

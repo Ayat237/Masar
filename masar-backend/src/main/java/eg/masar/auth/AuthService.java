@@ -57,12 +57,11 @@ public class AuthService {
 
         neo4j.query("""
                 MATCH (u:User {userId: $uid})
-                MATCH (c:Credential) WHERE elementId(c) = $credElementId OR c.id = $credId
+                MATCH (c:Credential {id: $credId})
                 MERGE (u)-[:HAS_CREDENTIAL]->(c)
                 """)
                 .bindAll(Map.of(
                         "uid", user.getUserId(),
-                        "credElementId", "",
                         "credId", credential.getId()))
                 .run();
 

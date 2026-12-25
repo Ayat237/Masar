@@ -48,6 +48,7 @@ export const en = {
     ESTIMATED: 'Estimate',
     SCHEDULE_BASED: 'Based on schedule',
     fallback: 'Travel times are missing, so this is the route with the fewest stops instead of the fastest.',
+    fallbackChanges: 'Fewest changes is not available right now, so this is the route with the fewest stops.',
     towards: 'Towards {{name}}',
     board: 'Board {{line}}',
     changeTo: 'Change to {{line}}',
@@ -75,7 +76,9 @@ export const en = {
   map: { label: 'Network map', loading: 'Loading map', failed: 'The map background did not load. Lines and stations still work.' },
   error: {
     NO_ROUTE: 'No route found between these stations. Try another station.',
-    SAME_STATION: 'From and To are the same station. Choose a different one.',
+    STATION_CLOSED: 'One of these stations is closed. Choose a different one.',
+    STATION_NOT_FOUND: 'We could not find that station.',
+    SAME_ORIGIN_AND_DESTINATION: 'From and To are the same station. Choose a different one.',
     NOT_FOUND: 'We could not find that page or station.',
     NETWORK: 'No connection. Check your internet and try again.',
     SERVER: 'Something went wrong on our side. Try again.',

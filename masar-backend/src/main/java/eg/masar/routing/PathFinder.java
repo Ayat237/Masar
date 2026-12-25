@@ -10,7 +10,7 @@ import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -22,13 +22,27 @@ public class PathFinder {
     private static final int MAX_HOPS = 80;
 
     private final Neo4jClient neo4j;
+    private final GraphProjectionService projection;
 
     public PathResult find(String fromStationId, String toStationId, Optimization optimization) {
         return switch (optimization) {
             case FEWEST_STOPS -> findFewestStops(fromStationId, toStationId);
-            case FASTEST -> findDijkstra(fromStationId, toStationId, GraphProjectionService.WEIGHT_FAST);
-            case FEWEST_TRANSFERS -> findDijkstra(fromStationId, toStationId, GraphProjectionService.WEIGHT_TRANSFER);
+            // Without real travel times "fastest" cannot be calculated, so report fewest stops instead.
+            case FASTEST -> travelTimesKnown()
+                    ? findDijkstra(fromStationId, toStationId, optimization, GraphProjectionService.WEIGHT_FAST)
+                    : findFewestStops(fromStationId, toStationId);
+            case FEWEST_TRANSFERS ->
+                    findDijkstra(fromStationId, toStationId, optimization, GraphProjectionService.WEIGHT_TRANSFER);
         };
+    }
+
+    private boolean travelTimesKnown() {
+        return neo4j.query("""
+                MATCH (:StopOnLine)-[r:NEXT]->(:StopOnLine)
+                RETURN count(r) > 0 AND count(r) = count(r.travelTimeSec) AS known
+                """)
+                .fetchAs(Boolean.class).mappedBy((ts, r) -> r.get("known").asBoolean())
+                .one().orElse(false);
     }
 
     private PathResult findFewestStops(String from, String to) {
@@ -39,6 +53,7 @@ public class PathFinder {
                 MATCH (toS)<-[:AT_STATION]-(sb:StopOnLine)
                 WITH sa, sb LIMIT 16
                 MATCH p = shortestPath((sa)-[:NEXT|TRANSFER_TO*..%d]->(sb))
+                WHERE none(n IN nodes(p) WHERE n.stopOnLineId IN $closedStops)
                 WITH p, length(p) AS hops
                 ORDER BY hops ASC LIMIT 1
                 UNWIND range(0, size(nodes(p))-1) AS idx
@@ -55,15 +70,19 @@ public class PathFinder {
                 """.formatted(MAX_HOPS);
 
         var steps = neo4j.query(cypher)
-                .bindAll(Map.of("from", from, "to", to))
+                .bindAll(Map.of("from", from, "to", to, "closedStops", List.copyOf(projection.closedStopIds())))
                 .fetchAs(RowAndCost.class).mappedBy((ts, r) -> toRowAndCost(r))
                 .all();
-        if (steps.isEmpty()) return new PathResult(List.of(), null);
-        var cost = steps.iterator().next().cost();
-        return new PathResult(steps.stream().map(RowAndCost::step).toList(), cost);
+        return toResult(steps, Optimization.FEWEST_STOPS);
     }
 
-    private PathResult findDijkstra(String from, String to, String weightProperty) {
+    private static PathResult toResult(Collection<RowAndCost> steps, Optimization applied) {
+        if (steps.isEmpty()) return new PathResult(List.of(), null, applied);
+        var cost = steps.iterator().next().cost();
+        return new PathResult(steps.stream().map(RowAndCost::step).toList(), cost, applied);
+    }
+
+    private PathResult findDijkstra(String from, String to, Optimization optimization, String weightProperty) {
         var cypher = """
                 MATCH (fromS:Station {stationId: $from}), (toS:Station {stationId: $to})
                 WHERE fromS.status = 'OPEN' AND toS.status = 'OPEN'
@@ -93,6 +112,7 @@ public class PathFinder {
                 """;
 
         try {
+            projection.refreshIfStationsChanged();
             var steps = neo4j.query(cypher)
                     .bindAll(Map.of(
                             "from", from, "to", to,
@@ -100,11 +120,10 @@ public class PathFinder {
                             "weight", weightProperty))
                     .fetchAs(RowAndCost.class).mappedBy((ts, r) -> toRowAndCost(r))
                     .all();
-            if (steps.isEmpty()) return new PathResult(List.of(), null);
-            var cost = steps.iterator().next().cost();
-            return new PathResult(steps.stream().map(RowAndCost::step).toList(), cost);
+            return toResult(steps, optimization);
         } catch (Exception e) {
             log.warn("GDS Dijkstra failed ({}): {}. Falling back to FEWEST_STOPS.", weightProperty, e.getMessage());
+            projection.invalidate();
             return findFewestStops(from, to);
         }
     }
@@ -145,7 +164,4 @@ public class PathFinder {
         }
         return out;
     }
-
-    @SuppressWarnings("unused")
-    private static final Comparator<PathStep> UNUSED = Comparator.comparing(s -> s.station().id());
 }

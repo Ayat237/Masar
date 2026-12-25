@@ -23,7 +23,7 @@ export const handlers = [
   http.post('*/api/v1/routes/plan', async ({ request }) => {
     const b = (await request.json()) as PlanRequest
     await delay(350)
-    if (b.originStationId === b.destinationStationId) return fail('SAME_STATION', 400)
+    if (b.originStationId === b.destinationStationId) return fail('SAME_ORIGIN_AND_DESTINATION', 400)
     const route = plan(b.originStationId, b.destinationStationId, b.optimization)
     return route ? HttpResponse.json(route) : fail('NO_ROUTE', 404)
   }),
