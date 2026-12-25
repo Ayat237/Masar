@@ -48,7 +48,7 @@ public class StationQueryService {
                 OPTIONAL MATCH (s)<-[:AT_STATION]-(:StopOnLine)<-[:HAS_STOP]-(l:Line)
                 WITH s, l
                 RETURN %s
-                ORDER BY s.nameEn ASC
+                ORDER BY nameEn ASC
                 LIMIT $limit
                 """.formatted(
                 hasMode ? "WHERE EXISTS { MATCH (s)<-[:AT_STATION]-(:StopOnLine)<-[:HAS_STOP]-(lm:Line {mode: $mode}) }" : "",
@@ -70,7 +70,7 @@ public class StationQueryService {
                 OPTIONAL MATCH (s)<-[:AT_STATION]-(:StopOnLine)<-[:HAS_STOP]-(l:Line)
                 WITH s, score, l
                 RETURN %s, score
-                ORDER BY score DESC, s.nameEn ASC
+                ORDER BY score DESC, nameEn ASC
                 LIMIT $limit
                 """.formatted(
                 mode != null ? "WHERE EXISTS { MATCH (s)<-[:AT_STATION]-(:StopOnLine)<-[:HAS_STOP]-(lm:Line {mode: $mode}) }" : "",
@@ -120,7 +120,7 @@ public class StationQueryService {
                 OPTIONAL MATCH (s)<-[:AT_STATION]-(:StopOnLine)<-[:HAS_STOP]-(l:Line)
                 WITH s, meters, l
                 RETURN %s, toInteger(round(meters)) AS distanceM
-                ORDER BY meters ASC
+                ORDER BY distanceM ASC
                 """.formatted(STATION_PROJECTION);
         return neo4j.query(cypher)
                 .bindAll(Map.of("lat", lat, "lon", lon, "limit", limit))

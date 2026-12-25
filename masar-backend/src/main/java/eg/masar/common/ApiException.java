@@ -22,4 +22,16 @@ public class ApiException extends RuntimeException {
     public static ApiException badRequest(ErrorCode code, String message) {
         return new ApiException(code, HttpStatus.BAD_REQUEST, message);
     }
+
+    public static ApiException conflict(ErrorCode code, String message) {
+        return new ApiException(code, HttpStatus.CONFLICT, message);
+    }
+
+    public static ApiException unauthorized(ErrorCode code, String message) {
+        return new ApiException(code, HttpStatus.UNAUTHORIZED, message);
+    }
+
+    public static ApiException tooManyRequests(ErrorCode code, String message) {
+        return new ApiException(code, HttpStatus.TOO_MANY_REQUESTS, message);
+    }
 }

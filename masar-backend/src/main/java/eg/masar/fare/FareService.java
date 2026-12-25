@@ -1,5 +1,6 @@
 package eg.masar.fare;
 
+import eg.masar.fare.domain.FareBand;
 import eg.masar.fare.dto.FareBandDto;
 import eg.masar.fare.dto.FareTableDto;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,7 @@ public class FareService {
                         ft.getEffectiveFrom() == null ? null : ft.getEffectiveFrom().toString(),
                         ft.getVersion(),
                         ft.getBands().stream()
-                                .sorted(Comparator.comparingInt(b -> b.getMaxStations()))
+                                .sorted(Comparator.comparingInt(FareBand::getMaxStations))
                                 .map(b -> new FareBandDto(b.getMaxStations(), b.getPriceEgp()))
                                 .toList()))
                 .toList();

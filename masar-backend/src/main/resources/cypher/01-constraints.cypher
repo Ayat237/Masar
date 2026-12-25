@@ -3,6 +3,8 @@ CREATE CONSTRAINT line_id           IF NOT EXISTS FOR (l:Line)           REQUIRE
 CREATE CONSTRAINT stop_id           IF NOT EXISTS FOR (x:StopOnLine)     REQUIRE x.stopOnLineId IS UNIQUE;
 CREATE CONSTRAINT user_id           IF NOT EXISTS FOR (u:User)           REQUIRE u.userId IS UNIQUE;
 CREATE CONSTRAINT user_email        IF NOT EXISTS FOR (u:User)           REQUIRE u.email IS UNIQUE;
+CREATE CONSTRAINT credential_id     IF NOT EXISTS FOR (c:Credential)     REQUIRE c.id IS UNIQUE;
+CREATE CONSTRAINT refresh_hash      IF NOT EXISTS FOR (r:RefreshToken)   REQUIRE r.hash IS UNIQUE;
 CREATE CONSTRAINT datasource_name   IF NOT EXISTS FOR (d:DataSource)     REQUIRE d.name IS UNIQUE;
 CREATE CONSTRAINT faretable_mode    IF NOT EXISTS FOR (f:FareTable)      REQUIRE (f.mode, f.version) IS UNIQUE;
 
