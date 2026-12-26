@@ -16,10 +16,10 @@ const StationsPage = lazy(() => import('./features/stations/StationsPage'))
 const StationPage = lazy(() => import('./features/stations/StationPage'))
 const FaresPage = lazy(() => import('./features/fares/FaresPage'))
 const AssistantPage = lazy(() => import('./features/assistant/AssistantPage'))
-const DesignPage = lazy(() => import('./features/design/DesignPage'))
 const LoginPage = lazy(() => import('./features/auth/LoginPage'))
 const RegisterPage = lazy(() => import('./features/auth/RegisterPage'))
 const AccountPage = lazy(() => import('./features/account/AccountPage'))
+const AdminPage = lazy(() => import('./features/admin/AdminPage'))
 
 const router = createBrowserRouter([
   {
@@ -33,10 +33,10 @@ const router = createBrowserRouter([
       { path: '/stations/:stationId', element: <StationPage /> },
       { path: '/fares', element: <FaresPage /> },
       { path: '/assistant', element: <AssistantPage /> },
-      { path: '/design', element: <DesignPage /> },
       { path: '/login', element: <LoginPage /> },
       { path: '/register', element: <RegisterPage /> },
       { path: '/me', element: <AccountPage /> },
+      { path: '/admin', element: <AdminPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

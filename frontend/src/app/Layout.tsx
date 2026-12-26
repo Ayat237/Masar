@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, User as UserIcon, X } from 'lucide-react'
+import { Menu, Moon, ShieldCheck, Sparkles, Sun, User as UserIcon, X } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
@@ -11,8 +11,6 @@ const links = [
   ['/lines', 'lines'],
   ['/stations', 'stations'],
   ['/fares', 'fares'],
-  ['/assistant', 'assistant'],
-  ['/design', 'design'],
 ] as const
 
 function Logo() {
@@ -78,6 +76,28 @@ export function Layout() {
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
+            <NavLink
+              to="/assistant"
+              className={({ isActive }) =>
+                `${buttonStyles.quiet} ${isActive ? 'text-action' : ''}`
+              }
+              aria-label={t('nav.assistant')}
+              title={t('nav.assistant')}
+            >
+              <Sparkles size={20} aria-hidden />
+            </NavLink>
+            {user?.role === 'ADMIN' && (
+              <NavLink
+                to="/admin"
+                className={({ isActive }) =>
+                  `${buttonStyles.quiet} ${isActive ? 'text-action' : ''}`
+                }
+                aria-label={t('admin.title')}
+                title={t('admin.title')}
+              >
+                <ShieldCheck size={20} aria-hidden />
+              </NavLink>
+            )}
             {user ? (
               <Link to="/me" className={buttonStyles.quiet} aria-label={t('me.title')}>
                 <UserIcon size={20} aria-hidden />

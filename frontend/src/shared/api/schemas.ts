@@ -92,6 +92,62 @@ export const SavedRoute = z.object({
   fromStationId: z.string().nullable(),
   toStationId: z.string().nullable(),
 })
+export const AdminOverview = z.object({
+  users: z.number(),
+  admins: z.number(),
+  stations: z.number(),
+  lines: z.number(),
+  searches: z.number(),
+  routes: z.number(),
+  anonymousSessions: z.number(),
+})
+export const TopStation = z.object({
+  stationId: z.string(),
+  nameEn: z.string(),
+  nameAr: z.string(),
+  searchCount: z.number(),
+})
+export const TopTrip = z.object({
+  fromStationId: z.string(),
+  fromNameEn: z.string(),
+  fromNameAr: z.string(),
+  toStationId: z.string(),
+  toNameEn: z.string(),
+  toNameAr: z.string(),
+  tripCount: z.number(),
+})
+export const PeakHour = z.object({
+  hour: z.number(),
+  dayOfWeek: z.number(),
+  count: z.number(),
+})
+export const Interchange = z.object({
+  stationId: z.string(),
+  nameEn: z.string(),
+  nameAr: z.string(),
+  linesServed: z.number(),
+  routesPassingThrough: z.number(),
+})
+export const AdminUser = z.object({
+  userId: z.string(),
+  name: z.string(),
+  email: z.string(),
+  role: z.enum(['USER', 'ADMIN']),
+  language: z.string(),
+  createdAt: z.string().nullable(),
+  lastLoginAt: z.string().nullable(),
+  searchCount: z.number(),
+  favoriteCount: z.number(),
+  savedRouteCount: z.number(),
+})
+export const UserStationUsage = z.object({
+  stationId: z.string(),
+  nameEn: z.string(),
+  nameAr: z.string(),
+  count: z.number(),
+  lastUsedAt: z.string().nullable(),
+})
+
 export const RecentSearch = z.object({
   searchId: z.string(),
   at: z.string().nullable(),
@@ -122,3 +178,10 @@ export type User = z.infer<typeof User>
 export type AuthResponse = z.infer<typeof AuthResponse>
 export type SavedRoute = z.infer<typeof SavedRoute>
 export type RecentSearch = z.infer<typeof RecentSearch>
+export type AdminOverview = z.infer<typeof AdminOverview>
+export type TopStation = z.infer<typeof TopStation>
+export type TopTrip = z.infer<typeof TopTrip>
+export type PeakHour = z.infer<typeof PeakHour>
+export type Interchange = z.infer<typeof Interchange>
+export type AdminUser = z.infer<typeof AdminUser>
+export type UserStationUsage = z.infer<typeof UserStationUsage>

@@ -1,14 +1,21 @@
 import { z } from 'zod'
 import {
+  AdminOverview,
+  AdminUser,
   AssistantReply,
   AuthResponse,
   FareTable,
+  Interchange,
   LineDetail,
   NearbyStation,
+  PeakHour,
   RecentSearch,
   RoutePlan,
   SavedRoute,
   Station,
+  TopStation,
+  TopTrip,
+  UserStationUsage,
   type Preference,
 } from './schemas'
 
@@ -93,6 +100,18 @@ export const api = {
       request(AuthResponse, '/auth/login', { method: 'POST', body: JSON.stringify(body) }),
     refresh: () => request(AuthResponse, '/auth/refresh', { method: 'POST' }),
     logout: () => request(Empty, '/auth/logout', { method: 'POST' }),
+  },
+
+  admin: {
+    overview: () => request(AdminOverview, '/admin/analytics/overview'),
+    topStations: (limit = 10) => request(z.array(TopStation), `/admin/analytics/stations?limit=${limit}`),
+    topTrips: (limit = 10) => request(z.array(TopTrip), `/admin/analytics/trips?limit=${limit}`),
+    peakHours: () => request(z.array(PeakHour), '/admin/analytics/peak-hours'),
+    interchanges: (limit = 10) => request(z.array(Interchange), `/admin/analytics/interchanges?limit=${limit}`),
+    users: (limit = 100) => request(z.array(AdminUser), `/admin/users?limit=${limit}`),
+    user: (id: string) => request(AdminUser, `/admin/users/${encodeURIComponent(id)}`),
+    userStations: (id: string, limit = 10) =>
+      request(z.array(UserStationUsage), `/admin/users/${encodeURIComponent(id)}/stations?limit=${limit}`),
   },
 
   me: {
