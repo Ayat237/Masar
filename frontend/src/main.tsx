@@ -6,6 +6,7 @@ import { RouterProvider } from 'react-router/dom'
 import { Layout } from './app/Layout'
 import { NotFound } from './app/NotFound'
 import { PlannerPage } from './features/planner/PlannerPage'
+import { AuthProvider } from './shared/auth/AuthContext'
 import './index.css'
 import './shared/i18n'
 
@@ -16,6 +17,9 @@ const StationPage = lazy(() => import('./features/stations/StationPage'))
 const FaresPage = lazy(() => import('./features/fares/FaresPage'))
 const AssistantPage = lazy(() => import('./features/assistant/AssistantPage'))
 const DesignPage = lazy(() => import('./features/design/DesignPage'))
+const LoginPage = lazy(() => import('./features/auth/LoginPage'))
+const RegisterPage = lazy(() => import('./features/auth/RegisterPage'))
+const AccountPage = lazy(() => import('./features/account/AccountPage'))
 
 const router = createBrowserRouter([
   {
@@ -30,6 +34,9 @@ const router = createBrowserRouter([
       { path: '/fares', element: <FaresPage /> },
       { path: '/assistant', element: <AssistantPage /> },
       { path: '/design', element: <DesignPage /> },
+      { path: '/login', element: <LoginPage /> },
+      { path: '/register', element: <RegisterPage /> },
+      { path: '/me', element: <AccountPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },
@@ -44,7 +51,9 @@ async function start() {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
+        <AuthProvider>
+          <RouterProvider router={router} />
+        </AuthProvider>
       </QueryClientProvider>
     </StrictMode>,
   )
