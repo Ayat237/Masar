@@ -33,6 +33,9 @@ export type PlanRequest = {
   optimization: Preference
 }
 
+/** Where the last question wanted to go, sent when the assistant asked where the trip starts. */
+export type GoingTo = { stationId: string; placeId?: string }
+
 export const api = {
   stations: (q = '', signal?: AbortSignal) =>
     request(z.array(Station), `/stations?q=${encodeURIComponent(q)}`, { signal }),
@@ -46,5 +49,6 @@ export const api = {
       body: JSON.stringify({ lat, lon, limit: 3 }),
     }),
   plan: (body: PlanRequest) => request(RoutePlan, '/routes/plan', { method: 'POST', body: JSON.stringify(body) }),
-  ask: (question: string) => request(AssistantReply, '/assistant/ask', { method: 'POST', body: JSON.stringify({ question }) }),
+  ask: (question: string, goingTo?: GoingTo) =>
+    request(AssistantReply, '/assistant/ask', { method: 'POST', body: JSON.stringify({ question, goingTo }) }),
 }

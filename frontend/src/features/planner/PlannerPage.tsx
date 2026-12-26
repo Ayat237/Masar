@@ -7,6 +7,7 @@ import { api } from '../../shared/api/client'
 import { useLines, usePlan, useStations } from '../../shared/api/queries'
 import { Preference, type Station } from '../../shared/api/schemas'
 import { useFormat } from '../../shared/lib/format'
+import { currentPosition, FAR_M } from '../../shared/lib/location'
 import { Button, Failure, LineBadge, Loading, Notice } from '../../shared/ui'
 import { FareTicket } from './FareTicket'
 import { JourneySummary } from './JourneySummary'
@@ -14,7 +15,6 @@ import { RouteStrip } from './RouteStrip'
 import { StationCombobox } from './StationCombobox'
 
 const NetworkMap = lazy(() => import('../map/NetworkMap'))
-const FAR_M = 20_000
 type Errors = { from?: string; to?: string }
 
 export function PlannerPage() {
@@ -93,14 +93,11 @@ export function PlannerPage() {
     setLocating('idle')
     nearby.mutate(p)
   }
-  const useGps = () => {
-    if (!navigator.geolocation) return setLocating('failed')
+  const findMe = async () => {
     setLocating('busy')
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => locate({ lat: coords.latitude, lon: coords.longitude }),
-      (e) => setLocating(e.code === e.PERMISSION_DENIED ? 'denied' : 'failed'),
-      { timeout: 10_000, maximumAge: 60_000 },
-    )
+    const position = await currentPosition()
+    if (typeof position === 'string') setLocating(position)
+    else locate(position)
   }
   const start = (s: Station) => {
     edit({ from: s.id })
@@ -159,7 +156,7 @@ export function PlannerPage() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                <Button kind="secondary" onClick={useGps} disabled={locating === 'busy'}>
+                <Button kind="secondary" onClick={() => void findMe()} disabled={locating === 'busy'}>
                   <LocateFixed size={18} aria-hidden /> {t(locating === 'busy' ? 'location.locating' : 'location.use')}
                 </Button>
                 <Button

@@ -19,7 +19,7 @@ public record AssistantReply(
     public enum Kind {
         /** A trip between two stations, from the route planner. */
         ROUTE,
-        /** A trip question that names only the destination, which is in {@code stations}. */
+        /** A trip question without a start. {@code stations} has the destination, {@code places} its landmark if there is one. */
         ASK_ORIGIN,
         ANSWER,
         /** Places were found, but Gemini could not write an answer. */

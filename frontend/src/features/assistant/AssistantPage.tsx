@@ -9,6 +9,7 @@ import { Button, buttonStyles, Failure, Notice } from '../../shared/ui'
 import { FareTicket } from '../planner/FareTicket'
 import { JourneySummary } from '../planner/JourneySummary'
 import { RouteStrip } from '../planner/RouteStrip'
+import { AskOrigin } from './AskOrigin'
 import { PlaceList } from './PlaceList'
 import { QuotaNotice } from './QuotaNotice'
 
@@ -16,12 +17,15 @@ type Turn = { question: string; reply?: AssistantReply; error?: unknown }
 
 export default function AssistantPage() {
   const { t } = useTranslation()
+  const { name } = useFormat()
   const [turns, setTurns] = useState<Turn[]>([])
   const [text, setText] = useState('')
   const latest = useRef<HTMLElement>(null)
   const examples = [t('assistant.q1'), t('assistant.q2'), t('assistant.q3')]
   const last = turns[turns.length - 1]
   const busy = !!last && !last.reply && !last.error
+  const answered = turns.findLast((turn) => turn.reply)?.reply
+  const goal = answered?.kind === 'ASK_ORIGIN' ? answered : undefined
 
   useEffect(() => {
     if (turns.length) latest.current?.scrollIntoView({ block: 'start' })
@@ -32,7 +36,7 @@ export default function AssistantPage() {
     setText('')
     // Asking a failed question again replaces the failure.
     setTurns((x) => [...(x.at(-1)?.error && x.at(-1)?.question === question ? x.slice(0, -1) : x), { question }])
-    const result = await api.ask(question).then((reply) => ({ reply }), (error: unknown) => ({ error }))
+    const result = await api.ask(question, goal && { stationId: goal.stations[0].id, placeId: goal.places[0]?.id }).then((reply) => ({ reply }), (error: unknown) => ({ error }))
     setTurns((x) => x.map((turn, i) => (i === x.length - 1 ? { ...turn, ...result } : turn)))
   }
   return (
@@ -48,7 +52,13 @@ export default function AssistantPage() {
               <span className="sr-only">{t('assistant.you')}: </span>
               {turn.question}
             </p>
-            {turn.reply ? (
+            {turn.reply?.kind === 'ASK_ORIGIN' ? (
+              <AskOrigin
+                reply={turn.reply}
+                open={i === turns.length - 1}
+                onLocated={(station) => void ask(t('assistant.iAmNear', { station: name(station) }))}
+              />
+            ) : turn.reply ? (
               <Answer reply={turn.reply} />
             ) : turn.error instanceof ApiError && turn.error.code === 'AI_DAILY_LIMIT' ? (
               <QuotaNotice />
@@ -80,7 +90,7 @@ export default function AssistantPage() {
             dir="auto"
             onChange={(e) => setText(e.target.value)}
             aria-label={t('assistant.ask')}
-            placeholder={t('assistant.ask')}
+            placeholder={t(goal ? 'assistant.whereAreYou' : 'assistant.ask')}
             maxLength={300}
             className="h-[52px] min-w-0 grow rounded-control border border-strong bg-surface px-4 placeholder:text-muted"
           />
@@ -98,13 +108,6 @@ function Answer({ reply }: { reply: AssistantReply }) {
   const { name } = useFormat()
   const { route, places, stations } = reply
   if (reply.kind === 'UNKNOWN') return <p dir="auto">{reply.text ?? t('assistant.aUnknown')}</p>
-  if (reply.kind === 'ASK_ORIGIN')
-    return (
-      <div className="grid justify-items-start gap-4">
-        <p>{t('assistant.askOrigin', { station: name(stations[0]) })}</p>
-        <Link className={buttonStyles.secondary} to={`/?to=${stations[0].id}`}>{t('assistant.open')}</Link>
-      </div>
-    )
   const all = [
     ...(route?.legs ?? []).map((l) => ({ to: `/lines/${l.line.id}`, label: name(l.line) })),
     ...stations.map((s) => ({ to: `/stations/${s.id}`, label: name(s) })),

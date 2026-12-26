@@ -1,5 +1,5 @@
 import { delay, http, HttpResponse } from 'msw'
-import type { PlanRequest } from '../shared/api/client'
+import type { GoingTo, PlanRequest } from '../shared/api/client'
 import { fares, lines, stations } from './network'
 import { nearby, plan, search } from './planner'
 
@@ -29,10 +29,13 @@ export const handlers = [
     const route = plan(b.originStationId, b.destinationStationId, b.optimization)
     return route ? HttpResponse.json(route) : fail('NO_ROUTE', 404)
   }),
-  // Without a backend the assistant knows one trip and one place, enough to review the page.
+  // Without a backend the assistant knows two trips and one place, enough to review the page.
   http.post('*/api/v1/assistant/ask', async ({ request }) => {
-    const { question } = (await request.json()) as { question: string }
+    const { question, goingTo } = (await request.json()) as { question: string; goingTo?: GoingTo }
     await delay(350)
+    const here = [...stations.values()].find((s) => question.includes(s.nameEn) || question.includes(s.nameAr))
+    if (goingTo && here) return HttpResponse.json({ ...empty, kind: 'ROUTE', route: plan(here.id, goingTo.stationId, 'FEWEST_TRANSFERS') })
+    if (/dokki|الدقي/i.test(question)) return HttpResponse.json({ ...empty, kind: 'ASK_ORIGIN', stations: [stations.get('DOKKI')] })
     if (/abbassia|العباسية/i.test(question))
       return HttpResponse.json({ ...empty, kind: 'ROUTE', route: plan('SADAT', 'ABBASSIA', 'FEWEST_TRANSFERS') })
     if (/church|كنائس/i.test(question))

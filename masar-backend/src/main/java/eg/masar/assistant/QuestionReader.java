@@ -19,13 +19,20 @@ final class QuestionReader {
 
     record Trip(String originId, String destinationId, String placeId) {}
 
+    /** @param placeId set when the destination is a landmark */
+    record Destination(String stationId, String placeId) {}
+
+    /** A trip to something that is not one of our names. {@code originId} is null when the start is missing too. */
+    record OpenTrip(String originId) {}
+
     /**
      * @param missingOriginTo destination of a trip question that does not say where it starts
+     * @param openTrip        a trip question whose destination has to be found in another way
      * @param near            station the places must be close to
      * @param direct          station the places must be reachable from without changing lines
      * @param stationIds      every station named, in order
      */
-    record Reading(Trip trip, String missingOriginTo, String near, String direct,
+    record Reading(Trip trip, Destination missingOriginTo, OpenTrip openTrip, String near, String direct,
                    Set<String> lineIds, Set<String> stationIds) {}
 
     private enum Cue { NONE, FROM, TO, NEAR }
@@ -41,11 +48,22 @@ final class QuestionReader {
     private static final Set<String> NEAR = Set.of("near", "nearby", "around", "beside", "close", "next", "at",
             "قريب", "قريبه", "القريب", "القريبه", "قريبين", "قرب", "بقرب", "بالقرب", "جنب", "جمب", "بجوار", "حوالين", "حول", "عند");
     private static final Set<String> TRAVEL = Set.of("go", "get", "reach", "travel", "take", "route", "trip", "way", "ride", "come",
-            "اروح", "نروح", "تروح", "يروح", "رايح", "رايحه", "اوصل", "نوصل", "اصل", "الوصول", "اذهب", "الذهاب",
+            "اروح", "نروح", "تروح", "يروح", "هروح", "بروح", "رايح", "رايحه", "اوصل", "نوصل", "اصل", "الوصول", "اذهب", "الذهاب",
             "اسافر", "طريق", "الطريق", "اجي", "اركب");
     private static final Pattern HOW_TO_GET_THERE = Pattern.compile(
             "\\b(how (do|can|to|should|could|would) .*\\b(get|go|reach|travel|come)|(route|way) to|(want|need) to go|take me)\\b"
                     + "|(^| )(اروح|نروح|رايح|رايحه|اوصل|نوصل|اصل|الوصول|اذهب|الذهاب|الطريق) ");
+    /** Stricter: "عايز أروح مكان فيه ورد" describes a place, but "أروح المتحف إزاي" asks for the way. */
+    private static final Pattern ASKS_THE_WAY = Pattern.compile(
+            "\\bhow (do|can|to|should|could|would|i) .*\\b(get|go|reach|travel|come)\\b|\\b(route|way|directions) to\\b|\\btake me to\\b");
+    private static final Set<String> HOW = Set.of("ازاي", "ازي", "كيف");
+    /** Words around a name in answers such as "I'm at Maadi station" or "أنا في المعادي دلوقتي". */
+    private static final Set<String> HERE = Set.of("i", "m", "im", "am", "in", "at", "from", "near", "by", "close", "next", "to", "my",
+            "location", "is", "now", "here", "currently", "start", "starting",
+            "انا", "في", "من", "عند", "جنب", "جمب", "قريب", "قريبه", "قرب", "دلوقتي", "حاليا", "موجود", "موجوده", "هنا", "مكاني", "ساكن", "ساكنه");
+    /** Arabic words that can follow a landmark without being part of a longer name. */
+    private static final Set<String> NOT_IN_A_NAME = Set.of("اللي", "الذي", "التي", "الان", "اليوم", "النهارده", "الخط", "الساعه");
+    private static final Set<String> OTHER_WHEN_BEFORE = Set.of("grand", "new", "great", "big");
     private static final Pattern DIRECT = Pattern.compile(
             "without (a |any )?(chang|transfer|switch)|\\bno (change|transfer)|\\bdirect(ly)?\\b"
                     + "|(من غير|بدون) (ما |ان )?(ا|ن)?(تغيير|غير|بدل|تبديل)|مباشر");
@@ -74,19 +92,58 @@ final class QuestionReader {
                 .collect(Collectors.toCollection(LinkedHashSet::new));
 
         var trip = trip(words, mentions);
-        if (trip != null) return new Reading(trip, null, null, null, lineIds, stationIds);
+        if (trip != null) return new Reading(trip, null, null, null, null, lineIds, stationIds);
 
         var direct = DIRECT.matcher(text).find()
                 ? mentions.stream().filter(m -> m.cue() != Cue.NEAR).findFirst().orElse(null) : null;
-        var near = mentions.stream()
+        var openTrip = direct == null && lineIds.isEmpty() ? openTrip(words, mentions, text) : null;
+        var near = openTrip != null ? null : mentions.stream()
                 .filter(m -> m != direct && (m.cue() == Cue.NEAR || m.cue() == Cue.NONE && m.calledStation()))
                 .findFirst().orElse(null);
-        var asksForTrip = mentions.size() == 1 && direct == null && near == null
-                && mentions.getFirst().name().placeId() == null && mentions.getFirst().cue() == Cue.TO
-                && HOW_TO_GET_THERE.matcher(spaced).find();
-        return new Reading(null, asksForTrip ? mentions.getFirst().name().stationId() : null,
+        var goal = direct == null && near == null && HOW_TO_GET_THERE.matcher(spaced).find() ? onlyGoal(mentions) : null;
+        return new Reading(null, goal, openTrip,
                 near == null ? null : near.name().stationId(), direct == null ? null : direct.name().stationId(),
                 lineIds, stationIds);
+    }
+
+    /** The station in an answer to "where are you?", or null when the text is anything else, such as a new question. */
+    static String readLocation(String text, Collection<Name> names) {
+        var words = words(normalise(text));
+        var mentions = mentions(words, Stream.concat(names.stream(), NICKNAMES.stream()).toList());
+        if (mentions.size() != 1 || mentions.getFirst().cue() == Cue.TO) return null;
+        var here = mentions.getFirst();
+        for (int i = 0; i < words.size(); i++) {
+            var inName = i >= here.start() && i < here.end();
+            if (!inName && !HERE.contains(words.get(i)) && !STATION_WORDS.contains(words.get(i))) return null;
+        }
+        return here.name().stationId();
+    }
+
+    /** A closed place is left out: it is answered in words, so the visitor learns that before travelling. */
+    private static Destination onlyGoal(List<Mention> mentions) {
+        if (mentions.stream().map(m -> m.name().stationId()).distinct().count() != 1) return null;
+        return mentions.stream().filter(m -> m.cue() == Cue.TO).findFirst().filter(m -> !m.name().closed())
+                .map(m -> new Destination(m.name().stationId(), m.name().placeId())).orElse(null);
+    }
+
+    private static OpenTrip openTrip(List<String> words, List<Mention> mentions, String text) {
+        var asksTheWay = ASKS_THE_WAY.matcher(text).find()
+                || words.stream().anyMatch(HOW::contains) && words.stream().anyMatch(TRAVEL::contains);
+        if (mentions.isEmpty()) return asksTheWay ? new OpenTrip(null) : null;
+        if (mentions.size() > 1) return null;
+        var only = mentions.getFirst();
+        int next = only.end();
+        while (next < words.size() && STATION_WORDS.contains(words.get(next))) next++;
+        var goesOn = next < words.size() && (TO.contains(words.get(next)) || isArabic(words.get(next))
+                && words.get(next).length() > 3 && words.get(next).startsWith("ل"));
+        var leaves = switch (only.cue()) {
+            case FROM -> goesOn || asksTheWay || words.stream().anyMatch(TO::contains);
+            case NONE -> goesOn;
+            // "I'm near Maadi, how do I get to ...", but not "how do I get to a museum near Maadi".
+            case NEAR -> asksTheWay && words.subList(0, only.start()).stream().noneMatch(w -> TRAVEL.contains(w) || HOW.contains(w));
+            case TO -> false;
+        };
+        return leaves ? new OpenTrip(only.name().stationId()) : null;
     }
 
     static boolean isArabic(String text) {
@@ -94,7 +151,9 @@ final class QuestionReader {
     }
 
     private static Trip trip(List<String> words, List<Mention> mentions) {
-        var ends = mentions.stream().filter(m -> m.cue() != Cue.NEAR).toList();
+        // "I'm at Maadi, how do I get to Sadat?" starts at Maadi.
+        var startsNear = mentions.size() == 2 && mentions.getFirst().cue() == Cue.NEAR && mentions.getLast().cue() == Cue.TO;
+        var ends = mentions.stream().filter(m -> startsNear || m.cue() != Cue.NEAR).toList();
         if (ends.size() < 2) return null;
         var from = ends.stream().filter(m -> m.cue() == Cue.FROM).findFirst().orElse(null);
         var to = ends.stream().filter(m -> m.cue() == Cue.TO).findFirst().orElse(null);
@@ -127,10 +186,25 @@ final class QuestionReader {
                 i++;
                 continue;
             }
+            if (isAnotherPlace(words, i, i + match.length(), match.name(), names)) {
+                i += match.length() + 1;
+                continue;
+            }
             found.add(mention(words, i, match));
             i += match.length();
         }
         return found;
+    }
+
+    /** "المتحف المصري الكبير" and "Grand Egyptian Museum" are not the Egyptian Museum. */
+    private static boolean isAnotherPlace(List<String> words, int start, int end, Name name, List<Name> names) {
+        if (name.placeId() == null) return false;
+        if (start > 0 && OTHER_WHEN_BEFORE.contains(words.get(start - 1))) return true;
+        if (end >= words.size() || !isArabic(words.get(end - 1))) return false;
+        var next = words.get(end);
+        return next.startsWith("ال") && next.length() > 3
+                && Stream.of(NOT_IN_A_NAME, TO, NEAR, TRAVEL).noneMatch(set -> set.contains(next))
+                && longest(words, end, names, false) == null;
     }
 
     private static Match longest(List<String> words, int start, List<Name> names, boolean allowTypo) {

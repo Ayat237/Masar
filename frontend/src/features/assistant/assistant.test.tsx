@@ -1,9 +1,10 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import { MemoryRouter } from 'react-router'
-import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import { handlers } from '../../mocks/handlers'
 import { stations } from '../../mocks/network'
 import i18n from '../../shared/i18n'
@@ -15,7 +16,10 @@ beforeAll(() => {
   server.listen({ onUnhandledFrame: 'error' })
 })
 beforeEach(async () => void (await i18n.changeLanguage('en')))
-afterEach(() => server.resetHandlers())
+afterEach(() => {
+  server.resetHandlers()
+  vi.unstubAllGlobals()
+})
 afterAll(() => server.close())
 
 const reply = (body: object) =>
@@ -37,7 +41,11 @@ const garden = {
 
 async function ask(question: string) {
   const user = userEvent.setup()
-  render(<MemoryRouter><AssistantPage /></MemoryRouter>)
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter><AssistantPage /></MemoryRouter>
+    </QueryClientProvider>,
+  )
   await user.type(screen.getByRole('textbox'), question + '{Enter}')
   return user
 }
@@ -70,6 +78,46 @@ test('a trip without a start asks for it', async () => {
   await ask('How do I get to Abbassia?')
   expect(await screen.findByText(/Where does your trip to Abbassia start/)).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Open in planner' })).toHaveAttribute('href', '/?to=ABBASSIA')
+})
+
+const locationIs = (answer: { lat: number; lon: number } | 'denied') =>
+  vi.stubGlobal('navigator', {
+    ...navigator,
+    geolocation: {
+      getCurrentPosition: (ok: PositionCallback, no: PositionErrorCallback) =>
+        answer === 'denied'
+          ? no({ code: 1, PERMISSION_DENIED: 1 } as GeolocationPositionError)
+          : ok({ coords: { latitude: answer.lat, longitude: answer.lon } } as GeolocationPosition),
+    },
+  })
+
+test('the location button starts the trip at the closest station', async () => {
+  const maadi = stations.get('MAADI')!
+  locationIs(maadi)
+  const user = await ask('How do I get to Dokki?')
+  await user.click(await screen.findByRole('button', { name: 'Use my location' }))
+  expect(await screen.findByText('Get off here')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Open in planner' })).toHaveAttribute('href', '/?from=MAADI&to=DOKKI&opt=FEWEST_TRANSFERS')
+  expect(screen.getByText('I am near Maadi station')).toBeInTheDocument()
+  expect(screen.getByText(/The closest station to you is Maadi, 0 m/)).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Use my location' })).toBeNull()
+})
+
+test('someone already at the destination station gets no trip', async () => {
+  locationIs(stations.get('DOKKI')!)
+  const user = await ask('How do I get to Dokki?')
+  await user.click(await screen.findByRole('button', { name: 'Use my location' }))
+  expect(await screen.findByText(/That is already the station for this trip/)).toBeInTheDocument()
+})
+
+test('without location access the station can be written instead', async () => {
+  locationIs('denied')
+  const user = await ask('How do I get to Dokki?')
+  await user.click(await screen.findByRole('button', { name: 'Use my location' }))
+  expect(await screen.findByText(/Location access is off/)).toBeInTheDocument()
+  await user.type(screen.getByRole('textbox'), 'Maadi{Enter}')
+  expect(await screen.findByText('Get off here')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Open in planner' })).toHaveAttribute('href', '/?from=MAADI&to=DOKKI&opt=FEWEST_TRANSFERS')
 })
 
 test('the daily limit has its own message and the page keeps working', async () => {

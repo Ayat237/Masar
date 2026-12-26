@@ -1,6 +1,8 @@
 package eg.masar.assistant;
 
+import eg.masar.assistant.QuestionReader.Destination;
 import eg.masar.assistant.QuestionReader.Name;
+import eg.masar.assistant.QuestionReader.OpenTrip;
 import eg.masar.assistant.QuestionReader.Reading;
 import eg.masar.assistant.QuestionReader.Trip;
 import eg.masar.seed.SampleNetwork;
@@ -45,7 +47,9 @@ class QuestionReaderTest {
             "من المعادى للعتبه|MAADI|ATTABA",
             "عايز أروح من محطة رمسيس لحد حلوان|AL_SHOHADAA|HELWAN",
             "من مار جرجس لـ المعادي|MAR_GIRGIS|MAADI",
-            "الطريق بين الدقي والسادات|DOKKI|SADAT"})
+            "الطريق بين الدقي والسادات|DOKKI|SADAT",
+            "I'm at Maadi, how do I get to Sadat?|MAADI|SADAT",
+            "أنا في المعادي وعايز أروح العتبة|MAADI|ATTABA"})
     void findsTrips(String question, String from, String to) {
         assertEquals(new Trip(from, to, null), read(question).trip());
     }
@@ -59,6 +63,60 @@ class QuestionReaderTest {
     @Test
     void aClosedLandmarkIsAnsweredInWordsInstead() {
         assertNull(read("How do I get from Maadi to Orman Garden?").trip());
+        assertNull(read("How do I get to Orman Garden?").missingOriginTo());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"How can I get to the Egyptian Museum?", "أروح المتحف المصري إزاي؟", "How do I get to the Egyptian Museum in Tahrir?"})
+    void asksWhereATripToALandmarkStarts(String question) {
+        assertEquals(new Destination("SADAT", "EGYPTIAN_MUSEUM"), read(question).missingOriginTo());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "ازاي اروح من كلية البنات ل المتحف المصري الاسلامي",
+            "من كلية البنات للمتحف الاسلامي",
+            "كلية البنات ل المتحف الاسلامي",
+            "محطة كلية البنات لمتحف الفن",
+            "أروح المتحف المصري الكبير إزاي من كلية البنات؟",
+            "How do I get from Koleyet El Banat to the Islamic museum?",
+            "How do I get to the Grand Egyptian Museum from Koleyet El Banat?",
+            "I'm near Koleyet El Banat, how do I get to the Islamic museum?"})
+    void findsTheStartOfATripToANameWeDoNotKnow(String question) {
+        var reading = read(question);
+        assertNull(reading.trip());
+        assertEquals(new OpenTrip("KOLEYET_EL_BANAT"), reading.openTrip());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"How can I get to the Islamic museum?", "ازاي اروح المتحف الاسلامي", "كيف أصل إلى المتحف المصري الكبير؟"})
+    void seesATripWithoutAnyNameWeKnow(String question) {
+        var reading = read(question);
+        assertNull(reading.missingOriginTo());
+        assertEquals(new OpenTrip(null), reading.openTrip());
+    }
+
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', value = {
+            "Maadi|MAADI", "I'm at Maadi station|MAADI", "from maadi|MAADI", "أنا في المعادي دلوقتي|MAADI", "محطة العتبة|ATTABA",
+            "I am near the Egyptian Museum|SADAT"})
+    void readsWhereTheVisitorIs(String answer, String station) {
+        assertEquals(station, QuestionReader.readLocation(answer, NAMES));
+    }
+
+    /** The location button on the website sends these texts. */
+    @Test
+    void readsTheTextOfTheLocationButtonForEveryStation() {
+        for (var name : NAMES.stream().filter(n -> n.placeId() == null).toList()) {
+            assertEquals(name.stationId(), QuestionReader.readLocation("I am near " + name.en() + " station", NAMES));
+            assertEquals(name.stationId(), QuestionReader.readLocation("أنا قريب من محطة " + name.ar(), NAMES));
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"What is near Maadi?", "to Maadi", "إيه الأماكن القريبة من المعادي؟", "from Maadi to Sadat", "I do not know", "للمعادي"})
+    void aNewQuestionIsNotALocation(String text) {
+        assertNull(QuestionReader.readLocation(text, NAMES));
     }
 
     @ParameterizedTest
@@ -66,7 +124,7 @@ class QuestionReaderTest {
             "How do I get to Abbassia?|ABBASSIA", "I want to go to Maadi|MAADI", "عايز أروح المعادي|MAADI", "إزاي أوصل للعباسية؟|ABBASSIA",
             "How can I reach Dokki station?|DOKKI", "ازاي اروح محطة المعادي|MAADI"})
     void asksWhereTheTripStarts(String question, String to) {
-        assertEquals(to, read(question).missingOriginTo());
+        assertEquals(new Destination(to, null), read(question).missingOriginTo());
     }
 
     @ParameterizedTest
@@ -80,6 +138,7 @@ class QuestionReaderTest {
     void findsTheStationToSearchNear(String question, String station) {
         var reading = read(question);
         assertEquals(station, reading.near());
+        assertNull(reading.openTrip());
         assertNull(reading.trip());
         assertNull(reading.missingOriginTo());
     }
@@ -94,6 +153,7 @@ class QuestionReaderTest {
         var reading = read(question);
         assertEquals("MAADI", reading.direct());
         assertNull(reading.trip());
+        assertNull(reading.openTrip());
         assertNull(reading.near());
     }
 
@@ -112,11 +172,14 @@ class QuestionReaderTest {
             "عايز أزور بيت الزعيم سعد زغلول وأشوف حاجاته الشخصية، أروح فين؟",
             "Where is a garden in Giza?",
             "How many lines are there?",
+            "عايز أروح حديقة فيها ورد وصبار، أنزل محطة إيه؟",
+            "How do I pay for a ticket?",
             "؟؟؟"})
     void addsNoConditionWhenNoneWasAskedFor(String question) {
         var reading = read(question);
         assertNull(reading.trip());
         assertNull(reading.missingOriginTo());
+        assertNull(reading.openTrip());
         assertNull(reading.near());
         assertNull(reading.direct());
         assertEquals(Set.of(), reading.lineIds());

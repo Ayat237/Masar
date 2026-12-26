@@ -27,7 +27,7 @@ question ──> trip between two stations? ──yes──> our route planner �
 | Part | Status |
 |---|---|
 | Neo4j with 96 stations, backend, website | Working |
-| Landmark data, `graphrag/data/places.json` | 25 places, used as **sample data** for now |
+| Landmark data, `graphrag/data/places.json` | 25 places, used as **sample data** for now. The list is in `landmarks.md` |
 | Loader, `graphrag/load.py` | Working. The 25 places are in your Neo4j |
 | Test questions, `graphrag/data/questions.json` | 36 drafts, half in Arabic |
 | Assistant in the backend, `eg.masar.assistant` | Working: `POST /api/v1/assistant/ask` |
@@ -262,10 +262,20 @@ Gemini returns `known`, `answer` and `usedLandmarkIds`. The website shows source
 | Reply `kind` | Meaning |
 |---|---|
 | `ROUTE` | A trip from our planner, with no Gemini. The goal can also be a place: "to the Egyptian Museum from Maadi" |
-| `ASK_ORIGIN` | The question names only where the trip ends |
+| `ASK_ORIGIN` | The question does not say where the trip starts, so the page asks for it |
 | `ANSWER` | Gemini's text, the places it used and their sources |
 | `PLACES` | Gemini was busy, so only the places found are shown |
 | `UNKNOWN` | Not in our data |
+
+**Trip questions** follow these steps:
+
+1. **Both ends are names we know:** the planner answers, without Gemini.
+2. **The destination is an informal name,** such as "المتحف الاسلامي" or "the opera": the vectors suggest 3 places, Gemini picks one or none, and the planner makes the route. Gemini never writes the route itself.
+3. **The start is missing:** the page shows a **Use my location** button. The visitor can also write a station, such as "المعادي". The page sends the destination again with that answer, because the backend remembers nothing between questions.
+
+- A longer name can be another place: "المتحف المصري الكبير" (Giza) is not "المتحف المصري" (Tahrir). `QuestionReader` checks this.
+- The position goes only to our backend, to find the closest open station. It is not saved and not sent to Google. The trip itself is saved as one search, from station to station.
+- Browsers share the location only on `localhost` and on HTTPS sites. A phone that opens `http://192.168...` cannot use the button.
 
 Errors: `AI_BUSY`, `AI_DAILY_LIMIT`, `AI_OFF` (no key or a refused key) and `RATE_LIMITED`. Trips keep working in the first three cases.
 
@@ -305,7 +315,7 @@ A list counts as right only when it is complete and has no wrong place.
 - Codex and Claude wrote the questions, not real people. The prompt was improved with the first 24. On the 12 new ones, GraphRAG got 10.
 - "Near" is our own rule, so the graph defines the right answers for stations and lines. The distances were checked again with a separate calculation.
 - Graph only was told the station or line. GraphRAG had to find it in the question by itself.
-- Gemini's answers change a little between runs. The table is the first run. Asked a second time, our assistant got 35 of 36. The other versions were asked only once.
+- Gemini's answers change a little between runs. The table is the first run. Asked a second time, our assistant got 35 of 36, and 35 again after we improved the trip questions. The other versions were asked only once.
 - 25 places is little data. Putting all of them into the prompt might also work at this size. We did not test that.
 
 ### Run it again
