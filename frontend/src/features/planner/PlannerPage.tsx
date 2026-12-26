@@ -9,6 +9,7 @@ import { Preference, type Station } from '../../shared/api/schemas'
 import { useFormat } from '../../shared/lib/format'
 import { currentPosition, FAR_M } from '../../shared/lib/location'
 import { Button, Failure, LineBadge, Loading, Notice } from '../../shared/ui'
+import { SaveRouteButton } from '../account/SaveRouteButton'
 import { FareTicket } from './FareTicket'
 import { JourneySummary } from './JourneySummary'
 import { RouteStrip } from './RouteStrip'
@@ -227,6 +228,9 @@ export function PlannerPage() {
             <JourneySummary plan={plan} />
             <RouteStrip legs={plan.legs} />
             <FareTicket fare={plan.fare} />
+            {from && to && (
+              <SaveRouteButton routeId={plan.routeId ?? null} name={t('planner.trip', { from: name(from), to: name(to) })} />
+            )}
             {!wide && (
               <>
                 <Button kind="secondary" aria-expanded={mapOpen} onClick={() => setMapOpen(!mapOpen)}>

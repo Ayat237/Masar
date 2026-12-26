@@ -24,23 +24,26 @@ public class UsageRecorder {
 
     private final Neo4jClient neo4j;
 
-    public void record(String fromStationId,
-                       String toStationId,
-                       Optimization optimization,
-                       OriginMethod originMethod,
-                       String userId,
-                       String sessionId,
-                       String requestId,
-                       List<RouteLegDto> legs,
-                       Integer durationSec,
-                       int stopCount,
-                       int transferCount,
-                       String estimateType,
-                       FareDto fare) {
+    public String record(String fromStationId,
+                         String toStationId,
+                         Optimization optimization,
+                         OriginMethod originMethod,
+                         String userId,
+                         String sessionId,
+                         String requestId,
+                         List<RouteLegDto> legs,
+                         Integer durationSec,
+                         int stopCount,
+                         int transferCount,
+                         String estimateType,
+                         FareDto fare) {
         try {
-            if (requestId != null && !requestId.isBlank() && findExistingTripSearch(requestId)) {
-                log.debug("Dedupe hit for requestId={}", requestId);
-                return;
+            if (requestId != null && !requestId.isBlank()) {
+                var existing = findExistingRouteId(requestId);
+                if (existing != null) {
+                    log.debug("Dedupe hit for requestId={}", requestId);
+                    return existing;
+                }
             }
 
             var searchId = UUID.randomUUID().toString();
@@ -116,8 +119,10 @@ public class UsageRecorder {
                     .bindAll(params).run();
 
             if (authenticated) incrementUsesStation(userId, passThroughStations);
+            return routeId;
         } catch (Exception e) {
             log.warn("Failed to record TripSearch (non-fatal): {}", e.getMessage());
+            return null;
         }
     }
 
@@ -134,14 +139,14 @@ public class UsageRecorder {
                 .run();
     }
 
-    private boolean findExistingTripSearch(String requestId) {
+    private String findExistingRouteId(String requestId) {
         var opt = neo4j.query("""
-                MATCH (t:TripSearch {requestId: $requestId})
+                MATCH (t:TripSearch {requestId: $requestId})-[:RESULTED_IN]->(r:Route)
                 WHERE t.at >= datetime() - duration({minutes: $window})
-                RETURN count(t) > 0 AS exists
+                RETURN r.routeId AS routeId LIMIT 1
                 """)
                 .bindAll(Map.of("requestId", requestId, "window", DEDUPE_WINDOW_MINUTES))
                 .fetch().one();
-        return opt.map(row -> Boolean.TRUE.equals(row.get("exists"))).orElse(false);
+        return opt.map(row -> (String) row.get("routeId")).orElse(null);
     }
 }

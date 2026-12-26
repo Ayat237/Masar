@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.List;
 
 public record RoutePlanResponse(
+        String routeId,
         Optimization requestedPreference,
         Optimization appliedPreference,
         String estimateType,

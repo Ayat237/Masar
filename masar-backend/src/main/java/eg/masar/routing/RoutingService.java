@@ -53,13 +53,14 @@ public class RoutingService {
         var estimateType = "TOPOLOGY_ONLY";
         Integer durationSec = null;
 
-        usageRecorder.record(
+        var routeId = usageRecorder.record(
                 req.originStationId(), req.destinationStationId(),
                 req.optimization(), req.originMethod() == null ? OriginMethod.MANUAL : req.originMethod(),
                 authenticatedUserId, req.sessionId(), req.requestId(),
                 legs, durationSec, stopCount, transferCount, estimateType, fare);
 
         return new RoutePlanResponse(
+                routeId,
                 req.optimization(),
                 pathResult.applied(),
                 estimateType,

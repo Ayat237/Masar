@@ -34,6 +34,7 @@ export const Fare = z.object({
   legs: z.array(z.object({ mode: Mode, stationsCounted: z.number(), price: z.number().nullable() })),
 })
 export const RoutePlan = z.object({
+  routeId: z.string().nullable().optional(),
   requestedPreference: Preference,
   appliedPreference: Preference,
   estimateType: z.enum(['SCHEDULE_BASED', 'ESTIMATED', 'TOPOLOGY_ONLY']),
