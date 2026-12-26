@@ -30,6 +30,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# GraphRAG: Python
+.venv/
+__pycache__/
+
 # Test output (Vitest, Playwright)
 coverage/
 test-results/

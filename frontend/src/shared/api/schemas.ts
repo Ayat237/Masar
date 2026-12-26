@@ -49,6 +49,25 @@ export const FareTable = z.object({
   bands: z.array(z.object({ maxStations: z.number(), priceEgp: z.number() })),
 })
 
+/** A place near the metro. `station` is the one to use; the distance is a straight line. */
+export const Place = z.object({
+  id: z.string(),
+  nameEn: z.string(),
+  nameAr: z.string(),
+  visitorStatus: z.literal('CLOSED').nullable(),
+  statusCheckedOn: z.string().nullable(),
+  station: z.object({ id: z.string(), nameEn: z.string(), nameAr: z.string() }),
+  straightLineM: z.number(),
+  sources: z.array(z.object({ title: z.string(), url: z.url({ protocol: /^https?$/ }) })),
+})
+export const AssistantReply = z.object({
+  kind: z.enum(['ROUTE', 'ASK_ORIGIN', 'ANSWER', 'PLACES', 'UNKNOWN']),
+  text: z.string().nullable(),
+  route: RoutePlan.nullable(),
+  places: z.array(Place),
+  stations: z.array(Station),
+})
+
 export type Status = z.infer<typeof Status>
 export type Mode = z.infer<typeof Mode>
 export type Preference = z.infer<typeof Preference>
@@ -60,3 +79,5 @@ export type RouteLeg = z.infer<typeof RouteLeg>
 export type Fare = z.infer<typeof Fare>
 export type RoutePlan = z.infer<typeof RoutePlan>
 export type FareTable = z.infer<typeof FareTable>
+export type Place = z.infer<typeof Place>
+export type AssistantReply = z.infer<typeof AssistantReply>

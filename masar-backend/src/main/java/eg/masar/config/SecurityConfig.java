@@ -43,6 +43,7 @@ public class SecurityConfig {
                                 "/api/v1/fares/**",
                                 "/api/v1/routes/**",
                                 "/api/v1/map/**",
+                                "/api/v1/assistant/**",
                                 "/actuator/health",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",

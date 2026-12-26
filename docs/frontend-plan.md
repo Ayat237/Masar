@@ -360,7 +360,7 @@ The assistant is a **station information desk**, in the same visual style as the
 - [ ] Plain text or sanitised Markdown only, never raw HTML
 - [ ] Notice: AI-generated, sent to Google, do not enter personal information
 
-Proposed endpoint: `POST /api/v1/assistant/chat`, streaming `status`, `text`, `route`, `sources`, `error` and `done` events. Read it with `fetch`, because the browser's `EventSource` cannot send a POST body.
+Built with one plain reply instead of streaming, because answers take only a few seconds: `POST /api/v1/assistant/ask`. See `graphRag-plan.md`, section 7.
 
 ## 11. Decisions needed
 

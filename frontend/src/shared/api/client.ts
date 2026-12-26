@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { FareTable, LineDetail, NearbyStation, RoutePlan, Station, type Preference } from './schemas'
+import { AssistantReply, FareTable, LineDetail, NearbyStation, RoutePlan, Station, type Preference } from './schemas'
 
 const BASE = import.meta.env.VITE_API_URL ?? '/api/v1'
 
@@ -46,4 +46,5 @@ export const api = {
       body: JSON.stringify({ lat, lon, limit: 3 }),
     }),
   plan: (body: PlanRequest) => request(RoutePlan, '/routes/plan', { method: 'POST', body: JSON.stringify(body) }),
+  ask: (question: string) => request(AssistantReply, '/assistant/ask', { method: 'POST', body: JSON.stringify({ question }) }),
 }

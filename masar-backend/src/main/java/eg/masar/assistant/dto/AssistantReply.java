@@ -1,0 +1,29 @@
+package eg.masar.assistant.dto;
+
+import eg.masar.routing.dto.RoutePlanResponse;
+import eg.masar.station.dto.StationDto;
+
+import java.util.List;
+
+/**
+ * @param text     written by Gemini, so the page must show it as plain text; null when Gemini wrote nothing
+ * @param stations stations named in the question
+ */
+public record AssistantReply(
+        Kind kind,
+        String text,
+        RoutePlanResponse route,
+        List<PlaceDto> places,
+        List<StationDto> stations
+) {
+    public enum Kind {
+        /** A trip between two stations, from the route planner. */
+        ROUTE,
+        /** A trip question that names only the destination, which is in {@code stations}. */
+        ASK_ORIGIN,
+        ANSWER,
+        /** Places were found, but Gemini could not write an answer. */
+        PLACES,
+        UNKNOWN
+    }
+}

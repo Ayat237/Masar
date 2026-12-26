@@ -2,7 +2,10 @@ spring:
   application:
     name: masar-backend
   config:
-    import: optional:file:.env[.properties]
+    # The project folder's .env holds GEMINI_API. Values in this folder's .env win.
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
   neo4j:
     uri: ${NEO4J_URI:bolt://localhost:7687}
     authentication:
@@ -29,6 +32,10 @@ springdoc:
     path: /swagger-ui.html
 
 app:
+  assistant:
+    # Empty is fine: trip questions and the rest of the app still work.
+    gemini-key: ${GEMINI_API:}
+    gemini-url: https://generativelanguage.googleapis.com/v1beta/models
   jwt:
     secret: ${JWT_SECRET:}
     access-token-ttl-minutes: 15

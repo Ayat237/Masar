@@ -17,5 +17,8 @@ public enum ErrorCode {
     INVALID_CREDENTIALS,
     INVALID_TOKEN,
     TOKEN_EXPIRED,
-    USER_NOT_FOUND
+    USER_NOT_FOUND,
+    AI_OFF,
+    AI_BUSY,
+    AI_DAILY_LIMIT
 }

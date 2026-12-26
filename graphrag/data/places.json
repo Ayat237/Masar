@@ -1,5 +1,6 @@
 {
-  "about": "Landmarks near Cairo Metro stations, for the GraphRAG assistant. Texts are in our own words from the listed sources, read on 25 and 26 December 2026. mainStation is the station a source recommends. note lists what still needs a person's decision. Set checked to true after someone has read the entry.",
+  "about": "Landmarks near Cairo Metro stations, for the GraphRAG assistant. Texts are in our own words from the listed sources, read on 25 and 26 December 2026. mainStation is the station a source recommends. visitorStatus is set only when we know a place is closed. note lists what still needs a person's decision. This is sample data for development: checked stays false until someone has read the entry. Set sample to false when the final data is ready.",
+  "sample": true,
   "places": [
     {
       "id": "EGYPTIAN_MUSEUM",
@@ -227,8 +228,7 @@
         }
       ],
       "mainStation": "BAB_EL_SHAARIA",
-      "mainStationSource": "https://maverickbird.com/outside-india/africa/egypt/the-khan-el-khalili-guide-for-the-ultimate-arabian-nights-experience/",
-      "note": "Sources split between Bab El Shaaria (about 1.7 km on foot) and Attaba (about 1.9 km). It is beside Al-Azhar Mosque, so choose the same station for both.",
+      "mainStationSource": "https://city-rails.com/en/cairo-metro-map/",
       "checked": false
     },
     {
@@ -258,9 +258,8 @@
           "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque"
         }
       ],
-      "mainStation": "ATTABA",
-      "mainStationSource": "https://www.barcelo.com/guia-turismo/en/?p=618261",
-      "note": "Guides say Attaba (about 1.8 km on foot); Bab El Shaaria is about 2.0 km. It is beside Khan el-Khalili, so choose the same station for both.",
+      "mainStation": "BAB_EL_SHAARIA",
+      "mainStationSource": "https://city-rails.com/en/cairo-metro-map/",
       "checked": false
     },
     {
@@ -341,8 +340,8 @@
       "category": "mosque",
       "lat": 30.031667,
       "lon": 31.241944,
-      "textEn": "One of the largest and best-known mosques in Cairo, in the Sayyida Zainab district. It is built around a shrine that is said to hold the tomb of Sayyida Zainab, granddaughter of the Prophet Muhammad, although historians disagree about who is buried there. The tomb has a metal screen around it and a high dome above it. The present building dates from the 1940s. Each year, in the Islamic month of Rajab, crowds come for her moulid, a religious festival.",
-      "textAr": "من أكبر مساجد القاهرة وأشهرها، ويقع في حي السيدة زينب. بُني حول ضريح يُقال إن فيه قبر السيدة زينب حفيدة النبي محمد، لكن المؤرخين اختلفوا في صاحبة القبر. يحيط بالضريح سياج من المعدن وتعلوه قبة عالية. يعود المبنى الحالي إلى أربعينيات القرن العشرين. وفي شهر رجب من كل عام يأتي زوار كثيرون للاحتفال بمولد السيدة زينب.",
+      "textEn": "One of the largest and best-known mosques in Cairo, in the Sayyida Zainab district. It is built around a revered shrine, traditionally believed to be the burial place of Sayyida Zainab, granddaughter of the Prophet Muhammad, although historical accounts differ on where she was buried. The shrine has a metal screen around it and a high dome above it. The present building dates from the 1940s. Each year, in the Islamic month of Rajab, crowds come for her moulid, a religious festival.",
+      "textAr": "من أكبر مساجد القاهرة وأشهرها، ويقع في حي السيدة زينب. بُني حول مقام السيدة زينب رضي الله عنها، حفيدة النبي محمد ﷺ، ويُعتقد وفقًا للروايات المتوارثة أنها دُفنت فيه، مع اختلاف الروايات التاريخية حول مكان دفنها. يحيط بالمقام سياج من المعدن وتعلوه قبة عالية. يعود المبنى الحالي إلى أربعينيات القرن العشرين. وفي شهر رجب من كل عام يأتي زوار كثيرون للاحتفال بمولد السيدة زينب.",
       "sources": [
         {
           "title": "Sayyida Zainab Mosque, Cairo - Wikipedia",
@@ -363,11 +362,14 @@
         {
           "title": "Al-Sayeda Zeinab Station, Line 1 - cairometro.org",
           "url": "https://cairometro.org/line-1/al-sayeda-zeinab/"
+        },
+        {
+          "title": "Al-Sayeda Zainab Mosque, Egyptian State Information Service",
+          "url": "https://sis.gov.eg/en/egypt/tourism/religious-tourism/sayyida-zeinab-mosque/"
         }
       ],
       "mainStation": "AL_SAYEDA_ZEINAB",
       "mainStationSource": "https://cairometro.org/line-1/al-sayeda-zeinab/",
-      "note": "The text says historians disagree about who is buried here. Check that you are happy with this wording.",
       "checked": false
     },
     {
@@ -596,8 +598,8 @@
         }
       ],
       "mainStation": "EL_MALEK_EL_SALEH",
-      "mainStationSource": "https://cairometro.org/line-1/el-malek-el-saleh/",
-      "note": "Sources disagree on the station. The metro's own station text says El Malek El Saleh; other guides say Mar Girgis, which is shorter only if the footbridge to Rhoda Island is open.",
+      "mainStationSource": "https://cairometro.gov.eg/en/stations/16?information=1",
+      "note": "The official metro site lists this museum under El Malek El Saleh, so we use that station. Mar Girgis is a shorter walk (about 1.1 km against 1.9 km) over the wooden Manasterly footbridge. A page from October 2025 says the bridge is open and free. Change the station to MAR_GIRGIS once someone has confirmed the bridge.",
       "checked": false
     },
     {
@@ -656,11 +658,18 @@
         {
           "title": "Orman Garden, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Orman_Garden"
+        },
+        {
+          "title": "Giza Zoo and Orman Garden, visitor page",
+          "url": "https://gizazoo.com/visit"
         }
       ],
-      "mainStation": "CAIRO_UNIVERSITY",
-      "mainStationSource": "https://cairometro.org/line-2/cairo-university/",
-      "note": "Check before the demo: one source says it closed in July 2023 for redevelopment, another says it reopened in September 2025. The Dokki walk may also be shorter (about 1.1 km against 1.7 km).",
+      "mainStation": "DOKKI",
+      "mainStationSource": "https://yallametro.com/nearest-metro/orman-garden",
+      "visitorStatus": "CLOSED",
+      "statusCheckedOn": "2026-12-26",
+      "statusSource": "https://gizazoo.com/visit",
+      "note": "Closed for redevelopment since July 2023. A trial reopening is planned for April to June 2027. Check again before the demo, and remove the three status fields when it opens.",
       "checked": false
     },
     {

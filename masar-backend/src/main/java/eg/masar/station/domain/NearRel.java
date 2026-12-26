@@ -18,7 +18,11 @@ public class NearRel {
     @RelationshipId
     private Long id;
 
+    /** Straight line, not a walk. */
     private Integer distanceM;
+
+    /** True on the one station we recommend for the landmark. */
+    private Boolean main;
 
     @TargetNode
     private Landmark landmark;

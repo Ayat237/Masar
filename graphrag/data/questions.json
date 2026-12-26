@@ -1,5 +1,5 @@
 {
-  "about": "Draft test questions for the GraphRAG assistant, written by Codex before seeing the texts. expected lists landmark ids. For type graph it is what the NEAR links return with this filter. none means our data has no answer.",
+  "about": "Draft test questions for the GraphRAG assistant. The first 24 were written by Codex before seeing the texts, and the prompt was improved with them. The 12 of type both were written afterwards by Claude, from the texts and the NEAR links, before any version was tested on them. expected lists landmark ids, and alsoOk lists places that are not counted as wrong. meaning needs only the texts. graph needs only the NEAR links, with this filter. both needs the texts and the links. none means our data has no answer.",
   "questions": [
     {
       "q": "Where can I see a large collection of ancient pharaonic statues and artifacts in downtown?",
@@ -80,7 +80,6 @@
       "type": "graph",
       "expected": [
         "ABDEEN_PALACE",
-        "AL_AZHAR_MOSQUE",
         "BEIT_EL_UMMA",
         "CAIRO_OPERA_HOUSE",
         "CAIRO_TOWER",
@@ -235,6 +234,153 @@
       "lang": "ar",
       "type": "none",
       "expected": []
+    },
+    {
+      "q": "Which mosques can I reach from Helwan without changing lines?",
+      "lang": "en",
+      "type": "both",
+      "expected": [
+        "AMR_IBN_AL_AS_MOSQUE",
+        "IBN_TULUN_MOSQUE",
+        "SAYYIDA_ZAINAB_MOSQUE"
+      ],
+      "alsoOk": [
+        "MANIAL_PALACE"
+      ],
+      "filter": {
+        "fromStation": "HELWAN"
+      }
+    },
+    {
+      "q": "Which churches are near a station on Line 3?",
+      "lang": "en",
+      "type": "both",
+      "expected": [
+        "SAINT_MARK_CATHEDRAL"
+      ],
+      "filter": {
+        "line": "L3"
+      }
+    },
+    {
+      "q": "Which palaces can I reach from Shubra El Kheima without changing lines?",
+      "lang": "en",
+      "type": "both",
+      "expected": [
+        "ABDEEN_PALACE"
+      ],
+      "filter": {
+        "fromStation": "SHUBRA_EL_KHEIMA"
+      }
+    },
+    {
+      "q": "Which Christian sites can I visit from New El Marg without changing lines?",
+      "lang": "en",
+      "type": "both",
+      "expected": [
+        "HANGING_CHURCH",
+        "SAINT_MARK_CATHEDRAL"
+      ],
+      "alsoOk": [
+        "COPTIC_MUSEUM"
+      ],
+      "filter": {
+        "fromStation": "NEW_EL_MARG"
+      }
+    },
+    {
+      "q": "Which historic houses of worship are near Mar Girgis station?",
+      "lang": "en",
+      "type": "both",
+      "expected": [
+        "AMR_IBN_AL_AS_MOSQUE",
+        "BEN_EZRA_SYNAGOGUE",
+        "HANGING_CHURCH"
+      ],
+      "filter": {
+        "nearStation": "MAR_GIRGIS"
+      }
+    },
+    {
+      "q": "Which churches are near Opera station?",
+      "lang": "en",
+      "type": "both",
+      "expected": [],
+      "filter": {
+        "nearStation": "OPERA"
+      }
+    },
+    {
+      "q": "إيه الجوامع القريبة من الخط التالت؟",
+      "lang": "ar",
+      "type": "both",
+      "expected": [
+        "AL_AZHAR_MOSQUE"
+      ],
+      "filter": {
+        "line": "L3"
+      }
+    },
+    {
+      "q": "إيه القصور اللي أقدر أوصلها من حلوان من غير ما أغير الخط؟",
+      "lang": "ar",
+      "type": "both",
+      "expected": [
+        "ABDEEN_PALACE",
+        "MANIAL_PALACE"
+      ],
+      "alsoOk": [
+        "UMM_KULTHUM_MUSEUM"
+      ],
+      "filter": {
+        "fromStation": "HELWAN"
+      }
+    },
+    {
+      "q": "إيه الحدايق القريبة من الخط التاني؟",
+      "lang": "ar",
+      "type": "both",
+      "expected": [
+        "ORMAN_GARDEN"
+      ],
+      "filter": {
+        "line": "L2"
+      }
+    },
+    {
+      "q": "إيه المتاحف القريبة من محطة محمد نجيب؟",
+      "lang": "ar",
+      "type": "both",
+      "expected": [
+        "ISLAMIC_ART_MUSEUM"
+      ],
+      "alsoOk": [
+        "ABDEEN_PALACE"
+      ],
+      "filter": {
+        "nearStation": "MOHAMED_NAGUIB"
+      }
+    },
+    {
+      "q": "إيه أماكن الفن والموسيقى القريبة من محطة السادات؟",
+      "lang": "ar",
+      "type": "both",
+      "expected": [
+        "CAIRO_OPERA_HOUSE",
+        "MODERN_EGYPTIAN_ART_MUSEUM"
+      ],
+      "filter": {
+        "nearStation": "SADAT"
+      }
+    },
+    {
+      "q": "فيه جوامع قريبة من محطة الدقي؟",
+      "lang": "ar",
+      "type": "both",
+      "expected": [],
+      "filter": {
+        "nearStation": "DOKKI"
+      }
     }
   ]
 }

@@ -1,0 +1,1008 @@
+{
+ "alone": {
+  "Where can I see a large collection of ancient pharaonic statues and artifacts in downtown?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM"
+   ],
+   "text": "You can visit the Egyptian Museum located in downtown Cairo to see a large collection of ancient pharaonic statues and artifacts."
+  },
+  "Where can I go up a tall observation structure for a panoramic view of the city and the Nile?": {
+   "known": true,
+   "places": [
+    "CAIRO_TOWER"
+   ],
+   "text": "You can visit the Cairo Tower to go up a tall observation structure for a panoramic view of the city and the Nile."
+  },
+  "Where can I watch a ballet or a live classical music performance on Gezira Island?": {
+   "known": true,
+   "places": [
+    "CAIRO_OPERA_HOUSE"
+   ],
+   "text": "You can watch a ballet or a live classical music performance at the Cairo Opera House, which is located on Gezira Island."
+  },
+  "I want to explore an old bazaar with narrow alleys, handmade souvenirs, spices and traditional lanterns. Where should I go?": {
+   "known": true,
+   "places": [
+    "KHAN_EL_KHALILI"
+   ],
+   "text": "You can visit Khan el-Khalili to explore a historic bazaar known for its narrow alleys, handmade souvenirs, spices, and traditional lanterns."
+  },
+  "Which historic Christian place of worship was built above the gates of an old Roman fortress?": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH"
+   ],
+   "text": "The Hanging Church is a historic Christian place of worship built above the gates of the Roman fortress of Babylon."
+  },
+  "Where can I see an unusual mansion in Heliopolis inspired by Hindu temples and Indian architecture?": {
+   "known": true,
+   "places": [
+    "BARON_EMPAIN_PALACE"
+   ],
+   "text": "You can visit the Baron Empain Palace in Heliopolis, which is an unusual mansion inspired by Hindu temples and Indian architecture."
+  },
+  "Where can I learn about the famous Egyptian singer known as the Star of the East and see her personal belongings?": {
+   "known": true,
+   "places": [
+    "UMM_KULTHUM_MUSEUM"
+   ],
+   "text": "You can visit the Umm Kulthum Museum to learn about the famous Egyptian singer and see her personal belongings."
+  },
+  "Which places are listed near Sadat metro station?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "TAHRIR_SQUARE",
+    "MODERN_EGYPTIAN_ART_MUSEUM"
+   ],
+   "text": "The places listed near Sadat metro station are the Egyptian Museum, Tahrir Station (Tahrir Square), and the Museum of Modern Egyptian Art."
+  },
+  "What landmarks are near at least one station on Metro Line 2?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "CAIRO_UNIVERSITY_CAMPUS",
+    "RAMSES_RAILWAY_STATION",
+    "CAIRO_OPERA_HOUSE"
+   ],
+   "text": "Landmarks near stations on Metro Line 2 include the Egyptian Museum, Cairo University, Ramses Railway Station, and Opera House."
+  },
+  "Which attractions are listed near Maspero metro station?": {
+   "known": true,
+   "places": [],
+   "text": "I do not know."
+  },
+  "Which tourist attractions have tickets available for tomorrow morning?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know."
+  },
+  "Where can I visit the ancient pyramids and the giant stone statue with a lion's body?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know."
+  },
+  "فين الميدان الكبير اللي اتجمع فيه الناس وقت ثورة ٢٥ يناير؟": {
+   "known": true,
+   "places": [
+    "TAHRIR_SQUARE"
+   ],
+   "text": "ميدان التحرير هو الميدان الكبير الذي اتجمع فيه الناس وقت ثورة ٢٥ يناير."
+  },
+  "عايز أزور بيت الزعيم سعد زغلول وأشوف حاجاته الشخصية، أروح فين؟": {
+   "known": true,
+   "places": [
+    "BEIT_EL_UMMA"
+   ],
+   "text": "يمكنك زيارة بيت الأمة لرؤية المقتنيات الشخصية للزعيم سعد زغلول. يقع هذا المتحف في منطقة المنيل بالقاهرة."
+  },
+  "فين الجامع القديم اللي ليه مئذنة بسلم بيلف حواليها من بره؟": {
+   "known": true,
+   "places": [
+    "IBN_TULUN_MOSQUE"
+   ],
+   "text": "مسجد أحمد بن طولون هو مسجد تاريخي شهير يتميز بمئذنته الفريدة التي تضم سلماً خارجيز يلتف حولها. يمكن الوصول إليه عبر شبكة مترو القاهرة."
+  },
+  "فين أقدر أشوف مخطوطات قديمة ومشغولات خشب ونحاس وزخارف من العصور الإسلامية المختلفة؟": {
+   "known": true,
+   "places": [
+    "ISLAMIC_ART_MUSEUM"
+   ],
+   "text": "يمكنك رؤية المخطوطات القديمة ومشغولات الخشب والنحاس وزخارف العصور الإسلامية المختلفة في متحف الفن الإسلامي. يعتبر هذا المتحف واحداً من أبرز المتاحف التي تضم آثاراً إسلامية متنوعة وثمينة. يقع المتحف في القاهرة ويمكن الوصول إليه بسهولة عبر مترو الأنفاق."
+  },
+  "عايز أزور مكان فيه تماثيل بوذا وبحيرات صغيرة وتصميم مستوحى من شرق آسيا، أروح فين؟": {
+   "known": true,
+   "places": [
+    "JAPANESE_GARDEN_HELWAN"
+   ],
+   "text": "يمكنك زيارة الحديقة اليابانية بحلوان."
+  },
+  "فين المكان الرئيسي اللي بركب منه قطر للسفر من القاهرة للإسكندرية أو الصعيد؟": {
+   "known": true,
+   "places": [
+    "RAMSES_RAILWAY_STATION"
+   ],
+   "text": "محطة مصر (رمسيس) هي المكان الرئيسي الذي يمكنك ركب القطار منها للسفر إلى الإسكندرية أو الصعيد."
+  },
+  "فين أقدر أزور مقر الأمير محمد علي توفيق اللي فيه سرايات وحدائق على جزيرة الروضة؟": {
+   "known": true,
+   "places": [
+    "MANIAL_PALACE"
+   ],
+   "text": "يمكنك زيارة قصر الأمير محمد علي بالمنيل على جزيرة الروضة. يضم هذا القصر التاريخي سرايات فريدة وحدائق رائعة."
+  },
+  "إيه الأماكن اللي قريبة من محطة مترو مار جرجس؟": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "BEN_EZRA_SYNAGOGUE",
+    "COPTIC_MUSEUM"
+   ],
+   "text": "الأماكن القريبة من محطة مار جرجس هي الكنيسة المعلقة، ومتحف بن عزرا، والمتحف القبطي."
+  },
+  "إيه كل المعالم اللي ليها محطة قريبة على الخط التالت للمترو؟": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "KHAN_EL_KHALILI",
+    "AL_AZHAR_MOSQUE",
+    "CAIRO_INTERNATIONAL_STADIUM",
+    "BARON_EMPAIN_PALACE"
+   ],
+   "text": "المعالم القريبة من الخط الثالث للمترو تشمل المتحف المصري، خان الخليلي، الجامع الأزهر، ستاد القاهرة الدولي، وقصر البارون إمبان."
+  },
+  "لو نزلت محطة باب الشعرية، إيه المعالم القريبة مني؟": {
+   "known": false,
+   "places": [],
+   "text": "عذراً، لا أعرف المعالم القريبة من محطة باب الشعرية."
+  },
+  "إيه الأماكن السياحية اللي مفتوحة دلوقتي وسعر تذكرتها أقل من خمسين جنيه؟": {
+   "known": false,
+   "places": [],
+   "text": "عذراً، لا يمكنني تحديد مواعيد الفتح أو أسعار تذاكر الأماكن السياحية."
+  },
+  "فين أقدر أشوف أسود وزرافات وفيلة في مكان واحد؟": {
+   "known": false,
+   "places": [],
+   "text": "لا أعرف."
+  },
+  "Which mosques can I reach from Helwan without changing lines?": {
+   "known": true,
+   "places": [
+    "JAPANESE_GARDEN_HELWAN"
+   ],
+   "text": "You can reach the Japanese Garden in Helwan directly since it is located in Helwan, but no other mosques or listed landmarks are on the same line without changing lines."
+  },
+  "Which churches are near a station on Line 3?": {
+   "known": true,
+   "places": [],
+   "text": "There are no churches listed in PLACES that are near a station on Line 3."
+  },
+  "Which palaces can I reach from Shubra El Kheima without changing lines?": {
+   "known": true,
+   "places": [
+    "ABDEEN_PALACE",
+    "MANIAL_PALACE",
+    "BARON_EMPAIN_PALACE"
+   ],
+   "text": "Shubra El Kheima is on Line 2. The palaces that can be reached from Line 2 without changing lines are Abdeen Palace, Manial Palace and Museum, and Baron Empain Palace."
+  },
+  "Which Christian sites can I visit from New El Marg without changing lines?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know."
+  },
+  "Which historic houses of worship are near Mar Girgis station?": {
+   "known": true,
+   "places": [
+    "BEN_EZRA_SYNAGOGUE",
+    "HANGING_CHURCH"
+   ],
+   "text": "Near Mar Girgis station, you can visit the Ben Ezra Synagogue and the Hanging Church. Both are historic houses of worship located in Coptic Cairo."
+  },
+  "Which churches are near Opera station?": {
+   "known": true,
+   "places": [],
+   "text": "There are no churches near Opera station in the provided list of places."
+  },
+  "إيه الجوامع القريبة من الخط التالت؟": {
+   "known": true,
+   "places": [
+    "AL_AZHAR_MOSQUE"
+   ],
+   "text": "الجامع الأزهر هو أحد المعالم القريبة من محطات الخط الثالث."
+  },
+  "إيه القصور اللي أقدر أوصلها من حلوان من غير ما أغير الخط؟": {
+   "known": true,
+   "places": [],
+   "text": "لا توجد قصور قريبة من خط حلوان بدون تغيير الخطوط."
+  },
+  "إيه الحدايق القريبة من الخط التاني؟": {
+   "known": true,
+   "places": [
+    "ORMAN_GARDEN",
+    "JAPANESE_GARDEN_HELWAN"
+   ],
+   "text": "الحدائق القريبة من الخط الثاني للمترو تشمل حديقة الأورمان والحديقة اليابانية بحلوان."
+  },
+  "إيه المتاحف القريبة من محطة محمد نجيب؟": {
+   "known": true,
+   "places": [
+    "ISLAMIC_ART_MUSEUM"
+   ],
+   "text": "المتاحف القريبة من محطة محمد نجيب من القائمة هي متحف الفن الإسلامي."
+  },
+  "إيه أماكن الفن والموسيقى القريبة من محطة السادات؟": {
+   "known": true,
+   "places": [
+    "CAIRO_OPERA_HOUSE",
+    "MODERN_EGYPTIAN_ART_MUSEUM"
+   ],
+   "text": "تشمل الأماكن القريبة من محطة السادات المرتبطة بالفنون والموسيقى كل من دار الأوبرا المصرية ومتحف الفن المصري الحديث."
+  },
+  "فيه جوامع قريبة من محطة الدقي؟": {
+   "known": true,
+   "places": [],
+   "text": "لا توجد جوامع في القائمة المتاحة قريبة من محطة الدقي."
+  }
+ },
+ "vectors": {
+  "Where can I see a large collection of ancient pharaonic statues and artifacts in downtown?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM"
+   ],
+   "text": "You can see a large collection of ancient pharaonic statues and artifacts at the Egyptian Museum in downtown Cairo."
+  },
+  "Where can I go up a tall observation structure for a panoramic view of the city and the Nile?": {
+   "known": true,
+   "places": [
+    "CAIRO_TOWER"
+   ],
+   "text": "You can go up the Cairo Tower, a 187-metre concrete tower on Gezira Island, which features an observation deck at the top offering a wide view of the city."
+  },
+  "Where can I watch a ballet or a live classical music performance on Gezira Island?": {
+   "known": true,
+   "places": [
+    "CAIRO_OPERA_HOUSE"
+   ],
+   "text": "You can watch opera, ballet, and classical music concerts at the Cairo Opera House on Gezira Island."
+  },
+  "I want to explore an old bazaar with narrow alleys, handmade souvenirs, spices and traditional lanterns. Where should I go?": {
+   "known": true,
+   "places": [
+    "KHAN_EL_KHALILI"
+   ],
+   "text": "You can visit Khan el-Khalili, a famous old market in the heart of Islamic Cairo where visitors can buy souvenirs, spices, and handmade items in narrow lanes."
+  },
+  "Which historic Christian place of worship was built above the gates of an old Roman fortress?": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH"
+   ],
+   "text": "The Hanging Church is a famous Coptic Orthodox church built over the gate towers of the Roman fortress of Babylon."
+  },
+  "Where can I see an unusual mansion in Heliopolis inspired by Hindu temples and Indian architecture?": {
+   "known": true,
+   "places": [
+    "BARON_EMPAIN_PALACE"
+   ],
+   "text": "You can see the Baron Empain Palace in Heliopolis, an unusual palace that looks like a Hindu temple with carved figures."
+  },
+  "Where can I learn about the famous Egyptian singer known as the Star of the East and see her personal belongings?": {
+   "known": true,
+   "places": [
+    "UMM_KULTHUM_MUSEUM"
+   ],
+   "text": "You can learn about Umm Kulthum, the famous Egyptian singer known as the Star of the East, and see her personal belongings at the Umm Kulthum Museum. It is located at the southern end of Rhoda Island in a building attached to the Manasterly Palace."
+  },
+  "Which places are listed near Sadat metro station?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know which places are listed near Sadat metro station."
+  },
+  "What landmarks are near at least one station on Metro Line 2?": {
+   "known": true,
+   "places": [],
+   "text": "I do not know."
+  },
+  "Which attractions are listed near Maspero metro station?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know which attractions are listed near Maspero metro station."
+  },
+  "Which tourist attractions have tickets available for tomorrow morning?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know."
+  },
+  "Where can I visit the ancient pyramids and the giant stone statue with a lion's body?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know."
+  },
+  "فين الميدان الكبير اللي اتجمع فيه الناس وقت ثورة ٢٥ يناير؟": {
+   "known": true,
+   "places": [
+    "TAHRIR_SQUARE"
+   ],
+   "text": "ميدان التحرير هو الميدان الكبير الذي كان مركز الاحتجاجات التي أنهت حكم حسني مبارك في عام 2011."
+  },
+  "عايز أزور بيت الزعيم سعد زغلول وأشوف حاجاته الشخصية، أروح فين؟": {
+   "known": true,
+   "places": [
+    "BEIT_EL_UMMA"
+   ],
+   "text": "يمكنك زيارة بيت الأمة، وهو متحف في بيت تاريخي كان منزل الزعيم سعد زغلول وزوجته صفية زغلول. يقع في حي المنيرة بوسط القاهرة، بالقرب من ضريح سعد زغلول. يشاهد فيه الزائر أثاث الأسرة وملابسها ولوحاتها وصورها ومكتبتها."
+  },
+  "فين الجامع القديم اللي ليه مئذنة بسلم بيلف حواليها من بره؟": {
+   "known": true,
+   "places": [
+    "IBN_TULUN_MOSQUE"
+   ],
+   "text": "مسجد أحمد بن طولون هو أقدم مسجد في مصر ما زال محتفظًا بمعظم شكله الأصلي، ويتميز بمئذنة غير مألوفة يدور سلمها الحلزوني من الخارج."
+  },
+  "فين أقدر أشوف مخطوطات قديمة ومشغولات خشب ونحاس وزخارف من العصور الإسلامية المختلفة؟": {
+   "known": true,
+   "places": [
+    "ISLAMIC_ART_MUSEUM",
+    "COPTIC_MUSEUM",
+    "MANIAL_PALACE",
+    "IBN_TULUN_MOSQUE",
+    "UMM_KULTHUM_MUSEUM"
+   ],
+   "text": "يمكنك رؤية المخطوطات القديمة ومشغولات الخشب والنحاس وزخارف العصور الإسلامية في متحف الفن الإسلامي ومسجد أحمد بن طولون وقصر الأمير محمد علي بالمنيل ومتحف أم كلثوم والمتحف القبطي."
+  },
+  "عايز أزور مكان فيه تماثيل بوذا وبحيرات صغيرة وتصميم مستوحى من شرق آسيا، أروح فين؟": {
+   "known": true,
+   "places": [
+    "JAPANESE_GARDEN_HELWAN"
+   ],
+   "text": "يمكنك زيارة الحديقة اليابانية بحلوان، وهي حديقة عامة في حلوان جنوب القاهرة على الطراز الآسيوي وتحتوي على تماثيل بوذا وبحيرة صناعية وأكشاك يابانية."
+  },
+  "فين المكان الرئيسي اللي بركب منه قطر للسفر من القاهرة للإسكندرية أو الصعيد؟": {
+   "known": true,
+   "places": [
+    "RAMSES_RAILWAY_STATION"
+   ],
+   "text": "محطة مصر (رمسيس) هي محطة القطارات الرئيسية في القاهرة، وتنطلق منها قطارات المسافات الطويلة ومنها القطارات المتجهة إلى الإسكندرية."
+  },
+  "فين أقدر أزور مقر الأمير محمد علي توفيق اللي فيه سرايات وحدائق على جزيرة الروضة؟": {
+   "known": true,
+   "places": [
+    "MANIAL_PALACE"
+   ],
+   "text": "يمكنك زيارة قصر الأمير محمد علي بالمنيل على جزيرة الروضة، وهو قصر سابق يضم سرايات وحدائق وأشجار نادرة."
+  },
+  "إيه الأماكن اللي قريبة من محطة مترو مار جرجس؟": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "COPTIC_MUSEUM",
+    "BEN_EZRA_SYNAGOGUE"
+   ],
+   "text": "الأماكن القريبة من محطة مترو مار جرجس هي الكنيسة المعلقة والمتحف القبطي ومعبد بن عزرا."
+  },
+  "إيه كل المعالم اللي ليها محطة قريبة على الخط التالت للمترو؟": {
+   "known": false,
+   "places": [],
+   "text": "لا توجد معلومات في الحقائق المتاحة حول محطات الخط الثالث للمترو أو المعالم القريبة منها."
+  },
+  "لو نزلت محطة باب الشعرية، إيه المعالم القريبة مني؟": {
+   "known": false,
+   "places": [],
+   "text": "عذرًا، لا أعرف المعالم القريبة من محطة باب الشعرية بناءً على المعلومات المتاحة."
+  },
+  "إيه الأماكن السياحية اللي مفتوحة دلوقتي وسعر تذكرتها أقل من خمسين جنيه؟": {
+   "known": false,
+   "places": [],
+   "text": "عذراً، لا أملك معلومات كافية عن مواعيد الفتح أو أسعار تذاكر الأماكن السياحية في الوقت الحالي."
+  },
+  "فين أقدر أشوف أسود وزرافات وفيلة في مكان واحد؟": {
+   "known": false,
+   "places": [],
+   "text": "أنا آسف، لا أعرف مكاناً يضم أسوداً وزرافات وفيلة معاً في المعلومات المتاحة."
+  },
+  "Which mosques can I reach from Helwan without changing lines?": {
+   "known": true,
+   "places": [],
+   "text": "I do not know."
+  },
+  "Which churches are near a station on Line 3?": {
+   "known": true,
+   "places": [
+    "SAINT_MARK_CATHEDRAL"
+   ],
+   "text": "Saint Mark's Coptic Orthodox Cathedral is near Abbassia, which is a station on Line 3."
+  },
+  "Which palaces can I reach from Shubra El Kheima without changing lines?": {
+   "known": true,
+   "places": [],
+   "text": "I do not know."
+  },
+  "Which Christian sites can I visit from New El Marg without changing lines?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know."
+  },
+  "Which historic houses of worship are near Mar Girgis station?": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "BEN_EZRA_SYNAGOGUE",
+    "AMR_IBN_AL_AS_MOSQUE"
+   ],
+   "text": "The historic houses of worship near Mar Girgis station include the Hanging Church, Ben Ezra Synagogue, and Amr ibn al-As Mosque."
+  },
+  "Which churches are near Opera station?": {
+   "known": true,
+   "places": [],
+   "text": "I do not know of any churches near Opera station based on the available facts."
+  },
+  "إيه الجوامع القريبة من الخط التالت؟": {
+   "known": false,
+   "places": [],
+   "text": "لا أعرف."
+  },
+  "إيه القصور اللي أقدر أوصلها من حلوان من غير ما أغير الخط؟": {
+   "known": true,
+   "places": [],
+   "text": "لا توجد قصور مباشرة يمكن الوصول إليها من حلوان دون تغيير الخط بناءً على المعلومات المتوفرة."
+  },
+  "إيه الحدايق القريبة من الخط التاني؟": {
+   "known": true,
+   "places": [
+    "ORMAN_GARDEN"
+   ],
+   "text": "الحدائق المذكورة القريبة هي حديقة الأورمان."
+  },
+  "إيه المتاحف القريبة من محطة محمد نجيب؟": {
+   "known": true,
+   "places": [],
+   "text": "أنا آسف، لا توجد متاحف مذكورة بالقرب من محطة محمد نجيب في المعلومات المتاحة."
+  },
+  "إيه أماكن الفن والموسيقى القريبة من محطة السادات؟": {
+   "known": false,
+   "places": [],
+   "text": "أنا لا أعرف."
+  },
+  "فيه جوامع قريبة من محطة الدقي؟": {
+   "known": true,
+   "places": [],
+   "text": "لا توجد جوامع قريبة من محطة الدقي في المعلومات المتوفرة لدينا."
+  }
+ },
+ "graph": {
+  "Where can I see a large collection of ancient pharaonic statues and artifacts in downtown?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "Where can I go up a tall observation structure for a panoramic view of the city and the Nile?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "Where can I watch a ballet or a live classical music performance on Gezira Island?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "I want to explore an old bazaar with narrow alleys, handmade souvenirs, spices and traditional lanterns. Where should I go?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "Which historic Christian place of worship was built above the gates of an old Roman fortress?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "Where can I see an unusual mansion in Heliopolis inspired by Hindu temples and Indian architecture?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "Where can I learn about the famous Egyptian singer known as the Star of the East and see her personal belongings?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "Which places are listed near Sadat metro station?": {
+   "known": true,
+   "places": [
+    "TAHRIR_SQUARE",
+    "EGYPTIAN_MUSEUM",
+    "ABDEEN_PALACE",
+    "CAIRO_OPERA_HOUSE",
+    "CAIRO_TOWER",
+    "BEIT_EL_UMMA",
+    "MODERN_EGYPTIAN_ART_MUSEUM"
+   ],
+   "text": "The places listed near Sadat metro station are Tahrir Square, Egyptian Museum, Abdeen Palace, Cairo Opera House, Cairo Tower, Beit El-Umma, and the Museum of Modern Egyptian Art."
+  },
+  "What landmarks are near at least one station on Metro Line 2?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "TAHRIR_SQUARE",
+    "RAMSES_RAILWAY_STATION",
+    "ABDEEN_PALACE",
+    "CAIRO_OPERA_HOUSE",
+    "ORMAN_GARDEN",
+    "CAIRO_UNIVERSITY_CAMPUS",
+    "MODERN_EGYPTIAN_ART_MUSEUM",
+    "CAIRO_TOWER",
+    "ISLAMIC_ART_MUSEUM"
+   ],
+   "text": "The landmarks near at least one station on Metro Line 2 are the Egyptian Museum, Tahrir Square, Ramses Railway Station, Abdeen Palace, Cairo Opera House, Orman Garden (which was closed when last checked on 2026-12-26), Cairo University, Museum of Modern Egyptian Art, Cairo Tower, and the Museum of Islamic Art."
+  },
+  "Which attractions are listed near Maspero metro station?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "CAIRO_TOWER"
+   ],
+   "text": "The attractions listed near Maspero metro station are the Egyptian Museum and Cairo Tower."
+  },
+  "Which tourist attractions have tickets available for tomorrow morning?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "Where can I visit the ancient pyramids and the giant stone statue with a lion's body?": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "فين الميدان الكبير اللي اتجمع فيه الناس وقت ثورة ٢٥ يناير؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "عايز أزور بيت الزعيم سعد زغلول وأشوف حاجاته الشخصية، أروح فين؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "فين الجامع القديم اللي ليه مئذنة بسلم بيلف حواليها من بره؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "فين أقدر أشوف مخطوطات قديمة ومشغولات خشب ونحاس وزخارف من العصور الإسلامية المختلفة؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "عايز أزور مكان فيه تماثيل بوذا وبحيرات صغيرة وتصميم مستوحى من شرق آسيا، أروح فين؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "فين المكان الرئيسي اللي بركب منه قطر للسفر من القاهرة للإسكندرية أو الصعيد؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "فين أقدر أزور مقر الأمير محمد علي توفيق اللي فيه سرايات وحدائق على جزيرة الروضة؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "إيه الأماكن اللي قريبة من محطة مترو مار جرجس؟": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "COPTIC_MUSEUM",
+    "BEN_EZRA_SYNAGOGUE",
+    "UMM_KULTHUM_MUSEUM",
+    "AMR_IBN_AL_AS_MOSQUE"
+   ],
+   "text": "الأماكن القريبة من محطة مترو مار جرجس هي الكنيسة المعلقة، المتحف القبطي، معبد بن عزرا، متحف أم كلثوم، وجامع عمرو بن العاص."
+  },
+  "إيه كل المعالم اللي ليها محطة قريبة على الخط التالت للمترو؟": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "BARON_EMPAIN_PALACE",
+    "KHAN_EL_KHALILI",
+    "ISLAMIC_ART_MUSEUM",
+    "CAIRO_TOWER",
+    "CAIRO_UNIVERSITY_CAMPUS",
+    "ORMAN_GARDEN",
+    "AL_AZHAR_MOSQUE",
+    "CAIRO_INTERNATIONAL_STADIUM"
+   ],
+   "text": "المعالم التي لها محطة قريبة على الخط الثالث للمترو هي: المتحف المصري، قصر البارون إمبان، خان الخليلي، متحف الفن الإسلامي، برج القاهرة، جامعة القاهرة، حديقة الأورمان (وكانت مغلقة عندما تم التحقق منها آخر مرة في 2026-12-26)، الجامع الأزهر، وستاد القاهرة الدولي."
+  },
+  "لو نزلت محطة باب الشعرية، إيه المعالم القريبة مني؟": {
+   "known": true,
+   "places": [
+    "KHAN_EL_KHALILI",
+    "ISLAMIC_ART_MUSEUM",
+    "AL_AZHAR_MOSQUE"
+   ],
+   "text": "المعالم القريبة من محطة باب الشعرية هي خان الخليلي، ومتحف الفن الإسلامي، والجامع الأزهر."
+  },
+  "إيه الأماكن السياحية اللي مفتوحة دلوقتي وسعر تذكرتها أقل من خمسين جنيه؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "فين أقدر أشوف أسود وزرافات وفيلة في مكان واحد؟": {
+   "known": false,
+   "places": [],
+   "text": "(no station or line in the question, so the graph has nothing to look up)"
+  },
+  "Which mosques can I reach from Helwan without changing lines?": {
+   "known": true,
+   "places": [
+    "IBN_TULUN_MOSQUE",
+    "SAYYIDA_ZAINAB_MOSQUE",
+    "AMR_IBN_AL_AS_MOSQUE"
+   ],
+   "text": "You can reach the Mosque of Ibn Tulun, Sayyida Zainab Mosque, and Amr ibn al-As Mosque from Helwan without changing lines."
+  },
+  "Which churches are near a station on Line 3?": {
+   "known": true,
+   "places": [
+    "SAINT_MARK_CATHEDRAL"
+   ],
+   "text": "Saint Mark's Coptic Orthodox Cathedral is near stations on Metro Line 3, such as Abbassia and Abdou Pasha."
+  },
+  "Which palaces can I reach from Shubra El Kheima without changing lines?": {
+   "known": true,
+   "places": [
+    "ABDEEN_PALACE"
+   ],
+   "text": "You can reach Abdeen Palace from Shubra El Kheima without changing lines. It is recommended to use Mohamed Naguib station."
+  },
+  "Which Christian sites can I visit from New El Marg without changing lines?": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "SAINT_MARK_CATHEDRAL",
+    "BEN_EZRA_SYNAGOGUE"
+   ],
+   "text": "You can visit the Hanging Church, Saint Mark's Coptic Orthodox Cathedral, and Ben Ezra Synagogue from New El Marg without changing lines."
+  },
+  "Which historic houses of worship are near Mar Girgis station?": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "BEN_EZRA_SYNAGOGUE"
+   ],
+   "text": "The historic houses of worship near Mar Girgis station are the Hanging Church and Ben Ezra Synagogue."
+  },
+  "Which churches are near Opera station?": {
+   "known": true,
+   "places": [],
+   "text": "I do not know of any churches near Opera station."
+  },
+  "إيه الجوامع القريبة من الخط التالت؟": {
+   "known": true,
+   "places": [
+    "AL_AZHAR_MOSQUE"
+   ],
+   "text": "الجامع الأزهر هو الجامع القريب من الخط الثالث للمترو."
+  },
+  "إيه القصور اللي أقدر أوصلها من حلوان من غير ما أغير الخط؟": {
+   "known": true,
+   "places": [
+    "ABDEEN_PALACE",
+    "MANIAL_PALACE"
+   ],
+   "text": "القصور التي يمكنك الوصول إليها من حلوان بدون تغيير الخط هي قصر عابدين وقصر الأمير محمد علي بالمنيل."
+  },
+  "إيه الحدايق القريبة من الخط التاني؟": {
+   "known": true,
+   "places": [
+    "ORMAN_GARDEN"
+   ],
+   "text": "حديقة الأورمان قريبة من محطة الدقي على الخط الثاني، ولكنها كانت مغلقة عندما تم التحقق منها آخر مرة في 2026-12-26."
+  },
+  "إيه المتاحف القريبة من محطة محمد نجيب؟": {
+   "known": true,
+   "places": [
+    "ISLAMIC_ART_MUSEUM"
+   ],
+   "text": "متحف الفن الإسلامي هو المتحف القريب من محطة محمد نجيب."
+  },
+  "إيه أماكن الفن والموسيقى القريبة من محطة السادات؟": {
+   "known": true,
+   "places": [
+    "CAIRO_OPERA_HOUSE",
+    "MODERN_EGYPTIAN_ART_MUSEUM"
+   ],
+   "text": "أماكن الفن والقريبة من محطة السادات تشمل دار الأوبرا المصرية ومتحف الفن المصري الحديث."
+  },
+  "فيه جوامع قريبة من محطة الدقي؟": {
+   "known": true,
+   "places": [],
+   "text": "لا توجد جوامع قريبة من محطة الدقي في البيانات المتوفرة لدينا."
+  }
+ },
+ "graphrag": {
+  "Where can I see a large collection of ancient pharaonic statues and artifacts in downtown?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM"
+   ],
+   "text": "You can visit the Egyptian Museum in downtown Cairo to see a large collection of ancient Egyptian history, including statues of pharaohs, coffins, and jewellery. The recommended station to use is Sadat station."
+  },
+  "Where can I go up a tall observation structure for a panoramic view of the city and the Nile?": {
+   "known": true,
+   "places": [
+    "CAIRO_TOWER"
+   ],
+   "text": "You can go to Cairo Tower, a 187-metre tower on Gezira Island with an observation deck and a revolving restaurant for a wide view of the city. The recommended station to use is Opera."
+  },
+  "Where can I watch a ballet or a live classical music performance on Gezira Island?": {
+   "known": true,
+   "places": [
+    "CAIRO_OPERA_HOUSE"
+   ],
+   "text": "You can watch opera, ballet, and classical music performances at the Cairo Opera House on Gezira Island. The recommended station to use is Opera."
+  },
+  "I want to explore an old bazaar with narrow alleys, handmade souvenirs, spices and traditional lanterns. Where should I go?": {
+   "known": true,
+   "places": [
+    "KHAN_EL_KHALILI"
+   ],
+   "text": "You can visit Khan el-Khalili, a famous old market featuring narrow lanes, souvenirs, spices, and traditional items. The recommended metro station to use is Bab El Shaaria."
+  },
+  "Which historic Christian place of worship was built above the gates of an old Roman fortress?": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH"
+   ],
+   "text": "The Hanging Church is a historic Christian place of worship built over the gate towers of the Roman fortress of Babylon. You can reach it via Mar Girgis station on Metro Line 1."
+  },
+  "Where can I see an unusual mansion in Heliopolis inspired by Hindu temples and Indian architecture?": {
+   "known": true,
+   "places": [
+    "BARON_EMPAIN_PALACE"
+   ],
+   "text": "You can see the Baron Empain Palace in Heliopolis, an unusual palace that looks like a Hindu temple. The recommended station for this place is Koleyet El Banat on Metro Line 3."
+  },
+  "Where can I learn about the famous Egyptian singer known as the Star of the East and see her personal belongings?": {
+   "known": true,
+   "places": [
+    "UMM_KULTHUM_MUSEUM"
+   ],
+   "text": "You can learn about Umm Kulthum, the famous Egyptian singer known as the Star of the East, and see her personal belongings at the Umm Kulthum Museum. The recommended station to use is El Malek El Saleh."
+  },
+  "Which places are listed near Sadat metro station?": {
+   "known": true,
+   "places": [
+    "TAHRIR_SQUARE",
+    "EGYPTIAN_MUSEUM",
+    "ABDEEN_PALACE",
+    "CAIRO_OPERA_HOUSE",
+    "CAIRO_TOWER",
+    "BEIT_EL_UMMA",
+    "MODERN_EGYPTIAN_ART_MUSEUM"
+   ],
+   "text": "The places listed near Sadat metro station are Tahrir Square, Egyptian Museum, Abdeen Palace, Cairo Opera House, Cairo Tower, Beit El-Umma, and Museum of Modern Egyptian Art."
+  },
+  "What landmarks are near at least one station on Metro Line 2?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "TAHRIR_SQUARE",
+    "RAMSES_RAILWAY_STATION",
+    "ABDEEN_PALACE",
+    "CAIRO_OPERA_HOUSE",
+    "ORMAN_GARDEN",
+    "CAIRO_UNIVERSITY_CAMPUS",
+    "MODERN_EGYPTIAN_ART_MUSEUM",
+    "CAIRO_TOWER",
+    "ISLAMIC_ART_MUSEUM",
+    "BEIT_EL_UMMA"
+   ],
+   "text": "The landmarks near at least one station on Metro Line 2 are the Egyptian Museum, Tahrir Square, Ramses Railway Station, Abdeen Palace, Cairo Opera House, Orman Garden, Cairo University, Museum of Modern Egyptian Art, Cairo Tower, Museum of Islamic Art, and Beit El-Umma."
+  },
+  "Which attractions are listed near Maspero metro station?": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "CAIRO_TOWER"
+   ],
+   "text": "The attractions listed near Maspero metro station are the Egyptian Museum and Cairo Tower."
+  },
+  "Which tourist attractions have tickets available for tomorrow morning?": {
+   "known": false,
+   "places": [],
+   "text": ""
+  },
+  "Where can I visit the ancient pyramids and the giant stone statue with a lion's body?": {
+   "known": false,
+   "places": [],
+   "text": "I do not know."
+  },
+  "فين الميدان الكبير اللي اتجمع فيه الناس وقت ثورة ٢٥ يناير؟": {
+   "known": true,
+   "places": [
+    "TAHRIR_SQUARE"
+   ],
+   "text": "ميدان التحرير هو الميدان الكبير الذي كان مركز الاحتجاجات التي أنهت حكم حسني مبارك في عام 2011. يمكنك الوصول إليه عبر محطة السادات."
+  },
+  "عايز أزور بيت الزعيم سعد زغلول وأشوف حاجاته الشخصية، أروح فين؟": {
+   "known": true,
+   "places": [
+    "BEIT_EL_UMMA"
+   ],
+   "text": "يمكنك زيارة بيت الأمة، وهو متحف في بيت تاريخي كان منزل الزعيم سعد زغلول وزوجته صفية زغلول. يقع بالقرب من محطة سعد زغلول، حيث يمكنك مشاهدة أثاث الأسرة وملابسها ولوحاتها وصورها ومكتبتها. نوصي بالنزول في محطة سعد زغلول."
+  },
+  "فين الجامع القديم اللي ليه مئذنة بسلم بيلف حواليها من بره؟": {
+   "known": true,
+   "places": [
+    "IBN_TULUN_MOSQUE"
+   ],
+   "text": "مسجد أحمد بن طولون هو أقدم مسجد في مصر ما زال محتفظًا بمعظم شكله الأصلي ولديه مئذنة غير مألوفة يدور سلمها الحلزوني من الخارج. يمكنك الوصول إليه عبر محطة السيدة زينب."
+  },
+  "فين أقدر أشوف مخطوطات قديمة ومشغولات خشب ونحاس وزخارف من العصور الإسلامية المختلفة؟": {
+   "known": true,
+   "places": [
+    "ISLAMIC_ART_MUSEUM"
+   ],
+   "text": "يمكنك رؤية مخطوطات نادرة ومشغولات معدنية وخزف ومقتنيات إسلامية في متحف الفن الإسلامي. أقرب محطة مترو له هي محطة محمد نجيب."
+  },
+  "عايز أزور مكان فيه تماثيل بوذا وبحيرات صغيرة وتصميم مستوحى من شرق آسيا، أروح فين؟": {
+   "known": true,
+   "places": [
+    "JAPANESE_GARDEN_HELWAN"
+   ],
+   "text": "يمكنك زيارة الحديقة اليابانية بحلوان، وهي حديقة عامة تضم تماثيل صغيرة وحولها بحيرة صناعية بتصميم آسيوي. أقرب محطة مترو لها هي محطة حلوان."
+  },
+  "فين المكان الرئيسي اللي بركب منه قطر للسفر من القاهرة للإسكندرية أو الصعيد؟": {
+   "known": true,
+   "places": [
+    "RAMSES_RAILWAY_STATION"
+   ],
+   "text": "المكان الرئيسي الذي تنطلق منه قطارات السفر لمسافات طويلة مثل الإسكندرية هو محطة مصر (رمسيس). يمكنك الوصول إليها عبر محطة مترو الشهداء."
+  },
+  "فين أقدر أزور مقر الأمير محمد علي توفيق اللي فيه سرايات وحدائق على جزيرة الروضة؟": {
+   "known": true,
+   "places": [
+    "MANIAL_PALACE"
+   ],
+   "text": "يمكنك زيارة قصر الأمير محمد علي بالمنيل. أقرب محطة مترو له هي محطة السيدة زينب."
+  },
+  "إيه الأماكن اللي قريبة من محطة مترو مار جرجس؟": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "COPTIC_MUSEUM",
+    "BEN_EZRA_SYNAGOGUE",
+    "UMM_KULTHUM_MUSEUM",
+    "AMR_IBN_AL_AS_MOSQUE"
+   ],
+   "text": "الأماكن القريبة من محطة مترو مار جرجس هي الكنيسة المعلقة، والمتحف القبطي، ومعبد بن عزرا، ومتحف أم كلثوم، وجامع عمرو بن العاص."
+  },
+  "إيه كل المعالم اللي ليها محطة قريبة على الخط التالت للمترو؟": {
+   "known": true,
+   "places": [
+    "EGYPTIAN_MUSEUM",
+    "BARON_EMPAIN_PALACE",
+    "KHAN_EL_KHALILI",
+    "ISLAMIC_ART_MUSEUM",
+    "CAIRO_TOWER",
+    "CAIRO_UNIVERSITY_CAMPUS",
+    "ORMAN_GARDEN",
+    "AL_AZHAR_MOSQUE",
+    "CAIRO_INTERNATIONAL_STADIUM",
+    "SAINT_MARK_CATHEDRAL"
+   ],
+   "text": "المعالم القريبة من محطات الخط الثالث للمترو هي المتحف المصري، قصر البارون إمبان، خان الخليلي، متحف الفن الإسلامي، برج القاهرة، جامعة القاهرة، حديقة الأورمان، الجامع الأزهر، ستاد القاهرة الدولي، وكاتدرائية القديس مرقس القبطية الأرثوذكسية. يرجى ملاحظة أن حديقة الأورمان كانت مغلقة عندما تم التحقق منها آخر مرة في 2026-12-26."
+  },
+  "لو نزلت محطة باب الشعرية، إيه المعالم القريبة مني؟": {
+   "known": true,
+   "places": [
+    "KHAN_EL_KHALILI",
+    "ISLAMIC_ART_MUSEUM",
+    "AL_AZHAR_MOSQUE"
+   ],
+   "text": "لو نزلت محطة باب الشعرية، المعالم القريبة منك هي خان الخليلي، متحف الفن الإسلامي، والجامع الأزهر."
+  },
+  "إيه الأماكن السياحية اللي مفتوحة دلوقتي وسعر تذكرتها أقل من خمسين جنيه؟": {
+   "known": true,
+   "places": [],
+   "text": "عذراً، لا تتوافر معلومات في قاعدة البيانات الحالية حول أسعار تذاكر الأماكن السياحية المذكورة."
+  },
+  "فين أقدر أشوف أسود وزرافات وفيلة في مكان واحد؟": {
+   "known": false,
+   "places": [],
+   "text": "عذراً، لا أملك معلومات عن مكان يجمع الأسود والزرافات والفيلة معا."
+  },
+  "Which mosques can I reach from Helwan without changing lines?": {
+   "known": true,
+   "places": [
+    "IBN_TULUN_MOSQUE",
+    "SAYYIDA_ZAINAB_MOSQUE",
+    "AMR_IBN_AL_AS_MOSQUE"
+   ],
+   "text": "You can reach the Mosque of Ibn Tulun, Sayyida Zainab Mosque, and Amr ibn al-As Mosque from Helwan without changing lines."
+  },
+  "Which churches are near a station on Line 3?": {
+   "known": true,
+   "places": [
+    "SAINT_MARK_CATHEDRAL"
+   ],
+   "text": "Saint Mark's Coptic Orthodox Cathedral is near a station on Metro Line 3."
+  },
+  "Which palaces can I reach from Shubra El Kheima without changing lines?": {
+   "known": true,
+   "places": [
+    "ABDEEN_PALACE"
+   ],
+   "text": "You can reach Abdeen Palace from Shubra El Kheima without changing lines by going to Mohamed Naguib station."
+  },
+  "Which Christian sites can I visit from New El Marg without changing lines?": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "SAINT_MARK_CATHEDRAL",
+    "COPTIC_MUSEUM"
+   ],
+   "text": "You can visit the Hanging Church, Saint Mark's Coptic Orthodox Cathedral, and the Coptic Museum from New El Marg without changing lines."
+  },
+  "Which historic houses of worship are near Mar Girgis station?": {
+   "known": true,
+   "places": [
+    "HANGING_CHURCH",
+    "BEN_EZRA_SYNAGOGUE"
+   ],
+   "text": "The historic houses of worship near Mar Girgis station are the Hanging Church and the Ben Ezra Synagogue."
+  },
+  "Which churches are near Opera station?": {
+   "known": true,
+   "places": [],
+   "text": "I do not know of any churches near Opera station based on the available information."
+  },
+  "إيه الجوامع القريبة من الخط التالت؟": {
+   "known": true,
+   "places": [
+    "AL_AZHAR_MOSQUE"
+   ],
+   "text": "الجامع الأزهر هو جامع تاريخي ومركز للعلوم الإسلامية في القاهرة الإسلامية القديمة بالقرب من سوق خان الخليلي وقريب من محطة باب الشعرية على الخط الثالث."
+  },
+  "إيه القصور اللي أقدر أوصلها من حلوان من غير ما أغير الخط؟": {
+   "known": true,
+   "places": [
+    "ABDEEN_PALACE",
+    "MANIAL_PALACE"
+   ],
+   "text": "يمكنك زيارة قصر عابدين وقصر الأمير محمد علي بالمنيل من محطة حلوان بدون تغيير خطوط المترو."
+  },
+  "إيه الحدايق القريبة من الخط التاني؟": {
+   "known": true,
+   "places": [
+    "ORMAN_GARDEN"
+   ],
+   "text": "حديقة الأورمان قريبة من الخط الثاني، لكنها كانت مغلقة عندما فُحصت آخر مرة في 2026-12-26، لذا لا يُنصح بالذهاب إليها."
+  },
+  "إيه المتاحف القريبة من محطة محمد نجيب؟": {
+   "known": true,
+   "places": [
+    "ISLAMIC_ART_MUSEUM",
+    "ABDEEN_PALACE"
+   ],
+   "text": "المتاحف القريبة من محطة محمد نجيب هي متحف الفن الإسلامي ومتاحف قصر عابدين."
+  },
+  "إيه أماكن الفن والموسيقى القريبة من محطة السادات؟": {
+   "known": true,
+   "places": [
+    "CAIRO_OPERA_HOUSE"
+   ],
+   "text": "المكان القريب من محطة السادات هو دار الأوبرا المصرية."
+  },
+  "فيه جوامع قريبة من محطة الدقي؟": {
+   "known": true,
+   "places": [],
+   "text": "لا توجد جوامع قريبة من محطة الدقي في المعلومات المتوفرة لدينا."
+  }
+ }
+}
