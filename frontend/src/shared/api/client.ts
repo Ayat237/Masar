@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import {
+  AdminLandmark,
   AdminOverview,
   AdminUser,
   AssistantReply,
@@ -108,6 +109,7 @@ export const api = {
     topTrips: (limit = 10) => request(z.array(TopTrip), `/admin/analytics/trips?limit=${limit}`),
     peakHours: () => request(z.array(PeakHour), '/admin/analytics/peak-hours'),
     interchanges: (limit = 10) => request(z.array(Interchange), `/admin/analytics/interchanges?limit=${limit}`),
+    landmarks: (limit = 30) => request(z.array(AdminLandmark), `/admin/analytics/landmarks?limit=${limit}`),
     users: (limit = 100) => request(z.array(AdminUser), `/admin/users?limit=${limit}`),
     user: (id: string) => request(AdminUser, `/admin/users/${encodeURIComponent(id)}`),
     userStations: (id: string, limit = 10) =>

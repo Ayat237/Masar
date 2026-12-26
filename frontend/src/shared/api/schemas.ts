@@ -129,6 +129,17 @@ export const Interchange = z.object({
   linesServed: z.number(),
   routesPassingThrough: z.number(),
 })
+export const AdminLandmark = z.object({
+  landmarkId: z.string(),
+  nameEn: z.string(),
+  nameAr: z.string(),
+  stationId: z.string().nullable(),
+  stationNameEn: z.string().nullable(),
+  stationNameAr: z.string().nullable(),
+  distanceM: z.number().nullable(),
+  visitorStatus: z.string().nullable(),
+  nearbyStationCount: z.number(),
+})
 export const AdminUser = z.object({
   userId: z.string(),
   name: z.string(),
@@ -184,5 +195,6 @@ export type TopStation = z.infer<typeof TopStation>
 export type TopTrip = z.infer<typeof TopTrip>
 export type PeakHour = z.infer<typeof PeakHour>
 export type Interchange = z.infer<typeof Interchange>
+export type AdminLandmark = z.infer<typeof AdminLandmark>
 export type AdminUser = z.infer<typeof AdminUser>
 export type UserStationUsage = z.infer<typeof UserStationUsage>

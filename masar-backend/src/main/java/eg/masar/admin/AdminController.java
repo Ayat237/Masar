@@ -3,6 +3,7 @@ package eg.masar.admin;
 import eg.masar.admin.dto.AdminOverviewDto;
 import eg.masar.admin.dto.AdminUserDto;
 import eg.masar.admin.dto.InterchangeDto;
+import eg.masar.admin.dto.LandmarkDto;
 import eg.masar.admin.dto.PeakHourDto;
 import eg.masar.admin.dto.TopStationDto;
 import eg.masar.admin.dto.TopTripDto;
@@ -49,6 +50,11 @@ public class AdminController {
     @GetMapping("/analytics/interchanges")
     public List<InterchangeDto> busiestInterchanges(@RequestParam(defaultValue = "10") int limit) {
         return analytics.busiestInterchanges(Math.min(Math.max(limit, 1), 50));
+    }
+
+    @GetMapping("/analytics/landmarks")
+    public List<LandmarkDto> landmarks(@RequestParam(defaultValue = "30") int limit) {
+        return analytics.landmarks(Math.min(Math.max(limit, 1), 200));
     }
 
     @GetMapping("/users")

@@ -2,6 +2,7 @@ package eg.masar.admin;
 
 import eg.masar.admin.dto.AdminOverviewDto;
 import eg.masar.admin.dto.InterchangeDto;
+import eg.masar.admin.dto.LandmarkDto;
 import eg.masar.admin.dto.PeakHourDto;
 import eg.masar.admin.dto.TopStationDto;
 import eg.masar.admin.dto.TopTripDto;
@@ -117,6 +118,40 @@ public class AdminAnalyticsService {
                         (String) r.get("nameAr"),
                         ((Number) r.get("lineCount")).longValue(),
                         ((Number) r.get("routeCount")).longValue()))
+                .toList();
+    }
+
+    public List<LandmarkDto> landmarks(int limit) {
+        return neo4j.query("""
+                MATCH (l:Landmark)
+                OPTIONAL MATCH (l)<-[near:NEAR]-(s:Station)
+                WITH l, collect({station: s, dist: near.distanceM, main: coalesce(near.main, false)}) AS near
+                WITH l, near, size([x IN near WHERE x.station IS NOT NULL]) AS stationCount
+                WITH l, stationCount,
+                     head([x IN near WHERE x.main = true | x]) AS mainOne,
+                     head([x IN near WHERE x.station IS NOT NULL | x]) AS firstOne
+                WITH l, stationCount, coalesce(mainOne, firstOne) AS chosen
+                RETURN l.landmarkId AS id, l.nameEn AS nameEn, l.nameAr AS nameAr,
+                       l.visitorStatus AS visitorStatus, stationCount,
+                       chosen.station.stationId AS stationId,
+                       chosen.station.nameEn   AS stationNameEn,
+                       chosen.station.nameAr   AS stationNameAr,
+                       chosen.dist             AS distanceM
+                ORDER BY stationCount DESC, nameEn ASC
+                LIMIT $limit
+                """)
+                .bind(limit).to("limit")
+                .fetch().all().stream()
+                .map(r -> new LandmarkDto(
+                        (String) r.get("id"),
+                        (String) r.get("nameEn"),
+                        (String) r.get("nameAr"),
+                        (String) r.get("stationId"),
+                        (String) r.get("stationNameEn"),
+                        (String) r.get("stationNameAr"),
+                        r.get("distanceM") == null ? null : ((Number) r.get("distanceM")).intValue(),
+                        (String) r.get("visitorStatus"),
+                        ((Number) r.get("stationCount")).longValue()))
                 .toList();
     }
 
