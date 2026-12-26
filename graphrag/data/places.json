@@ -726,7 +726,7 @@
           "url": "https://en.wikipedia.org/wiki/Cairo_International_Stadium"
         }
       ],
-      "mainStation": "STADIUM",
+      "mainStation": "CAIRO_STADIUM",
       "mainStationSource": "https://cairometro.org/line-3/stadium/",
       "checked": false
     },

@@ -21,6 +21,7 @@ public class RoutingService {
     private final LegBuilder legBuilder;
     private final FareCalculator fareCalculator;
     private final UsageRecorder usageRecorder;
+    private final DurationEstimator durationEstimator;
 
     public RoutePlanResponse plan(RoutePlanRequest req, String authenticatedUserId) {
         if (req.originStationId().equals(req.destinationStationId())) {
@@ -50,8 +51,9 @@ public class RoutingService {
         int stopCount = Math.max(0, legs.stream().mapToInt(l -> l.stops().size()).sum() - legs.size());
         var fare = fareCalculator.compute(legs);
 
-        var estimateType = "TOPOLOGY_ONLY";
-        Integer durationSec = null;
+        var estimate = durationEstimator.estimate(dedupedPath, legs);
+        var estimateType = estimate.estimateType();
+        Integer durationSec = estimate.durationSec();
 
         var routeId = usageRecorder.record(
                 req.originStationId(), req.destinationStationId(),

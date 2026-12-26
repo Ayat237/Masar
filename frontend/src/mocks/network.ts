@@ -78,7 +78,7 @@ const L3_TRUNK: Row[] = [
   ['Haroun', 'هارون', 30.1014, 31.333],
   ['Al Ahram', 'الأهرام', 30.0917, 31.3263],
   ['Koleyet El Banat', 'كلية البنات', 30.0838, 31.329],
-  ['Stadium', 'الاستاد', 30.0729, 31.317],
+  ['Cairo Stadium', 'إستاد القاهرة', 30.0729, 31.317],
   ['Fair Zone', 'أرض المعارض', 30.0733, 31.301],
   ['Abbassia', 'العباسية', 30.072, 31.2834],
   ['Abdou Pasha', 'عبده باشا', 30.0648, 31.2747],
@@ -105,21 +105,35 @@ const L3_SOUTH: Row[] = [
   ['Bulaq El Dakrour', 'بولاق الدكرور', 30.0362, 31.1796],
   ['Cairo University', 'جامعة القاهرة', 30.026, 31.2011],
 ]
+/** East Nile Monorail, 22 stations in order (Cairo Stadium - Justice City). Coordinates: OpenStreetMap. */
 const MONORAIL: Row[] = [
-  ['Stadium', 'الاستاد', 30.0729, 31.317],
-  ['Nouri Khattab', 'نوري خطاب', 30.06, 31.339],
-  ['El Hay El Sabea', 'الحي السابع', 30.0545, 31.3455],
-  ['Zaker Hussein', 'ذاكر حسين', 30.05, 31.356],
-  ['Free Zone', 'المنطقة الحرة', 30.051, 31.37],
-  ['El Mosheer Tantawi', 'المشير طنطاوي', 30.048, 31.387],
-  ['Cairo Festival', 'كايرو فستيفال', 30.031, 31.408],
-  ['Air Force Hospital', 'المستشفى الجوي', 30.017, 31.438],
-  ['El Narges', 'النرجس', 30.011, 31.453],
-  ['American University', 'الجامعة الأمريكية', 30.014, 31.499],
-  ['Fattah El Aleem Mosque', 'مسجد الفتاح العليم', 30.013, 31.65],
-  ['Arts and Culture City', 'مدينة الفنون والثقافة', 30.011, 31.7],
-  ['Justice City', 'مدينة العدالة', 30.013, 31.735],
+  ['Cairo Stadium', 'إستاد القاهرة', 30.0729, 31.317],
+  // Same Arabic name as Line 3's Hisham Barakat ~10 km away; qualify it so search is unambiguous.
+  ['Hesham Barakat', 'هشام بركات (المونوريل)', 30.0635, 31.3218],
+  ['Al Azhar University', 'جامعة الازهر', 30.0538, 31.3248],
+  ['7th District', 'الحي السابع', 30.0438, 31.3309],
+  ['Marshal Ahmed Ismail', 'المشير احمد اسماعيل', 30.0455, 31.3464],
+  ['Jehan Sadat', 'جيهان السادات', 30.0392, 31.3555],
+  ['Marshal Tantawi', 'المشير طنطاوي', 30.0192, 31.3833],
+  ['One Ninety', 'وان نانتي', 30.0163, 31.4090],
+  ['Air Force Hospital', 'المستشفي الجوي', 30.0163, 31.4339],
+  ['El-Nargus', 'النرجس', 30.0255, 31.4599],
+  ['Investors', 'المستثمرين', 30.0254, 31.4907],
+  ['Al-Lotus', 'اللوتس', 30.0133, 31.5196],
+  ['Golden Square', 'جولدن سكوير', 30.0270, 31.5330],
+  ['Biet El-Watan', 'بيت وطن', 30.0269, 31.5606],
+  ['Al-Fattah al-Aleem Mosque', 'مسجد الفتاح العليم', 30.0247, 31.5988],
+  ['R1', 'حي R1', 30.0170, 31.6310],
+  ['R2', 'حي R2', 30.0183, 31.6634],
+  ['Central Business District', 'منطقة الأعمال المركزية', 30.0173, 31.6892],
+  ['Arts & Culture City', 'مدينة الفنون والثقافة', 30.0081, 31.7256],
+  ['Government District', 'الحي الحكومي', 30.0080, 31.7448],
+  ['Misr Mosque', 'مسجد مصر', 30.0070, 31.7575],
+  ['Justice City', 'مدينة العدالة', 30.0060, 31.7701],
 ]
+
+/** Biet El-Watan is the late-night terminus; the full corridor runs to Justice City. */
+const MONORAIL_SERVICES: Row[][] = [MONORAIL.slice(0, 14), MONORAIL]
 
 const line = (id: string, nameEn: string, nameAr: string, badge: string, color: string, mode: LineRef['mode'], status: LineRef['status'] = 'OPEN'): LineRef =>
   ({ id, nameEn, nameAr, badge, color, mode, status })
@@ -134,11 +148,11 @@ const SOURCE: { ref: LineRef; services: Row[][] }[] = [
       [...L3_TRUNK, ...L3_SOUTH],
     ],
   },
-  { ref: line('MRE', 'East Nile Monorail', 'مونوريل شرق النيل', 'M', '#7A3E9D', 'MONORAIL'), services: [MONORAIL] },
+  { ref: line('MRE', 'East Nile Monorail', 'مونوريل شرق النيل', 'M', '#7A3E9D', 'MONORAIL'), services: MONORAIL_SERVICES },
   { ref: line('MRW', 'West Nile Monorail', 'مونوريل غرب النيل', 'W', '#8A8F98', 'MONORAIL', 'PLANNED'), services: [] },
 ]
 
-export const idOf = (en: string) => en.toUpperCase().replace(/[^A-Z]+/g, '_')
+export const idOf = (en: string) => en.toUpperCase().replace(/[^A-Z0-9]+/g, '_')
 
 export const stations = new Map<string, Station>()
 for (const { ref, services } of SOURCE)

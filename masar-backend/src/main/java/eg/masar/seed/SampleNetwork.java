@@ -22,7 +22,7 @@ public final class SampleNetwork {
     private SampleNetwork() {}
 
     public static String stationId(String en) {
-        return en.toUpperCase().replaceAll("[^A-Z]+", "_").replaceAll("^_|_$", "");
+        return en.toUpperCase().replaceAll("[^A-Z0-9]+", "_").replaceAll("^_|_$", "");
     }
 
     public static String stopOnLineId(String lineId, String en) {
@@ -103,7 +103,7 @@ public final class SampleNetwork {
             new StationRow("Haroun", "هارون", 30.1014, 31.333),
             new StationRow("Al Ahram", "الأهرام", 30.0917, 31.3263),
             new StationRow("Koleyet El Banat", "كلية البنات", 30.0838, 31.329),
-            new StationRow("Stadium", "الاستاد", 30.0729, 31.317),
+            new StationRow("Cairo Stadium", "إستاد القاهرة", 30.0729, 31.317),
             new StationRow("Fair Zone", "أرض المعارض", 30.0733, 31.301),
             new StationRow("Abbassia", "العباسية", 30.072, 31.2834),
             new StationRow("Abdou Pasha", "عبده باشا", 30.0648, 31.2747),
@@ -133,20 +133,37 @@ public final class SampleNetwork {
             new StationRow("Cairo University", "جامعة القاهرة", 30.026, 31.2011)
     );
 
+    /** East Nile Monorail, 22 stations in order (Cairo Stadium - Justice City). Coordinates: OpenStreetMap. */
     public static final List<StationRow> MONORAIL = List.of(
-            new StationRow("Stadium", "الاستاد", 30.0729, 31.317),
-            new StationRow("Nouri Khattab", "نوري خطاب", 30.06, 31.339),
-            new StationRow("El Hay El Sabea", "الحي السابع", 30.0545, 31.3455),
-            new StationRow("Zaker Hussein", "ذاكر حسين", 30.05, 31.356),
-            new StationRow("Free Zone", "المنطقة الحرة", 30.051, 31.37),
-            new StationRow("El Mosheer Tantawi", "المشير طنطاوي", 30.048, 31.387),
-            new StationRow("Cairo Festival", "كايرو فستيفال", 30.031, 31.408),
-            new StationRow("Air Force Hospital", "المستشفى الجوي", 30.017, 31.438),
-            new StationRow("El Narges", "النرجس", 30.011, 31.453),
-            new StationRow("American University", "الجامعة الأمريكية", 30.014, 31.499),
-            new StationRow("Fattah El Aleem Mosque", "مسجد الفتاح العليم", 30.013, 31.65),
-            new StationRow("Arts and Culture City", "مدينة الفنون والثقافة", 30.011, 31.7),
-            new StationRow("Justice City", "مدينة العدالة", 30.013, 31.735)
+            new StationRow("Cairo Stadium", "إستاد القاهرة", 30.0729, 31.317),
+            // Same Arabic name as Line 3's Hisham Barakat ~10 km away; qualify it so questions resolve unambiguously.
+            new StationRow("Hesham Barakat", "هشام بركات (المونوريل)", 30.0635, 31.3218),
+            new StationRow("Al Azhar University", "جامعة الازهر", 30.0538, 31.3248),
+            new StationRow("7th District", "الحي السابع", 30.0438, 31.3309),
+            new StationRow("Marshal Ahmed Ismail", "المشير احمد اسماعيل", 30.0455, 31.3464),
+            new StationRow("Jehan Sadat", "جيهان السادات", 30.0392, 31.3555),
+            new StationRow("Marshal Tantawi", "المشير طنطاوي", 30.0192, 31.3833),
+            new StationRow("One Ninety", "وان نانتي", 30.0163, 31.4090),
+            new StationRow("Air Force Hospital", "المستشفي الجوي", 30.0163, 31.4339),
+            new StationRow("El-Nargus", "النرجس", 30.0255, 31.4599),
+            new StationRow("Investors", "المستثمرين", 30.0254, 31.4907),
+            new StationRow("Al-Lotus", "اللوتس", 30.0133, 31.5196),
+            new StationRow("Golden Square", "جولدن سكوير", 30.0270, 31.5330),
+            new StationRow("Biet El-Watan", "بيت وطن", 30.0269, 31.5606),
+            new StationRow("Al-Fattah al-Aleem Mosque", "مسجد الفتاح العليم", 30.0247, 31.5988),
+            new StationRow("R1", "حي R1", 30.0170, 31.6310),
+            new StationRow("R2", "حي R2", 30.0183, 31.6634),
+            new StationRow("Central Business District", "منطقة الأعمال المركزية", 30.0173, 31.6892),
+            new StationRow("Arts & Culture City", "مدينة الفنون والثقافة", 30.0081, 31.7256),
+            new StationRow("Government District", "الحي الحكومي", 30.0080, 31.7448),
+            new StationRow("Misr Mosque", "مسجد مصر", 30.0070, 31.7575),
+            new StationRow("Justice City", "مدينة العدالة", 30.0060, 31.7701)
+    );
+
+    /** Biet El-Watan is the late-night terminus (until 11:00 PM); full corridor runs until 8:15 PM. */
+    public static final List<List<StationRow>> MONORAIL_SERVICES = List.of(
+            MONORAIL.subList(0, 14),
+            MONORAIL
     );
 
     private static List<StationRow> concat(List<StationRow> a, List<StationRow> b) {
@@ -165,7 +182,7 @@ public final class SampleNetwork {
                     "METRO", "OPEN", "METRO",
                     List.of(concat(L3_TRUNK, L3_NORTH), concat(L3_TRUNK, L3_SOUTH))),
             new LineSeed("MRE", "East Nile Monorail", "مونوريل شرق النيل", "M", "#7A3E9D",
-                    "MONORAIL", "OPEN", "MONORAIL", List.of(MONORAIL)),
+                    "MONORAIL", "OPEN", "MONORAIL", MONORAIL_SERVICES),
             new LineSeed("MRW", "West Nile Monorail", "مونوريل غرب النيل", "W", "#8A8F98",
                     "MONORAIL", "PLANNED", "MONORAIL", List.of())
     );

@@ -28,7 +28,7 @@ This is **sample data**. The master copy is `graphrag/data/places.json`, which a
 | 20 | Culture | Cairo Opera House | دار الأوبرا المصرية | Opera | الأوبرا | 2 |
 | 21 | Landmark | Cairo Tower | برج القاهرة | Opera | الأوبرا | 2 |
 | 22 | Square | Tahrir Square | ميدان التحرير | Sadat | السادات | 1, 2 |
-| 23 | Sport | Cairo International Stadium | ستاد القاهرة الدولي | Stadium | الاستاد | 3, East monorail |
+| 23 | Sport | Cairo International Stadium | ستاد القاهرة الدولي | Cairo Stadium | إستاد القاهرة | 3, East monorail |
 | 24 | Transport | Ramses Railway Station | محطة مصر (رمسيس) | Al Shohadaa | الشهداء | 1, 2 |
 | 25 | University | Cairo University | جامعة القاهرة | Cairo University | جامعة القاهرة | 2, 3 |
 

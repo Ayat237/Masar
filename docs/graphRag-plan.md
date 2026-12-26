@@ -65,11 +65,11 @@ The file also says `"sample": true`, and every place in Neo4j carries the same m
 | Cairo University (Lines 2, 3) | Cairo University |
 | Dokki (Line 2) | Orman Garden (**closed**, see below) |
 | El Demerdash (Line 1) | Saint Mark's Cathedral |
-| Stadium (Line 3, Monorail) | Cairo International Stadium |
+| Cairo Stadium (Line 3, Monorail) | Cairo International Stadium |
 | Koleyet El Banat (Line 3) | Baron Empain Palace |
 | Helwan (Line 1) | Japanese Garden |
 
-The texts leave out opening hours, prices and "open now", because these change. There are no places on the monorail yet: most of our monorail stations are 1 to 5 km from their real positions.
+The texts leave out opening hours, prices and "open now", because these change. There are no places tied directly to monorail stations yet.
 
 ### Settled on 26 December 2026
 

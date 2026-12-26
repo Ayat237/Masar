@@ -28,6 +28,7 @@ public class Line {
     private String color;
     private String mode;
     private String status;
+    private Integer headwaySec;
 
     @Relationship(type = "HAS_STOP", direction = Relationship.Direction.OUTGOING)
     @Builder.Default
