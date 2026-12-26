@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -64,8 +65,10 @@ public class AssistantService {
     private final LineService lines;
     private final JsonMapper json;
 
-    /** @param goingTo the destination of the last question, when the assistant asked where that trip starts */
-    public AssistantReply ask(String question, AskRequest.GoingTo goingTo, String userId) {
+    public AssistantReply ask(AskRequest request, String userId) {
+        var goingTo = request.goingTo();
+        var chosen = chosen(request);
+        var question = chosen == null ? request.question().trim() : UnclearPlace.find(request.unclearQuestion()).with(chosen);
         var language = QuestionReader.isArabic(question) ? "ar" : "en";
         var names = search.names();
         var here = goingTo == null ? null : QuestionReader.readLocation(question, names);
@@ -73,6 +76,9 @@ public class AssistantService {
 
         var reading = QuestionReader.read(question, names);
         if (reading.trip() != null) return route(reading.trip(), language, userId);
+        var unclear = UnclearPlace.find(question);
+        var options = unclear == null ? List.<PlaceDto>of() : ofKind(unclear.kind(), language);
+        if (options.size() > 1) return new AssistantReply(Kind.ASK_WHICH, null, null, options, List.of());
         if (reading.missingOriginTo() != null) return askOrigin(reading.missingOriginTo(), language);
 
         var vector = gemini.embedQuestion(question);
@@ -85,17 +91,29 @@ public class AssistantService {
 
         var stations = stationQueries.loadByIds(List.copyOf(reading.stationIds()));
         var line = reading.lineIds().size() == 1 ? reading.lineIds().iterator().next() : null;
-        var filter = new PlaceSearch.Filter(reading.near(), reading.direct(), line, null);
+        var filter = new PlaceSearch.Filter(reading.near(), reading.direct(), line, null, null);
+        if (filter.isEmpty() && chosen != null) filter = PlaceSearch.Filter.place(chosen.id());
         var found = search.find(filter, vector, language, filter.isEmpty() ? BEST_PLACES : ALL_PLACES);
 
         var namesNetwork = !stations.isEmpty() || !reading.lineIds().isEmpty();
-        if (!namesNetwork && (found.isEmpty() || found.getFirst().score() < LOWEST_SCORE)) return unknown(null, stations);
+        if (!namesNetwork && chosen == null && (found.isEmpty() || found.getFirst().score() < LOWEST_SCORE)) return unknown(null, stations);
         return answer(question, filter, found, stations, reading.lineIds());
+    }
+
+    /** The place named in an answer to "which museum?", or null when the text is anything else, such as a new question. */
+    private PlaceDto chosen(AskRequest request) {
+        var unclear = request.unclearQuestion() == null ? null : UnclearPlace.find(request.unclearQuestion());
+        return unclear == null ? null : UnclearPlace.choose(request.question(), ofKind(unclear.kind(), "en"));
+    }
+
+    private List<PlaceDto> ofKind(String kind, String language) {
+        return places(search.find(PlaceSearch.Filter.kind(kind), null, language, ALL_PLACES)).stream()
+                .sorted(Comparator.comparing(language.equals("ar") ? PlaceDto::nameAr : PlaceDto::nameEn)).toList();
     }
 
     /** Vectors suggest places for a name we do not know, such as "the Islamic museum", and Gemini picks one or none. */
     private Destination findDestination(String question, String originId, List<Double> vector, String language) {
-        var found = search.find(new PlaceSearch.Filter(null, null, null, null), vector, language, BEST_PLACES);
+        var found = search.find(PlaceSearch.Filter.NONE, vector, language, BEST_PLACES);
         var start = originId == null ? "It does not say where the trip starts." : "The trip starts at %s station.".formatted(nameOf(originId));
         GeminiClient.Answer pick;
         try {
@@ -116,7 +134,7 @@ public class AssistantService {
     }
 
     private List<PlaceDto> place(String placeId, String language) {
-        return placeId == null ? List.of() : places(search.find(new PlaceSearch.Filter(null, null, null, placeId), null, language, 1));
+        return placeId == null ? List.of() : places(search.find(PlaceSearch.Filter.place(placeId), null, language, 1));
     }
 
     private AssistantReply route(Trip trip, String language, String userId) {

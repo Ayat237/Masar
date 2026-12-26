@@ -120,6 +120,44 @@ test('without location access the station can be written instead', async () => {
   expect(screen.getByRole('link', { name: 'Open in planner' })).toHaveAttribute('href', '/?from=MAADI&to=DOKKI&opt=FEWEST_TRANSFERS')
 })
 
+const museum = (id: string, nameEn: string, nameAr: string) => ({ ...garden, id, nameEn, nameAr, visitorStatus: null, statusCheckedOn: null })
+const museums = [museum('COPTIC_MUSEUM', 'Coptic Museum', 'المتحف القبطي'), museum('EGYPTIAN_MUSEUM', 'Egyptian Museum', 'المتحف المصري')]
+/** Replies in order, and keeps what the page sent. */
+const conversation = (...replies: object[]) => {
+  const sent: object[] = []
+  server.use(
+    http.post('*/assistant/ask', async ({ request }) => {
+      sent.push((await request.json()) as object)
+      return HttpResponse.json({ text: null, route: null, places: [], stations: [], ...replies[sent.length - 1] })
+    }),
+  )
+  return sent
+}
+
+test('an unclear place can be chosen with a button', async () => {
+  const sent = conversation({ kind: 'ASK_WHICH', places: museums }, { kind: 'ANSWER', text: 'Use Mar Girgis station.' })
+  const user = await ask('nearest station to the museum')
+  expect(await screen.findByText(/Which place do you mean/)).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Coptic Museum' }))
+  expect(await screen.findByText('Use Mar Girgis station.')).toBeInTheDocument()
+  expect(sent[1]).toEqual({ question: 'Coptic Museum', unclearQuestion: 'nearest station to the museum' })
+  expect(screen.queryByRole('button', { name: 'Egyptian Museum' })).toBeNull()
+})
+
+test('an unclear start keeps the destination of the trip', async () => {
+  const sent = conversation(
+    { kind: 'ASK_ORIGIN', stations: [stations.get('DOKKI')] },
+    { kind: 'ASK_WHICH', places: museums },
+    { kind: 'ANSWER', text: 'Here is your trip.' },
+  )
+  const user = await ask('How do I get to Dokki?')
+  await screen.findByText(/Where does your trip to Dokki start/)
+  await user.type(screen.getByRole('textbox'), "I'm at the museum{Enter}")
+  await user.click(await screen.findByRole('button', { name: 'Egyptian Museum' }))
+  expect(await screen.findByText('Here is your trip.')).toBeInTheDocument()
+  expect(sent[2]).toEqual({ question: 'Egyptian Museum', goingTo: { stationId: 'DOKKI' }, unclearQuestion: "I'm at the museum" })
+})
+
 test('the daily limit has its own message and the page keeps working', async () => {
   failWith('AI_DAILY_LIMIT', 429)
   await ask('old churches')

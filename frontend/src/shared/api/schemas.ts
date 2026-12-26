@@ -61,7 +61,7 @@ export const Place = z.object({
   sources: z.array(z.object({ title: z.string(), url: z.url({ protocol: /^https?$/ }) })),
 })
 export const AssistantReply = z.object({
-  kind: z.enum(['ROUTE', 'ASK_ORIGIN', 'ANSWER', 'PLACES', 'UNKNOWN']),
+  kind: z.enum(['ROUTE', 'ASK_ORIGIN', 'ASK_WHICH', 'ANSWER', 'PLACES', 'UNKNOWN']),
   text: z.string().nullable(),
   route: RoutePlan.nullable(),
   places: z.array(Place),

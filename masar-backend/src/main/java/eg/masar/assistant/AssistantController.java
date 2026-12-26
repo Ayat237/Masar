@@ -36,6 +36,6 @@ public class AssistantController {
         if (!perMinute.tryAcquire(visitor) || !perDay.tryAcquire(visitor)) {
             throw ApiException.tooManyRequests(ErrorCode.RATE_LIMITED, "Too many questions, try again shortly");
         }
-        return assistant.ask(request.question().trim(), request.goingTo(), user == null ? null : user.userId());
+        return assistant.ask(request, user == null ? null : user.userId());
     }
 }

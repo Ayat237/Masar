@@ -161,6 +161,7 @@ The graph filters first and the vectors rank second. The other way round, a good
 ```cypher
 MATCH (c:Chunk)-[:ABOUT]->(l:Landmark)
 WHERE ($place IS NULL OR l.landmarkId = $place)
+  AND ($kind IS NULL OR l.category = $kind OR toLower(l.nameEn) CONTAINS $kind)
   AND ($nearStation IS NULL OR EXISTS { (:Station {stationId: $nearStation})-[:NEAR]->(l) })
   AND ($line IS NULL OR EXISTS {
         (:Line {lineId: $line})-[:HAS_STOP]->(:StopOnLine)-[:AT_STATION]->(:Station)-[:NEAR]->(l) })
@@ -255,6 +256,7 @@ Gemini returns `known`, `answer` and `usedLandmarkIds`. The website shows source
 | File in `masar-backend/.../assistant/` | Job |
 |---|---|
 | `QuestionReader` | Finds stations, lines and trips with fixed rules, in both languages, including small spelling mistakes in English names |
+| `UnclearPlace` | Finds "the museum" without a name, and puts the chosen name into the question |
 | `PlaceSearch` | The query from section 5 |
 | `GeminiClient` | The only class that talks to Gemini: vectors, answers, retries and limits |
 | `AssistantService` | Joins them: trip, or search and answer |
@@ -263,9 +265,12 @@ Gemini returns `known`, `answer` and `usedLandmarkIds`. The website shows source
 |---|---|
 | `ROUTE` | A trip from our planner, with no Gemini. The goal can also be a place: "to the Egyptian Museum from Maadi" |
 | `ASK_ORIGIN` | The question does not say where the trip starts, so the page asks for it |
+| `ASK_WHICH` | The question says only "the museum", so the page shows the places it can mean |
 | `ANSWER` | Gemini's text, the places it used and their sources |
 | `PLACES` | Gemini was busy, so only the places found are shown |
 | `UNKNOWN` | Not in our data |
+
+**Unclear places:** "المتحف", "the mosque", "the church", "the palace" and "the garden" can mean more than one of our places. A fixed rule sees that no name follows, and the assistant asks which one, without Gemini. The page sends the first question again with the answer, and the backend puts the name into it. "A museum" and "museums" still give a list, and "the museum with the mummies" is still searched by meaning.
 
 **Trip questions** follow these steps:
 
@@ -315,7 +320,7 @@ A list counts as right only when it is complete and has no wrong place.
 - Codex and Claude wrote the questions, not real people. The prompt was improved with the first 24. On the 12 new ones, GraphRAG got 10.
 - "Near" is our own rule, so the graph defines the right answers for stations and lines. The distances were checked again with a separate calculation.
 - Graph only was told the station or line. GraphRAG had to find it in the question by itself.
-- Gemini's answers change a little between runs. The table is the first run. Asked a second time, our assistant got 35 of 36, and 35 again after we improved the trip questions. The other versions were asked only once.
+- Gemini's answers change a little between runs. The table is the first run. Asked a second time, our assistant got 35 of 36, 35 again after we improved the trip questions, and 34 after it learned to ask which place is meant. The other versions were asked only once.
 - 25 places is little data. Putting all of them into the prompt might also work at this size. We did not test that.
 
 ### Run it again

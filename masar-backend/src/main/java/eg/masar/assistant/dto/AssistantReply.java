@@ -21,6 +21,8 @@ public record AssistantReply(
         ROUTE,
         /** A trip question without a start. {@code stations} has the destination, {@code places} its landmark if there is one. */
         ASK_ORIGIN,
+        /** The question says only "the museum". {@code places} has the ones it can mean. */
+        ASK_WHICH,
         ANSWER,
         /** Places were found, but Gemini could not write an answer. */
         PLACES,

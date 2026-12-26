@@ -140,6 +140,8 @@ export const en = {
     aUnknown: 'I could not find that in our data. Try asking about a trip, a station, a line or a place near the metro.',
     askOrigin: 'Where does your trip to {{goal}} start? Use your location, or write the station you are near.',
     whereAreYou: 'Which station are you near?',
+    askWhich: 'Which place do you mean? Choose one, or write its name.',
+    whichPlace: 'Which place do you mean?',
     locate: 'Use my location',
     privacy: 'Your location is only used to find the closest station. It is not saved, and not sent to Google.',
     nearYou: 'The closest station to you is {{station}}, {{distance}} in a straight line.',

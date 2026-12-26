@@ -82,8 +82,9 @@ export const api = {
       body: JSON.stringify({ lat, lon, limit: 3 }),
     }),
   plan: (body: PlanRequest) => request(RoutePlan, '/routes/plan', { method: 'POST', body: JSON.stringify(body) }),
-  ask: (question: string, goingTo?: GoingTo) =>
-    request(AssistantReply, '/assistant/ask', { method: 'POST', body: JSON.stringify({ question, goingTo }) }),
+  /** @param unclearQuestion the last question, when the assistant asked which place it means */
+  ask: (question: string, goingTo?: GoingTo, unclearQuestion?: string) =>
+    request(AssistantReply, '/assistant/ask', { method: 'POST', body: JSON.stringify({ question, goingTo, unclearQuestion }) }),
 
   auth: {
     register: (body: RegisterRequest) =>

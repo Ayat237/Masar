@@ -18,9 +18,19 @@ import java.util.Map;
 public class PlaceSearch {
 
     /** Each condition is optional. {@code vector} may be null when no ranking by meaning is needed. */
-    record Filter(String near, String direct, String line, String placeId) {
+    record Filter(String near, String direct, String line, String placeId, String kind) {
+        static final Filter NONE = new Filter(null, null, null, null, null);
+
+        static Filter place(String placeId) {
+            return new Filter(null, null, null, placeId, null);
+        }
+
+        static Filter kind(String kind) {
+            return new Filter(null, null, null, null, kind);
+        }
+
         boolean isEmpty() {
-            return near == null && direct == null && line == null && placeId == null;
+            return equals(NONE);
         }
     }
 
@@ -36,12 +46,14 @@ public class PlaceSearch {
         params.put("fromStation", filter.direct());
         params.put("line", filter.line());
         params.put("place", filter.placeId());
+        params.put("kind", filter.kind());
         params.put("question", vector);
         params.put("language", language);
         params.put("limit", limit);
         return List.copyOf(neo4j.query("""
                 MATCH (c:Chunk)-[:ABOUT]->(l:Landmark)
                 WHERE ($place IS NULL OR l.landmarkId = $place)
+                  AND ($kind IS NULL OR l.category = $kind OR toLower(l.nameEn) CONTAINS $kind)
                   AND ($nearStation IS NULL OR EXISTS { (:Station {stationId: $nearStation})-[:NEAR]->(l) })
                   AND ($line IS NULL OR EXISTS {
                         (:Line {lineId: $line})-[:HAS_STOP]->(:StopOnLine)-[:AT_STATION]->(:Station)-[:NEAR]->(l) })

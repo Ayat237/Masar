@@ -2,7 +2,7 @@ import { Check, Send } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { api, ApiError } from '../../shared/api/client'
+import { api, ApiError, type GoingTo } from '../../shared/api/client'
 import type { AssistantReply } from '../../shared/api/schemas'
 import { useFormat } from '../../shared/lib/format'
 import { Button, buttonStyles, Failure, Notice } from '../../shared/ui'
@@ -10,10 +10,11 @@ import { FareTicket } from '../planner/FareTicket'
 import { JourneySummary } from '../planner/JourneySummary'
 import { RouteStrip } from '../planner/RouteStrip'
 import { AskOrigin } from './AskOrigin'
+import { AskWhich } from './AskWhich'
 import { PlaceList } from './PlaceList'
 import { QuotaNotice } from './QuotaNotice'
 
-type Turn = { question: string; reply?: AssistantReply; error?: unknown }
+type Turn = { question: string; goingTo?: GoingTo; reply?: AssistantReply; error?: unknown }
 
 export default function AssistantPage() {
   const { t } = useTranslation()
@@ -24,8 +25,11 @@ export default function AssistantPage() {
   const examples = [t('assistant.q1'), t('assistant.q2'), t('assistant.q3')]
   const last = turns[turns.length - 1]
   const busy = !!last && !last.reply && !last.error
-  const answered = turns.findLast((turn) => turn.reply)?.reply
-  const goal = answered?.kind === 'ASK_ORIGIN' ? answered : undefined
+  // The assistant remembers nothing, so an answer to its question goes together with what it asked about.
+  const answered = turns.findLast((turn) => turn.reply)
+  const asked = answered?.reply?.kind
+  const goingTo = asked === 'ASK_ORIGIN' ? goal(answered!.reply!) : asked === 'ASK_WHICH' ? answered!.goingTo : undefined
+  const unclearQuestion = asked === 'ASK_WHICH' ? answered!.question : undefined
 
   useEffect(() => {
     if (turns.length) latest.current?.scrollIntoView({ block: 'start' })
@@ -35,8 +39,8 @@ export default function AssistantPage() {
     if (busy || !question.trim()) return
     setText('')
     // Asking a failed question again replaces the failure.
-    setTurns((x) => [...(x.at(-1)?.error && x.at(-1)?.question === question ? x.slice(0, -1) : x), { question }])
-    const result = await api.ask(question, goal && { stationId: goal.stations[0].id, placeId: goal.places[0]?.id }).then((reply) => ({ reply }), (error: unknown) => ({ error }))
+    setTurns((x) => [...(x.at(-1)?.error && x.at(-1)?.question === question ? x.slice(0, -1) : x), { question, goingTo }])
+    const result = await api.ask(question, goingTo, unclearQuestion).then((reply) => ({ reply }), (error: unknown) => ({ error }))
     setTurns((x) => x.map((turn, i) => (i === x.length - 1 ? { ...turn, ...result } : turn)))
   }
   return (
@@ -57,6 +61,8 @@ export default function AssistantPage() {
                 open={i === turns.length - 1}
                 onLocated={(station) => void ask(t('assistant.iAmNear', { station: name(station) }))}
               />
+            ) : turn.reply?.kind === 'ASK_WHICH' ? (
+              <AskWhich places={turn.reply.places} open={i === turns.length - 1} onChoose={(place) => void ask(place)} />
             ) : turn.reply ? (
               <Answer reply={turn.reply} />
             ) : turn.error instanceof ApiError && turn.error.code === 'AI_DAILY_LIMIT' ? (
@@ -89,7 +95,7 @@ export default function AssistantPage() {
             dir="auto"
             onChange={(e) => setText(e.target.value)}
             aria-label={t('assistant.ask')}
-            placeholder={t(goal ? 'assistant.whereAreYou' : 'assistant.ask')}
+            placeholder={t(asked === 'ASK_ORIGIN' ? 'assistant.whereAreYou' : asked === 'ASK_WHICH' ? 'assistant.whichPlace' : 'assistant.ask')}
             maxLength={300}
             className="h-[52px] min-w-0 grow rounded-control border border-strong bg-surface px-4 placeholder:text-muted"
           />
@@ -101,6 +107,8 @@ export default function AssistantPage() {
     </div>
   )
 }
+
+const goal = (reply: AssistantReply): GoingTo => ({ stationId: reply.stations[0].id, placeId: reply.places[0]?.id })
 
 function Answer({ reply }: { reply: AssistantReply }) {
   const { t } = useTranslation()

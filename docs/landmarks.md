@@ -43,6 +43,7 @@ Orman Garden was closed when we checked on 26 December 2026.
 | إيه الجوامع القريبة من الخط التالت؟ | الجامع الأزهر |
 | How do I get to the Egyptian Museum from Maadi? | A route card to Sadat: 8 stops, 10 EGP |
 | Where can I see roses and cactus plants? | Orman Garden, with a warning that it is closed |
+| اي اقرب محطة للمتحف؟ | It asks which place you mean and shows 7 buttons. المتحف القبطي gives مار جرجس |
 | When does the Egyptian Museum close? | "I do not know", because opening hours are not in our data |
 
 Known mistake: "Where can I visit the pyramids?" should give "I do not know", but the chatbot names Cairo Tower, because you can see them from there.
