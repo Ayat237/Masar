@@ -68,6 +68,43 @@ export const AssistantReply = z.object({
   stations: z.array(Station),
 })
 
+export const User = z.object({
+  userId: z.string(),
+  name: z.string(),
+  email: z.string(),
+  role: z.enum(['USER', 'ADMIN']),
+  language: z.string(),
+})
+export const AuthResponse = z.object({
+  accessToken: z.string(),
+  accessTokenTtlSeconds: z.number(),
+  user: User,
+})
+export const SavedRoute = z.object({
+  routeId: z.string(),
+  name: z.string().nullable(),
+  durationSec: z.number().nullable(),
+  stopCount: z.number().nullable(),
+  transferCount: z.number().nullable(),
+  estimateType: z.string().nullable(),
+  fareEgp: z.number().nullable(),
+  savedAt: z.string().nullable(),
+  fromStationId: z.string().nullable(),
+  toStationId: z.string().nullable(),
+})
+export const RecentSearch = z.object({
+  searchId: z.string(),
+  at: z.string().nullable(),
+  optimization: Preference,
+  originMethod: z.string().nullable(),
+  fromStationId: z.string().nullable(),
+  fromNameEn: z.string().nullable(),
+  fromNameAr: z.string().nullable(),
+  toStationId: z.string().nullable(),
+  toNameEn: z.string().nullable(),
+  toNameAr: z.string().nullable(),
+})
+
 export type Status = z.infer<typeof Status>
 export type Mode = z.infer<typeof Mode>
 export type Preference = z.infer<typeof Preference>
@@ -81,3 +118,7 @@ export type RoutePlan = z.infer<typeof RoutePlan>
 export type FareTable = z.infer<typeof FareTable>
 export type Place = z.infer<typeof Place>
 export type AssistantReply = z.infer<typeof AssistantReply>
+export type User = z.infer<typeof User>
+export type AuthResponse = z.infer<typeof AuthResponse>
+export type SavedRoute = z.infer<typeof SavedRoute>
+export type RecentSearch = z.infer<typeof RecentSearch>

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { api } from '../../shared/api/client'
+import { FavoriteButton } from '../account/FavoriteButton'
 import { useFormat } from '../../shared/lib/format'
 import { buttonStyles, Failure, LineBadge, Loading, StationSign, StatusLabel } from '../../shared/ui'
 
@@ -25,6 +26,7 @@ export default function StationPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to={`/?from=${s.id}`} className={buttonStyles.primary}>{t('stations.from')}</Link>
               <Link to={`/?to=${s.id}`} className={`${buttonStyles.secondary} min-h-[52px]`}>{t('stations.to')}</Link>
+              <FavoriteButton stationId={s.id} />
             </div>
           </div>
           <h2 className="mt-8 mb-2">{t('stations.on')}</h2>

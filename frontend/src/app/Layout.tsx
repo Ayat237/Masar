@@ -1,7 +1,8 @@
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Menu, Moon, Sun, User as UserIcon, X } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
+import { useAuth } from '../shared/auth/AuthContext'
 import { buttonStyles, Loading } from '../shared/ui'
 import { setTheme, useTheme } from './theme'
 
@@ -27,6 +28,7 @@ function Logo() {
 export function Layout() {
   const { t, i18n } = useTranslation()
   const theme = useTheme()
+  const { user } = useAuth()
   const [open, setOpen] = useState(false)
   const nav = (
     <ul className="grid gap-1 lg:flex">
@@ -76,6 +78,14 @@ export function Layout() {
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </button>
+            {user ? (
+              <Link to="/me" className={buttonStyles.quiet} aria-label={t('me.title')}>
+                <UserIcon size={20} aria-hidden />
+                <span className="hidden sm:inline">{user.name}</span>
+              </Link>
+            ) : (
+              <Link to="/login" className={buttonStyles.quiet}>{t('auth.logIn')}</Link>
+            )}
             <button
               type="button"
               className={`${buttonStyles.quiet} lg:hidden`}
@@ -89,7 +99,6 @@ export function Layout() {
         </div>
         {open && <nav className="absolute inset-x-0 top-full border-b border-soft bg-surface p-3 shadow-lg lg:hidden">{nav}</nav>}
       </header>
-      <p className="bg-warning-bg px-4 py-1.5 text-sm text-warning md:px-6">{t('sample')}</p>
       <main id="main" className="flex grow flex-col">
         <Suspense fallback={<div className="p-6"><Loading /></div>}>
           <Outlet />

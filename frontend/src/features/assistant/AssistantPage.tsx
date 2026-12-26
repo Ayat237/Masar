@@ -43,7 +43,6 @@ export default function AssistantPage() {
     <div className="mx-auto flex w-full max-w-2xl grow flex-col px-4 pt-8 md:px-6">
       <h1>{t('assistant.title')}</h1>
       <p className="mb-4 text-muted">{t('assistant.intro')}</p>
-      <Notice>{t('assistant.notice')}</Notice>
 
       <div aria-live="polite" className="mt-6 grid gap-8 pb-6">
         {turns.map((turn, i) => (
