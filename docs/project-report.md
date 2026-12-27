@@ -207,17 +207,9 @@ The trip is kept in the page address, so it can be shared as a link.
 | "Which mosques can I reach from Helwan without changing lines?" | An answer, the places and the sources |
 | "When does the Egyptian Museum close?" | "I do not know", because it is not in our data |
 
-### Accounts and admins
+### Accounts
 
-A signed-in user can add favourite stations, save routes and see recent searches.
-
-An admin sees totals, the most used stations, common trips, busy hours, busy interchanges, the famous places and the list of users. Admins can only look. They cannot change stations or users.
-
-There is no button to make someone an admin. Run this in Neo4j, then let them reload the page:
-
-```cypher
-MATCH (u:User {email: 'name@example.com'}) SET u.role = 'ADMIN'
-```
+A signed-in user can add favourite stations, save routes and see recent searches. Admins also get the admin page, explained in **The admin part**.
 
 ## 6. Backend flow
 
@@ -330,7 +322,63 @@ flowchart TD
 
 If the visitor names a place in their own words, such as "the Islamic museum", the vectors suggest places and Gemini picks one or none. Then the planner makes the route.
 
-## 7. The chatbot's GraphRAG
+## 7. The admin part
+
+The admin page shows how people use Masar. Admins can only look. They cannot change stations or users.
+
+### Who can open it
+
+```mermaid
+flowchart LR
+  open["Open<br/><b>/admin</b>"] --> web["<b>Website</b><br/>signed in, and<br/>an admin?"] --> api["<b>Backend</b><br/>checks the role<br/>in the token"] --> db[("<b>Neo4j</b><br/>7 queries that<br/>only read")] --> show["Numbers, charts<br/>and lists"]
+  web -- "no" --> stop["Log in page,<br/>or a message"]
+```
+
+The website hides the page, but the real lock is in the backend. We tried it without signing in and as a normal user, and both got error 403.
+
+**To make someone an admin**, run this in Neo4j. There is no button for it.
+
+```cypher
+MATCH (u:User {email: 'name@example.com'}) SET u.role = 'ADMIN'
+```
+
+Then they reload the page. The role is written inside the access token, so they need a new token. After that, a shield button appears in the top bar.
+
+### What the page shows
+
+| Part of the page | What it shows | Where it comes from |
+|---|---|---|
+| Totals | Users, admins, stations, lines, searches, routes, anonymous visits | Counts the nodes |
+| Top stations | The 10 stations used most as a start or an end | `TripSearch` FROM or TO `Station` |
+| Searches by hour | Which hour is the busiest | `hour` in `TripSearch` |
+| Top trips | The 10 most common trips | `TripSearch` FROM one station TO another |
+| Busiest interchanges | The 6 stations with two lines, and how many routes pass through each | `Route` PASSES_THROUGH `Station` |
+| Landmarks | The 25 places, their best station, distance, closed or not | `Station` NEAR `Landmark` |
+| Peak hours | A grid of days and hours. Darker means more searches | `dayOfWeek` and `hour` in `TripSearch` |
+| Users | The newest 100 users: name, email, role, searches, favourites, saved routes, last login | `User` and its links |
+
+### Where the numbers come from
+
+Each trip that is found saves one `TripSearch` and one `Route`, so these two totals are normally the same. Trips from the chatbot count too. A search that fails is not saved.
+
+**Example: the busiest interchanges.** This query uses the network and the searches together:
+
+```cypher
+MATCH (s:Station)<-[:AT_STATION]-(:StopOnLine)<-[:HAS_STOP]-(l:Line)
+WITH s, count(DISTINCT l) AS lines
+WHERE lines > 1
+OPTIONAL MATCH (r:Route)-[:PASSES_THROUGH]->(s)
+RETURN s.nameEn, lines, count(r) AS routes
+ORDER BY routes DESC
+```
+
+1. Find the stations that have more than one line.
+2. Count the saved routes that pass through each one.
+3. Put the busiest first.
+
+The code is in `AdminController`, `AdminAnalyticsService` and `AdminUserService`, and in `features/admin` on the website.
+
+## 8. The chatbot's GraphRAG
 
 **RAG** means: find the facts first, then let the AI write the answer from them. **GraphRAG** also follows the links in the graph.
 
@@ -368,7 +416,7 @@ Later runs of GraphRAG gave 35, 35 and 34. All of these runs were before the new
 
 More detail: `graphRag-plan.md`, `graphRag-presentation.md` and `landmarks.md`.
 
-## 8. Where to find things in the code
+## 9. Where to find things in the code
 
 ### Backend: `masar-backend/src/main/java/eg/masar/`
 
@@ -407,7 +455,7 @@ More detail: `graphRag-plan.md`, `graphRag-presentation.md` and `landmarks.md`.
 | `graphrag/data/places.json` | The 25 places, their texts and sources |
 | `infra/docker-compose.yml` | Starts Neo4j with Docker. It starts only Neo4j, not the backend or the website |
 
-## 9. All API addresses
+## 10. All API addresses
 
 Every address starts with `/api/v1`. With the backend running, `http://localhost:8080/swagger-ui.html` lists them too.
 
@@ -430,7 +478,7 @@ Every address starts with `/api/v1`. With the backend running, `http://localhost
 | GET | `/admin/analytics/stations`, `/trips`, `/peak-hours`, `/interchanges`, `/landmarks` | One chart or list each | Admin |
 | GET | `/admin/users`, `/admin/users/{id}`, `/admin/users/{id}/stations` | Users, and the stations they use | Admin |
 
-## 10. Security and privacy
+## 11. Security and privacy
 
 - **Passwords** are never saved. Neo4j holds only a BCrypt hash, in its own node, so listing users never shows it.
 - **Refresh tokens** are saved as a SHA-256 hash and replaced each time they are used.
@@ -439,7 +487,7 @@ Every address starts with `/api/v1`. With the backend running, `http://localhost
 - **GPS position** is used once to find the nearest stations. It is not saved and not sent to Gemini.
 - **Secrets** are in `.env` files, which Git ignores.
 
-## 11. Tests
+## 12. Tests
 
 | Where | Command | Result on 27 December 2026 |
 |---|---|---|
@@ -447,7 +495,7 @@ Every address starts with `/api/v1`. With the backend running, `http://localhost
 | Website | `npm test` in `frontend/` | 23 passed, 2 failed (see below) |
 | Chatbot quality | `graphrag/evaluate.py` | 33 of 36 on the first run. It uses the real Gemini limit |
 
-## 12. Known problems and limits
+## 13. Known problems and limits
 
 ### To fix
 
@@ -457,6 +505,7 @@ Every address starts with `/api/v1`. With the backend running, `http://localhost
 | Favourites and saved routes stop working 15 minutes after logging in or loading the page, until it is reloaded | The website asks for a new access token only when the page loads | Ask for a new token when a request is refused |
 | After those 15 minutes, **Log out** does not remove the cookie, so a reload signs the person in again | Logging out needs a valid access token | Allow log out with only the cookie |
 | 2 website tests fail, but the pages work | The tests are out of date. One types "Sadat", and the new Jehan Sadat station matches too. The other does not set up sign-in, which the new **Save route** button needs | Update the tests |
+| The busy hours on the admin page are 2 hours behind Cairo (3 in summer) | Neo4j saves the hour in UTC, not in Cairo time | Save the hour in Cairo time |
 | "Anonymous" on the admin page counts searches, not people | The website does not send a session id | Send one |
 
 ### Limits to know
@@ -471,10 +520,11 @@ Every address starts with `/api/v1`. With the backend running, `http://localhost
 
 - Centrality (finding the most important stations with GDS)
 - Editing stations or users from the admin page
+- A page about one user. The backend can already send it, but the website does not show it
 - Live train times
 - The West Nile monorail (the line exists, but has no stations)
 
-## 13. Run it
+## 14. Run it
 
 The steps are in the main `README.md`. The order is always:
 
@@ -485,7 +535,7 @@ The steps are in the main `README.md`. The order is always:
 
 After pulling new code, run `npm install` in `frontend/`. Without it, a new package such as `recharts` is missing and the admin page does not open.
 
-## 14. Short word list
+## 15. Short word list
 
 | Word | Meaning |
 |---|---|

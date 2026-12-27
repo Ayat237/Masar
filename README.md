@@ -15,7 +15,7 @@ Choose where you are and where you are going, and Masar shows the route step by 
 - **Accounts:** favourite stations, saved routes and recent searches
 - **Admin page:** usage numbers, charts and the list of users
 
-Known problems are in the [project report](docs/project-report.md#12-known-problems-and-limits).
+Known problems are in the [project report](docs/project-report.md#13-known-problems-and-limits).
 
 ## Architecture
 
