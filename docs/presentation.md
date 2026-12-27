@@ -236,7 +236,7 @@ Question → [ Vector search : find chunks by meaning ]
 Grounding guarantees:
 - Assistant never reads `User`, `Credential`, `TripSearch` nodes
 - If the retriever returns nothing, the LLM is told to say "I don't know"
-- Rate-limited 10 per IP per hour to protect the shared Gemini quota
+- Rate-limited to 10 questions per minute and 100 per day for each IP, to protect the shared Gemini quota
 
 ---
 
@@ -328,7 +328,7 @@ CREATE (u)-[:SEARCHED]->(t)-[:FROM]->(from), (t)-[:TO]->(to);
 - **Admin role** enforced in two places (Spring Security matcher + `@PreAuthorize`)
 - **GPS coordinates are never stored** — used for one nearest-station query, immediately discarded
 - **Assistant never reads user data** — the fact retriever is restricted to Transport + GraphRAG nodes
-- **Gemini quota** — per-IP rate limit (10/hour) protects shared allowance
+- **Gemini quota** — per-IP rate limit (10/minute, 100/day) protects shared allowance
 - **Secrets** — `JWT_SECRET`, `GEMINI_API`, `NEO4J_PASSWORD` in `.env` (gitignored), never in `VITE_*` vars
 
 ---
@@ -345,13 +345,13 @@ CREATE (u)-[:SEARCHED]->(t)-[:FROM]->(from), (t)-[:TO]->(to);
 
 ## Slide 16 · Live demo script (10 minutes)
 
-1. **Journey planner (1 min)** — Sadat → Justice City, "Fewest transfers". Show route card, fare split (Metro + Monorail = 55 EGP total), map highlight.
+1. **Journey planner (1 min)** — Sadat → Justice City, "Fewest transfers". Show route card, fare split (Metro 10 + Monorail 80 = 90 EGP total), map highlight.
 2. **Arabic flip (30s)** — toggle عربي; the whole UI mirrors, including the fare ticket.
 3. **GPS → nearest (1 min)** — click "My location", pick a station, plan.
 4. **Register + favourite (1 min)** — sign up, visit a station, heart it, go to `/me`.
 5. **Save route (30s)** — plan a trip, click "Save route", see it on `/me`.
 6. **Assistant — info question (1 min)** — "Which lines serve Sadat?" → grounded answer with sources.
-7. **Assistant — place question (1 min)** — "ما أقرب محطة للمتحف المصري؟" → Sadat (180m).
+7. **Assistant — place question (1 min)** — "ما أقرب محطة للمتحف المصري؟" → Sadat (about 430 m in a straight line).
 8. **Assistant — trip question with GPS (1 min)** — "How do I get to Abbassia?" → ASK_ORIGIN → tap "Use my location" → full route.
 9. **Admin dashboard (2 min)** — promote your user to ADMIN via Neo4j Browser, log back in, show the shield icon, scroll the dashboard: overview, top stations chart, peak hours area chart, interchanges dual bars, landmarks table.
 
@@ -373,7 +373,7 @@ CREATE (u)-[:SEARCHED]->(t)-[:FROM]->(from), (t)-[:TO]->(to);
 - Travel times are **estimated** from geographic distance (`DurationEstimator`); no real schedule data wired yet
 - **Admin cannot edit stations** yet — read-only dashboard; CRUD is a follow-up
 - Gemini free-tier quota (~500 requests/day) — rate-limited per IP; will exhaust if 50 users all ask 10 questions
-- GraphRAG place index covers ~37 landmarks only (seeded from `graphrag/data/places.json`); scaling to all of Cairo needs a one-off re-embed
+- GraphRAG place index covers 25 landmarks only (seeded from `graphrag/data/places.json`); scaling to all of Cairo needs a one-off re-embed
 
 ---
 
@@ -398,7 +398,7 @@ CREATE (u)-[:SEARCHED]->(t)-[:FROM]->(from), (t)-[:TO]->(to);
 | **What stops Gemini from hallucinating?** | The system prompt says *"answer only from FACTS below"*; FACTS come from Cypher queries against our graph; retrieval touches only Transport + GraphRAG nodes, not user data; every cited source is a real `Landmark` or `Station` node. |
 | **Why in-memory GDS projection?** | Dijkstra on a persistent graph is slower per query. GDS copies the needed subgraph into memory once and reuses it. We re-project when station status changes. |
 | **How are passwords stored?** | BCrypt with cost 12, on a separate `Credential` node so analytics queries that iterate `User` never accidentally read the hash. Refresh tokens are hashed with SHA-256 before storage. |
-| **Why vector search in Neo4j?** | Keeps retrieval and graph expansion in one query. No ID sync between a vector DB and the graph DB. For ~100 chunks the performance tradeoff is irrelevant. |
+| **Why vector search in Neo4j?** | Keeps retrieval and graph expansion in one query. No ID sync between a vector DB and the graph DB. For 50 chunks the performance tradeoff is irrelevant. |
 
 ---
 

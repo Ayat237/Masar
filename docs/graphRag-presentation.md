@@ -46,7 +46,7 @@ Everything we did for GraphRAG, in simple words. Each slide has the text to show
 - **25 famous places** in Cairo: museums, mosques, churches, palaces, gardens and more
 - **50 short texts**, one in English and one in Arabic for each place
 - **100 source pages**, so every answer can show where it comes from
-- All of it is connected to our **96 stations** on **4 lines**
+- All of it is connected to our **105 stations** on **4 lines**
 
 **Say:** This is sample data for now. The full list is in `landmarks.md`.
 

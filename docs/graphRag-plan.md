@@ -26,7 +26,7 @@ question ──> trip between two stations? ──yes──> our route planner �
 
 | Part | Status |
 |---|---|
-| Neo4j with 96 stations, backend, website | Working |
+| Neo4j with 105 stations, backend, website | Working |
 | Landmark data, `graphrag/data/places.json` | 25 places, used as **sample data** for now. The list is in `landmarks.md` |
 | Loader, `graphrag/load.py` | Working. The 25 places are in your Neo4j |
 | Test questions, `graphrag/data/questions.json` | 36 drafts, half in Arabic |
